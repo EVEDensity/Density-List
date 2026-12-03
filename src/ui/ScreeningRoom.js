@@ -37,6 +37,7 @@ export class ScreeningRoom {
 
   build() {
     const root = document.createElement('aside');
+    this.root = root;
     root.id = 'meta-script';
     root.setAttribute('aria-hidden', 'true');
     root.setAttribute('aria-label', 'Prompt script');

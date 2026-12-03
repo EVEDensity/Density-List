@@ -187,6 +187,7 @@ function applyLanguage() {
   syncSound(stage.soundOn);
   paintLocal();
   buildIndex();
+  stage.refreshLabels();
   shownFocus = '';
 }
 
@@ -258,5 +259,9 @@ window.addEventListener('keydown', (event) => {
 });
 
 gsap.set(indexPanel, { autoAlpha: 0 });
-applyLanguage();
+try {
+  applyLanguage();
+} catch (error) {
+  console.error(error);
+}
 stage.start();

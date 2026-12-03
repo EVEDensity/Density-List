@@ -726,10 +726,12 @@ export class StageManager {
       built.bakeEuler = new THREE.Euler();
       built.formPos = new THREE.Vector3();
       built.formEuler = new THREE.Euler();
+      built.restScale = template ? 1 : 1.16;
+      built.bakeScale = built.restScale;
+      built.group.scale.setScalar(built.restScale);
       this.computeForm(this.formation, index, 0, built.formPos, built.formEuler);
       built.group.position.copy(built.formPos);
       built.group.rotation.set(built.formEuler.x, built.formEuler.y, built.formEuler.z);
-      if (!template) built.group.scale.setScalar(1.16);
       this.scene.add(built.group);
       this.tapes.push(built);
     });
@@ -749,9 +751,9 @@ export class StageManager {
       const cloned = source.map((mat) => {
         if (modelConfig.tape.forceSmoke) return this.smokeMaterial(0x514e48, 0.5);
         const next = mat.clone();
-        next.transparent = true;
         next.transmission = 0;
         if (next.opacity == null) next.opacity = 1;
+        next.transparent = next.opacity < 0.999;
         return next;
       });
       obj.material = Array.isArray(obj.material) ? cloned : cloned[0];
@@ -759,7 +761,11 @@ export class StageManager {
       obj.userData.tapeIndex = index;
       this.pickables.push(obj);
     });
-    return { group, slots };
+    const fitted = model.userData.size || { x: 0.9, y: 0.606, z: 0.155 };
+    const label = this.spineLabelMesh(entry, index, fitted);
+    group.add(label.mesh);
+    slots.push({ mat: label.mat, base: 1 });
+    return { group, slots, labelMat: label.mat, entry };
   }
 
   tapeProcedural(entry, index) {
@@ -835,7 +841,76 @@ export class StageManager {
     );
     tab.position.set(0.3, 0.19, 0.04);
     group.add(tab);
-    return { group, slots };
+    return { group, slots, labelMat, entry };
+  }
+
+  spineLabelMesh(entry, index, fitted) {
+    const width = fitted.x * 0.98;
+    const height = fitted.y * 0.52;
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, height),
+      new THREE.MeshBasicMaterial({
+        map: this.spineLabel(entry),
+        transparent: false,
+        toneMapped: false,
+        depthWrite: true,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      }),
+    );
+    mesh.position.set(0, fitted.y * 0.5 - height * 0.5 - fitted.y * 0.012, fitted.z * 0.5 + 0.032);
+    mesh.renderOrder = 0;
+    mesh.userData.tapeIndex = index;
+    this.pickables.push(mesh);
+    return { mesh, mat: mesh.material };
+  }
+
+  spineLabel(entry) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 280;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#f3f0e8';
+    ctx.fillRect(0, 0, 1024, 280);
+    ctx.fillStyle = '#c5362b';
+    ctx.fillRect(28, 28, 968, 8);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#1c1b19';
+    ctx.font = '500 118px "JetBrains Mono", "Microsoft YaHei", sans-serif';
+    const id = entry.id;
+    ctx.fillText(id, 40, 168);
+    const titleX = 40 + ctx.measureText(`${id}   `).width;
+    const title = titleOf(entry);
+    let size = 52;
+    const max = 860 - titleX;
+    ctx.font = `500 ${size}px "JetBrains Mono", "Microsoft YaHei", sans-serif`;
+    while (size > 30 && ctx.measureText(title).width > max) {
+      size -= 2;
+      ctx.font = `500 ${size}px "JetBrains Mono", "Microsoft YaHei", sans-serif`;
+    }
+    let shown = title;
+    if (ctx.measureText(shown).width > max) {
+      while (shown.length > 1 && ctx.measureText(`${shown}…`).width > max) shown = shown.slice(0, -1);
+      shown = `${shown}…`;
+    }
+    ctx.fillText(shown, titleX, 172);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = this.maxAniso;
+    return texture;
+  }
+
+  refreshLabels() {
+    for (const tape of this.tapes) {
+      if (!tape.labelMat || !tape.entry) continue;
+      const next = tape.labelMat.map?.image?.width === 1024
+        ? this.spineLabel(tape.entry)
+        : this.labelTexture(tape.entry);
+      tape.labelMat.map?.dispose();
+      tape.labelMat.map = next;
+      tape.labelMat.needsUpdate = true;
+    }
   }
 
   labelTexture(entry) {
@@ -854,7 +929,7 @@ export class StageManager {
     ctx.fillText(entry.id, 28, 78);
     ctx.fillStyle = '#6E6D6A';
     ctx.font = '400 20px "JetBrains Mono", monospace';
-    const title = entry.title.toUpperCase();
+    const title = titleOf(entry).toUpperCase();
     ctx.fillText(title.length > 28 ? `${title.slice(0, 27)}...` : title, 150, 58);
     ctx.fillStyle = '#EAE8E3';
     ctx.font = '400 16px "JetBrains Mono", monospace';
@@ -863,6 +938,51 @@ export class StageManager {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = this.maxAniso;
     return texture;
+  }
+
+  ringHub(portrait = this.camera && this.camera.aspect < 0.85) {
+    const count = Math.max(1, this.archive.length);
+    return {
+      radius: portrait ? 1.05 : 1.38,
+      step: (Math.PI * 2) / count,
+      cx: portrait ? 0.14 : 0.78,
+      cy: portrait ? -0.02 : -0.18,
+      cz: portrait ? 0.9 : 0.18,
+    };
+  }
+
+  ringHubScreen() {
+    const hub = this.ringHub();
+    this._corner.set(hub.cx + hub.radius, hub.cy, hub.cz);
+    this._corner.project(this.camera);
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    return {
+      x: (this._corner.x * 0.5 + 0.5) * rect.width + rect.left,
+      y: (-this._corner.y * 0.5 + 0.5) * rect.height + rect.top,
+    };
+  }
+
+  wrapIndex(value) {
+    const count = Math.max(1, this.archive.length);
+    let index = Math.round(value) % count;
+    if (index < 0) index += count;
+    return index;
+  }
+
+  ringDelta(index, scroll) {
+    const count = Math.max(1, this.archive.length);
+    let delta = index - scroll;
+    delta -= Math.round(delta / count) * count;
+    return delta;
+  }
+
+  ringScale(index, scroll) {
+    const delta = this.ringDelta(index, scroll);
+    const focus = Math.exp(-delta * delta * 1.7);
+    const portrait = this.camera && this.camera.aspect < 0.85;
+    const small = portrait ? 0.4 : 0.46;
+    const large = portrait ? 0.86 : 1.28;
+    return THREE.MathUtils.lerp(small, large, focus);
   }
 
   computeForm(name, index, scroll, pos, euler) {
@@ -885,9 +1005,18 @@ export class StageManager {
       return;
     }
     if (name === 'arc') {
-      const a = d * 0.38;
-      pos.set(ax + Math.sin(a) * 1.85 * squeeze, ay, az - (1 - Math.cos(a)) * 1.55);
-      euler.set(0, -0.22 - a, 0);
+      const delta = this.ringDelta(index, scroll);
+      const hub = this.ringHub(portrait);
+      const shown = delta * hub.step;
+      const hide = THREE.MathUtils.clamp((Math.abs(shown) - 1.15) / 0.55, 0, 1);
+      const near = Math.exp(-delta * delta * 2.4);
+      const split = THREE.MathUtils.clamp(delta, -1, 1) * Math.exp(-delta * delta * 2.2) * (portrait ? 0.28 : 0.5);
+      pos.set(
+        hub.cx + hub.radius * (1 - Math.cos(shown)),
+        hub.cy + hub.radius * Math.sin(shown),
+        hub.cz + near * (portrait ? 0.3 : 0.7) + split - hide * (portrait ? 0.7 : 1.1),
+      );
+      euler.set(0, -0.12 - shown * 0.42, 0);
       return;
     }
     pos.set(ax + d * 0.22 * squeeze, ay - d * 0.012, az - d * (portrait ? 0.46 : 0.34));
@@ -901,6 +1030,7 @@ export class StageManager {
     for (const tape of this.tapes) {
       tape.bakePos.copy(tape.formPos);
       tape.bakeEuler.copy(tape.formEuler);
+      tape.bakeScale = tape.group.scale.x;
       tape.baked = true;
     }
     this.formation = name;
@@ -917,7 +1047,13 @@ export class StageManager {
   }
 
   presenceFor(index) {
-    const dist = Math.abs(index - this.scrollState.current);
+    let dist = Math.abs(index - this.scrollState.current);
+    if (this.formation === 'arc') {
+      const angle = Math.abs(this.ringDelta(index, this.scrollState.current)) * this.ringHub().step;
+      if (angle < 0.18) return 1;
+      if (angle > 1.55) return 0;
+      return THREE.MathUtils.clamp(1 - (angle - 0.18) / 1.37, 0.28, 1);
+    }
     let factor = THREE.MathUtils.clamp(1.05 - dist / 8, 0.16, 1);
     if (dist < 0.4) factor = 1;
     return factor;
@@ -925,21 +1061,31 @@ export class StageManager {
 
   applyPresence(tape, factor) {
     const f = THREE.MathUtils.clamp(factor, 0, 1.2);
-    for (const slot of tape.slots) slot.mat.opacity = Math.min(1, slot.base * f);
+    for (const slot of tape.slots) {
+      const opacity = Math.min(1, slot.base * f);
+      slot.mat.opacity = opacity;
+      const fade = opacity < 0.999;
+      if (slot.mat.transparent !== fade) slot.mat.transparent = fade;
+      slot.mat.depthWrite = true;
+      slot.mat.depthTest = true;
+    }
   }
 
   update(dt) {
     if (gsap.isTweening(this.scrollState)) {
       /* programmatic reel change owns the scroll */
     } else {
-      const k = 1 - Math.exp(-5.2 * dt);
+      const follow = this.formation === 'arc' ? 16 : 7.5;
+      const k = 1 - Math.exp(-follow * dt);
       this.scrollState.current += (this.scrollState.target - this.scrollState.current) * k;
       if (Math.abs(this.scrollState.target - this.scrollState.current) < 0.0004) {
         this.scrollState.current = this.scrollState.target;
       }
     }
-    this.scrollState.current = THREE.MathUtils.clamp(this.scrollState.current, 0, this.maxScroll);
-    this.scrollState.target = THREE.MathUtils.clamp(this.scrollState.target, 0, this.maxScroll);
+    if (this.formation !== 'arc') {
+      this.scrollState.current = THREE.MathUtils.clamp(this.scrollState.current, 0, this.maxScroll);
+      this.scrollState.target = THREE.MathUtils.clamp(this.scrollState.target, 0, this.maxScroll);
+    }
 
     const scroll = this.scrollState.current;
     const vault = this.mode === 'vault';
@@ -956,12 +1102,23 @@ export class StageManager {
       tape.formEuler.copy(this._euler);
       if (tape.locked) continue;
 
+      const goal = (this.formation === 'arc' ? this.ringScale(tape.index, scroll) : 1) * tape.restScale;
+      const shown = tape.baked ? THREE.MathUtils.lerp(tape.bakeScale, goal, this.blend.t) : goal;
+      if (tape.baked || !this.posed) tape.group.scale.setScalar(shown);
+      else {
+        const sk = 1 - Math.exp(-12 * dt);
+        tape.group.scale.setScalar(tape.group.scale.x + (shown - tape.group.scale.x) * sk);
+      }
+
       this._pos.z -= tape.retreat * 1.45;
       this._pos.y -= tape.retreat * 0.05;
       const hoverTarget = vault && this.hovered === tape.index && !this.dragging ? 1 : 0;
       tape.hover += (hoverTarget - tape.hover) * (1 - Math.exp(-10 * dt));
       this._normal.set(0, 0, 1).applyEuler(this._euler);
-      const focusPull = (1 - Math.min(1, Math.abs(tape.index - scroll))) * 0.04;
+      const along = this.formation === 'arc'
+        ? Math.abs(this.ringDelta(tape.index, scroll))
+        : Math.abs(tape.index - scroll);
+      const focusPull = (1 - Math.min(1, along)) * 0.04;
       this._pos.addScaledVector(this._normal, tape.hover * 0.16 + focusPull);
 
       const tiltTargetX = hoverTarget ? this.tiltX : 0;
@@ -969,6 +1126,15 @@ export class StageManager {
       tape.tiltX += (tiltTargetX - tape.tiltX) * (1 - Math.exp(-8 * dt));
       tape.tiltY += (tiltTargetY - tape.tiltY) * (1 - Math.exp(-8 * dt));
 
+      if (this.formation === 'arc') {
+        const bulk = Math.max(0, tape.group.scale.x / (tape.restScale || 1) - 0.55);
+        this._pos.z += bulk * 0.34;
+        const order = 20 + Math.round(this._pos.z * 8);
+        tape.group.renderOrder = order;
+        tape.group.traverse((obj) => {
+          if (obj.isMesh) obj.renderOrder = order;
+        });
+      }
       tape.group.position.lerp(this._pos, damp);
       tape.group.rotation.x += (this._euler.x + tape.tiltX * tape.hover - tape.group.rotation.x) * damp;
       tape.group.rotation.y += (this._euler.y + tape.tiltY * tape.hover - tape.group.rotation.y) * damp;
@@ -976,6 +1142,8 @@ export class StageManager {
 
       const factor = this.presenceFor(tape.index) * (1 - tape.retreat * 0.88);
       this.applyPresence(tape, factor);
+      const show = this.formation !== 'arc' || factor > 0.05;
+      if (tape.group.visible !== show) tape.group.visible = show;
     }
     this.posed = true;
 
@@ -1053,16 +1221,25 @@ export class StageManager {
   getFocus() {
     if (!this.archive.length) return 0;
     if (this.mode !== 'vault' && this.activeIndex >= 0) return this.activeIndex;
+    if (this.formation === 'arc') return this.wrapIndex(this.scrollState.current);
     return THREE.MathUtils.clamp(Math.round(this.scrollState.current), 0, this.maxScroll);
   }
 
   animateScrollTo(index) {
     if (this.mode !== 'vault') return;
-    const clamped = THREE.MathUtils.clamp(index, 0, this.maxScroll);
+    let current = THREE.MathUtils.clamp(index, 0, this.maxScroll);
+    let target = current;
+    if (this.formation === 'arc') {
+      const count = this.archive.length;
+      let delta = index - this.scrollState.current;
+      delta -= Math.round(delta / count) * count;
+      current = this.scrollState.current + delta;
+      target = current;
+    }
     gsap.killTweensOf(this.scrollState);
     gsap.to(this.scrollState, {
-      current: clamped,
-      target: clamped,
+      current,
+      target,
       duration: this.dur(0.9),
       ease: 'expo.out',
       overwrite: 'auto',
@@ -1072,7 +1249,9 @@ export class StageManager {
   nudge(dir) {
     if (this.mode !== 'vault') return;
     gsap.killTweensOf(this.scrollState);
-    const next = THREE.MathUtils.clamp(Math.round(this.scrollState.target) + dir, 0, this.maxScroll);
+    const next = this.formation === 'arc'
+      ? Math.round(this.scrollState.target) + dir
+      : THREE.MathUtils.clamp(Math.round(this.scrollState.target) + dir, 0, this.maxScroll);
     this.scrollState.target = next;
   }
 
@@ -1110,6 +1289,8 @@ export class StageManager {
     this.downX = event.clientX;
     this.downY = event.clientY;
     this.lastX = event.clientX;
+    this.lastY = event.clientY;
+    if (this.formation === 'arc') this.lastAngle = this.pointerAngle(event.clientX, event.clientY);
   }
 
   onPointerMove(event) {
@@ -1122,14 +1303,27 @@ export class StageManager {
       if (dx * dx + dy * dy > 36) this.dragging = true;
     }
     if (this.dragging && this.mode === 'vault') {
-      const dx = event.clientX - this.lastX;
-      this.lastX = event.clientX;
+      window.clearTimeout(this.wheelSnap);
       gsap.killTweensOf(this.scrollState);
-      this.scrollState.target = THREE.MathUtils.clamp(
-        this.scrollState.target - dx * (8 / Math.max(rect.width, 1)),
-        0,
-        this.maxScroll,
-      );
+      if (this.formation === 'arc') {
+        const angle = this.pointerAngle(event.clientX, event.clientY);
+        let turn = angle - (this.lastAngle || angle);
+        if (turn > Math.PI) turn -= Math.PI * 2;
+        if (turn < -Math.PI) turn += Math.PI * 2;
+        this.lastAngle = angle;
+        const spin = (turn / (Math.PI * 2)) * this.archive.length;
+        this.scrollState.target += spin;
+        this.scrollState.current += spin;
+      } else {
+        const dx = event.clientX - this.lastX;
+        this.scrollState.target = THREE.MathUtils.clamp(
+          this.scrollState.target - dx * (8 / Math.max(rect.width, 1)),
+          0,
+          this.maxScroll,
+        );
+      }
+      this.lastX = event.clientX;
+      this.lastY = event.clientY;
       this.hovered = -1;
       document.body.style.cursor = 'grabbing';
       return;
@@ -1155,6 +1349,7 @@ export class StageManager {
     this.dragging = false;
     if (wasDrag || this.mode !== 'vault') {
       document.body.style.cursor = '';
+      if (wasDrag && this.formation === 'arc') this.armWheelSnap();
       return;
     }
     if (this.uiTarget(event)) return;
@@ -1177,11 +1372,39 @@ export class StageManager {
     if (this.mode !== 'vault') return;
     if (event.target.closest?.('#meta-script, #index-panel')) return;
     event.preventDefault();
-    let dy = event.deltaY;
-    if (event.deltaMode === 1) dy *= 16;
-    if (event.deltaMode === 2) dy *= window.innerHeight;
+    let steps = event.deltaY;
+    if (event.deltaMode === 0) steps /= 100;
+    else if (event.deltaMode === 2) steps = Math.sign(event.deltaY) || 0;
+    if (Math.abs(steps) < 0.08) return;
+    const wheel = this.formation === 'arc';
+    const gain = wheel ? 1 : 0.7;
+    const cap = wheel ? 1.15 : 2.2;
+    const step = Math.sign(steps) * Math.min(Math.abs(steps) * gain, cap);
     gsap.killTweensOf(this.scrollState);
-    this.scrollState.target = THREE.MathUtils.clamp(this.scrollState.target + dy * 0.0016, 0, this.maxScroll);
+    this.scrollState.target = wheel
+      ? this.scrollState.target + step
+      : THREE.MathUtils.clamp(this.scrollState.target + step, 0, this.maxScroll);
+    if (wheel) this.armWheelSnap();
+  }
+
+  pointerAngle(clientX, clientY) {
+    const hub = this.ringHubScreen();
+    return Math.atan2(clientY - hub.y, clientX - hub.x);
+  }
+
+  armWheelSnap() {
+    window.clearTimeout(this.wheelSnap);
+    this.wheelSnap = window.setTimeout(() => {
+      if (this.mode !== 'vault' || this.formation !== 'arc') return;
+      const landed = Math.round(this.scrollState.target);
+      gsap.killTweensOf(this.scrollState);
+      gsap.to(this.scrollState, {
+        target: landed,
+        duration: this.dur(0.28),
+        ease: 'power3.out',
+        overwrite: 'auto',
+      });
+    }, 80);
   }
 
   slotPose() {
@@ -1220,6 +1443,14 @@ export class StageManager {
     const slide = this.dur(0.34);
 
     this.flight = gsap.timeline({ onComplete: () => this.onInsertDone() });
+    gsap.killTweensOf(tape.group.scale);
+    this.flight.to(tape.group.scale, {
+      x: tape.restScale,
+      y: tape.restScale,
+      z: tape.restScale,
+      duration: fly,
+      ease: 'expo.out',
+    }, 0);
     this.flight.to(tape.group.position, {
       x: approach.x,
       y: approach.y,
@@ -1330,6 +1561,7 @@ export class StageManager {
     const qDeep = pose.quaternion.clone();
     const spin = { t: 0 };
     const land = this.presenceFor(tape.index);
+    const landScale = (this.formation === 'arc' ? this.ringScale(tape.index, this.scrollState.current) : 1) * tape.restScale;
 
     tape.group.visible = true;
     tape.group.position.copy(deep);
@@ -1373,6 +1605,14 @@ export class StageManager {
       duration: this.dur(0.72),
       ease: 'power3.out',
       onUpdate: () => tape.group.quaternion.slerpQuaternions(qDeep, qRack, spin.t),
+    }, 0.2);
+    gsap.killTweensOf(tape.group.scale);
+    this.flight.to(tape.group.scale, {
+      x: landScale,
+      y: landScale,
+      z: landScale,
+      duration: this.dur(0.72),
+      ease: 'expo.out',
     }, 0.2);
     this.flight.to(tape, {
       fade: land,

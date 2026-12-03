@@ -22,7 +22,7 @@ const dict = {
     procedural: 'PROCEDURAL SIGNAL',
     formationLabel: 'Rack formation',
     meta: 'META_SCRIPT',
-    formations: { skewed: 'Skewed', wave: 'Wave', shelf: 'Shelf', arc: 'Arc' },
+    formations: { skewed: 'Skewed', wave: 'Wave', shelf: 'Shelf', arc: 'Wheel' },
     metaKeys: {
       lens: 'LENS',
       body: 'BODY',
@@ -53,7 +53,7 @@ const dict = {
     procedural: '程序信号',
     formationLabel: '磁带队形',
     meta: '提示词脚本',
-    formations: { skewed: '斜列', wave: '波形', shelf: '层架', arc: '弧列' },
+    formations: { skewed: '斜列', wave: '波形', shelf: '层架', arc: '轮圈' },
     metaKeys: {
       lens: '镜头',
       body: '机身',

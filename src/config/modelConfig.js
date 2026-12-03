@@ -17,7 +17,7 @@ export const modelConfig = {
   useGLB: true,
   guides: false,
   monitor: {
-    path: '/models/pvm_monitor.glb',
+    path: '/models/pvm_monitor.glb?v=3',
     targetSize: 1.78,
     position: [-1.22, -0.06, 0.12],
     rotation: [0, 0.24, 0],
@@ -30,7 +30,7 @@ export const modelConfig = {
     },
   },
   tape: {
-    path: '/models/betacam.glb',
+    path: '/models/betacam.glb?v=3',
     targetSize: 0.9,
     forceSmoke: false,
     modelRotation: [0, 0, 0],
