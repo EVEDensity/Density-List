@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T14:12:00.000Z",
+  "title": "Design System: Broadcast Archive",
+  "extensions": {
+    "colorMeta": {
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "oklch(15% 0.001 286.1)",
+          "oklch(26% 0.001 286.1)",
+          "oklch(38% 0.003 286.1)",
+          "oklch(50% 0.004 286.1)",
+          "oklch(62% 0.004 286.1)",
+          "oklch(74% 0.002 286.1)",
+          "oklch(86% 0.001 286.1)",
+          "oklch(95% 0.001 286.1)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "#eae8e3",
+        "tonalRamp": [
+          "oklch(15% 0.001 88.6)",
+          "oklch(26% 0.002 88.6)",
+          "oklch(38% 0.005 88.6)",
+          "oklch(50% 0.007 88.6)",
+          "oklch(62% 0.007 88.6)",
+          "oklch(74% 0.004 88.6)",
+          "oklch(86% 0.002 88.6)",
+          "oklch(95% 0.001 88.6)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#6e6d6a",
+        "tonalRamp": [
+          "oklch(15% 0.001 91.5)",
+          "oklch(26% 0.003 91.5)",
+          "oklch(38% 0.005 91.5)",
+          "oklch(50% 0.008 91.5)",
+          "oklch(62% 0.008 91.5)",
+          "oklch(74% 0.005 91.5)",
+          "oklch(86% 0.002 91.5)",
+          "oklch(95% 0.001 91.5)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(234, 232, 227, 0.14)",
+        "tonalRamp": [
+          "oklch(15% 0.001 88.6)",
+          "oklch(26% 0.002 88.6)",
+          "oklch(38% 0.005 88.6)",
+          "oklch(50% 0.007 88.6)",
+          "oklch(62% 0.007 88.6)",
+          "oklch(74% 0.004 88.6)",
+          "oklch(86% 0.002 88.6)",
+          "oklch(95% 0.001 88.6)"
+        ]
+      },
+      "tally": {
+        "role": "primary",
+        "displayName": "Tally",
+        "canonical": "#d9381e",
+        "tonalRamp": [
+          "oklch(15% 0.030 31.9)",
+          "oklch(26% 0.064 31.9)",
+          "oklch(38% 0.133 31.9)",
+          "oklch(50% 0.201 31.9)",
+          "oklch(62% 0.191 31.9)",
+          "oklch(74% 0.121 31.9)",
+          "oklch(86% 0.052 31.9)",
+          "oklch(95% 0.030 31.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The slate title only. Natural case, balanced, max 16ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prompt copy. Natural case, max 62ch, selectable."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stamps, the slate bar, index chrome, and bracketed controls. Uppercase, tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chrome",
+        "value": "none",
+        "purpose": "Panels, rows, and buttons cast no shadow."
+      },
+      {
+        "name": "burn-in",
+        "value": "0 0 12px rgba(0, 0, 0, 0.45)",
+        "purpose": "The on-screen tally line and the timecode, so they stay readable on the picture."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-deck",
+        "value": "power3.out",
+        "purpose": "Default GSAP ease: seat into the slot, rotations, camera, formation, tally, and closing UI."
+      },
+      {
+        "name": "ease-travel",
+        "value": "expo.out",
+        "purpose": "Long travels: cassette approach, return to the rack, scroll-to, slate entrance, CRT horizontal scale."
+      },
+      {
+        "name": "insert-approach",
+        "value": "0.62s expo.out",
+        "purpose": "Cassette flight from the rack to the slot mouth."
+      },
+      {
+        "name": "insert-seat",
+        "value": "0.34s power3.out",
+        "purpose": "Cassette slide into the slot and fade."
+      },
+      {
+        "name": "eject-return",
+        "value": "0.72s expo.out",
+        "purpose": "Cassette travel from the slot mouth back to its rack pose."
+      },
+      {
+        "name": "camera-in",
+        "value": "1.05s power3.out",
+        "purpose": "Camera move from the vault frame to the screening frame."
+      },
+      {
+        "name": "camera-out",
+        "value": "0.9s power3.out",
+        "purpose": "Camera return to the vault frame."
+      },
+      {
+        "name": "scroll",
+        "value": "0.9s expo.out",
+        "purpose": "Index pick scrolls the rack to that reel."
+      },
+      {
+        "name": "formation",
+        "value": "1.15s power3.out",
+        "purpose": "Blend between Skewed, Wave, Shelf, and Arc."
+      },
+      {
+        "name": "slate-open",
+        "value": "0.7s expo.out",
+        "purpose": "META_SCRIPT entrance, 40px from the right, or 32px from below when compact."
+      },
+      {
+        "name": "slate-close",
+        "value": "0.45s power3.out",
+        "purpose": "META_SCRIPT exit."
+      },
+      {
+        "name": "index-open",
+        "value": "0.45s power3.out",
+        "purpose": "Index panel entrance."
+      },
+      {
+        "name": "index-close",
+        "value": "0.3s power3.out",
+        "purpose": "Index panel exit."
+      },
+      {
+        "name": "crt-power",
+        "value": "0.35s power3.out",
+        "purpose": "CRT flash fade and power-on. Horizontal scale uses expo.out over the same 0.35s."
+      },
+      {
+        "name": "grain",
+        "value": "0.9s steps(2) infinite",
+        "purpose": "Grain tile shift. Stopped under prefers-reduced-motion."
+      },
+      {
+        "name": "reduced",
+        "value": "0.01s",
+        "purpose": "Every deck tween when prefers-reduced-motion is set."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "HUD",
+      "kind": "nav",
+      "refersTo": "hud-control",
+      "description": "Top stamp and bracketed controls. Resting type is ash; hover, pressed, and expanded turn ivory.",
+      "html": "<div class=\"ds-hud\"><p class=\"ds-stamp\">BROADCAST_ARCHIVE <span class=\"ds-dim\">//</span> 01/24</p><div class=\"ds-hud-actions\"><button class=\"ds-hud-btn\" type=\"button\" aria-pressed=\"false\">[ SOUND: OFF ]</button><button class=\"ds-hud-btn\" type=\"button\">[ INDEX ]</button></div></div>",
+      "css": ".ds-hud { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 28px 32px; color: var(--ivory, #eae8e3); font-family: \"JetBrains Mono\", ui-monospace, monospace; } .ds-stamp { margin: 0; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-dim { color: var(--ash, #6e6d6a); } .ds-hud-actions { display: flex; gap: 18px; } .ds-hud-btn { font-family: inherit; font-size: 11px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ash, #6e6d6a); background: transparent; border: 0; border-radius: 0; padding: 0; cursor: pointer; } .ds-hud-btn:hover, .ds-hud-btn[aria-pressed=\"true\"], .ds-hud-btn[aria-expanded=\"true\"] { color: var(--ivory, #eae8e3); } .ds-hud-btn:focus-visible { outline: 1px solid rgba(234, 232, 227, 0.85); outline-offset: 3px; }"
+    },
+    {
+      "name": "Formation capsule",
+      "kind": "custom",
+      "refersTo": "formation-capsule",
+      "description": "The single frosted pill. Selects Skewed, Wave, Shelf, or Arc.",
+      "html": "<div class=\"ds-capsule\" role=\"tablist\"><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"true\">Skewed</button><span class=\"ds-pipe\" aria-hidden=\"true\">|</span><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Wave</button><span class=\"ds-pipe\" aria-hidden=\"true\">|</span><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Shelf</button><span class=\"ds-pipe\" aria-hidden=\"true\">|</span><button class=\"ds-tab\" type=\"button\" role=\"tab\" aria-selected=\"false\">Arc</button></div>",
+      "css": ".ds-capsule { display: inline-flex; align-items: center; gap: 2px; padding: 6px 8px; background: rgba(14, 14, 15, 0.72); border: 1px solid var(--line, rgba(234, 232, 227, 0.14)); border-radius: 999px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-family: \"JetBrains Mono\", ui-monospace, monospace; } .ds-tab { color: var(--ash, #6e6d6a); background: transparent; border: 0; border-radius: 999px; padding: 8px 12px; font-family: inherit; font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; } .ds-tab:hover { color: var(--ivory, #eae8e3); } .ds-tab[aria-selected=\"true\"] { color: var(--ivory, #eae8e3); background: rgba(234, 232, 227, 0.06); } .ds-tab:focus-visible { outline: 1px solid rgba(234, 232, 227, 0.85); outline-offset: 3px; } .ds-pipe { color: var(--ash, #6e6d6a); font-size: 10px; opacity: 0.7; }"
+    },
+    {
+      "name": "Slate action",
+      "kind": "button",
+      "refersTo": "slate-action",
+      "description": "Hairline footer action on the slate. Hover washes ivory; a confirmed copy turns tally.",
+      "html": "<div class=\"ds-action-row\"><button class=\"ds-action\" type=\"button\">[ COPY PROMPT ]</button><button class=\"ds-action is-copied\" type=\"button\">[ COPIED ]</button></div>",
+      "css": ".ds-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: \"JetBrains Mono\", ui-monospace, monospace; } .ds-action { border: 1px solid var(--line, rgba(234, 232, 227, 0.14)); border-radius: 0; background: transparent; color: var(--ivory, #eae8e3); padding: 12px 10px; font-family: inherit; font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; cursor: pointer; } .ds-action:hover { background: rgba(234, 232, 227, 0.06); } .ds-action.is-copied { color: var(--tally, #d9381e); } .ds-action:focus-visible { outline: 1px solid rgba(234, 232, 227, 0.85); outline-offset: 3px; }"
+    },
+    {
+      "name": "Index",
+      "kind": "card",
+      "refersTo": "index-panel",
+      "description": "Square catalog of reel id and title. The focused row fills a 4% ivory wash.",
+      "html": "<div class=\"ds-index\"><div class=\"ds-index-head\"><span>INDEX</span><button class=\"ds-index-close\" type=\"button\">[ CLOSE ]</button></div><button class=\"ds-index-row is-on\" type=\"button\"><span>01</span><span class=\"ds-index-name\">Salt Wind Over Concrete</span></button><button class=\"ds-index-row\" type=\"button\"><span>02</span><span class=\"ds-index-name\">Night Ferry, Unmanned</span></button></div>",
+      "css": ".ds-index { width: min(420px, calc(100vw - 48px)); background: rgba(11, 11, 12, 0.94); border: 1px solid var(--line, rgba(234, 232, 227, 0.14)); border-radius: 0; color: var(--ash, #6e6d6a); font-family: \"JetBrains Mono\", ui-monospace, monospace; } .ds-index-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line, rgba(234, 232, 227, 0.14)); letter-spacing: 0.16em; font-size: 11px; text-transform: uppercase; } .ds-index-close { color: var(--ash, #6e6d6a); background: transparent; border: 0; border-radius: 0; padding: 0; font: inherit; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; } .ds-index-close:hover { color: var(--ivory, #eae8e3); } .ds-index-row { width: 100%; display: grid; grid-template-columns: 42px 1fr; gap: 12px; text-align: left; padding: 11px 16px; border: 0; border-bottom: 1px solid rgba(234, 232, 227, 0.08); border-radius: 0; background: transparent; color: var(--ash, #6e6d6a); letter-spacing: 0.08em; text-transform: none; font-family: inherit; font-size: 11px; cursor: pointer; } .ds-index-name { letter-spacing: 0.04em; } .ds-index-row:hover, .ds-index-row.is-on { color: var(--ivory, #eae8e3); background: rgba(234, 232, 227, 0.04); } .ds-index-row:focus-visible, .ds-index-close:focus-visible { outline: 1px solid rgba(234, 232, 227, 0.85); outline-offset: 3px; }"
+    },
+    {
+      "name": "META_SCRIPT",
+      "kind": "card",
+      "refersTo": "meta-script",
+      "description": "The prompt slate. Serif title, mono metadata, and the live timecode in tally.",
+      "html": "<aside class=\"ds-slate\"><div class=\"ds-slate-bar\"><span>META_SCRIPT</span><span class=\"ds-slate-id\">01</span></div><div class=\"ds-slate-body\"><h1 class=\"ds-title\">Salt Wind Over Concrete</h1><dl class=\"ds-meta\"><dt>LENS</dt><dd>40mm</dd><dt>FPS</dt><dd>24</dd></dl><article class=\"ds-prompt is-now\"><button class=\"ds-jump\" type=\"button\"><span class=\"ds-tc\">00:00:00:00</span><span class=\"ds-slug\">ESTABLISH</span></button><p class=\"ds-copy\">A sea wall of poured concrete, waist-high, running out of frame left.</p></article></div></aside>",
+      "css": ".ds-slate { width: min(440px, 38vw); color: var(--ivory, #eae8e3); background-color: rgba(11, 11, 12, 0.9); background-image: linear-gradient(rgba(234, 232, 227, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(234, 232, 227, 0.08) 1px, transparent 1px); background-size: 48px 48px; border-left: 1px solid var(--line, rgba(234, 232, 227, 0.14)); border-radius: 0; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); font-family: \"JetBrains Mono\", ui-monospace, monospace; } .ds-slate-bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px 16px; border-bottom: 1px solid var(--line, rgba(234, 232, 227, 0.14)); color: var(--ash, #6e6d6a); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; } .ds-slate-id { color: var(--ivory, #eae8e3); font-variant-numeric: tabular-nums; } .ds-slate-body { padding: 26px 28px 28px; } .ds-title { margin: 0 0 18px; max-width: 16ch; font-family: \"Cormorant Garamond\", \"Palatino Linotype\", Palatino, serif; font-weight: 500; font-size: clamp(36px, 4vw, 52px); line-height: 0.92; letter-spacing: -0.025em; text-transform: none; } .ds-meta { display: grid; grid-template-columns: 92px 1fr; gap: 9px 12px; margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; } .ds-meta dt { margin: 0; color: var(--ash, #6e6d6a); } .ds-meta dd { margin: 0; color: var(--ivory, #eae8e3); font-variant-numeric: tabular-nums; } .ds-prompt { margin-top: 22px; padding: 16px 0 18px; border-top: 1px solid var(--line, rgba(234, 232, 227, 0.14)); border-bottom: 1px solid var(--line, rgba(234, 232, 227, 0.14)); } .ds-jump { display: flex; justify-content: space-between; gap: 16px; width: 100%; margin: 0 0 10px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ivory, #eae8e3); font-family: inherit; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-align: left; cursor: pointer; } .ds-slug { color: var(--ash, #6e6d6a); } .ds-prompt.is-now .ds-tc { color: var(--tally, #d9381e); } .ds-prompt.is-now .ds-slug { color: var(--ivory, #eae8e3); } .ds-copy { margin: 0; max-width: 62ch; color: var(--ivory, #eae8e3); font-size: 12px; font-weight: 400; line-height: 1.65; letter-spacing: 0.01em; text-transform: none; } .ds-jump:focus-visible { outline: 1px solid rgba(234, 232, 227, 0.85); outline-offset: 3px; }"
+    },
+    {
+      "name": "CRT burn-in",
+      "kind": "custom",
+      "refersTo": "burn-in",
+      "description": "On-screen tally and timecode in the 960×720 plate. The pip is tally while the picture is live.",
+      "html": "<div class=\"ds-well\"><div class=\"ds-burn-top\"><span class=\"ds-pip\"></span><span>[ REC • PLAY ]</span></div><div class=\"ds-burn-bottom\"><span>00:00:04:12</span></div></div>",
+      "css": ".ds-well { position: relative; width: 960px; height: 720px; background: #000000; color: var(--ivory, #eae8e3); font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; border-radius: 0; overflow: hidden; } .ds-well::after { content: \"\"; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0.28) 1px, transparent 1px, transparent 4px); opacity: 0.18; pointer-events: none; } .ds-burn-top, .ds-burn-bottom { position: absolute; left: 28px; right: 28px; z-index: 1; display: flex; align-items: center; gap: 12px; text-shadow: 0 0 12px rgba(0, 0, 0, 0.45); } .ds-burn-top { top: 26px; } .ds-burn-bottom { bottom: 24px; justify-content: flex-end; } .ds-pip { width: 14px; height: 14px; background: var(--tally, #d9381e); display: inline-block; }"
+    },
+    {
+      "name": "Drop veil",
+      "kind": "custom",
+      "refersTo": "drop-veil",
+      "description": "Full-frame hairline shown while a local video is dragged over the bay.",
+      "html": "<div class=\"ds-drop\">DROP TO PREVIEW</div>",
+      "css": ".ds-drop { display: grid; place-items: center; min-height: 160px; border: 1px solid rgba(234, 232, 227, 0.4); border-radius: 0; background: rgba(11, 11, 12, 0.28); color: var(--ivory, #eae8e3); letter-spacing: 0.2em; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 12px; font-weight: 400; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadcast Bay",
+    "overview": "The archive is a broadcast bay: a black PVM in a void, and a rack of smoked Betacam cassettes receding into fog. The visitor scrolls the rack, seats a tape in the side bay, and the monitor answers with a picture and the prompt that belongs to it. Chrome is a set of stamps and one frosted capsule. The prompt is read on a 1px swiss grid, in the same mono that prints the timecode.\n\nThe room stays sparse. Ivory carries what must be read, ash carries what locates it, and tally burns only while a reel is live. Metal is anodized and the cassettes are smoked acrylic under thin studio bars. Motion is a deck: GSAP power3.out and expo.out, with no bounce. A missing file still holds a moving picture and a running timecode. The page itself does not scroll.",
+    "keyCharacteristics": [
+      "Void room, ivory type, ash notation, one tally lamp",
+      "Self-hosted Cormorant Garamond for the slate title, JetBrains Mono for the machine",
+      "Square hairline panels, and a single pill for the formation capsule",
+      "Depth from fog, clearcoat, and frost, with flat DOM chrome",
+      "GSAP power3.out and expo.out, collapsed under reduced motion"
+    ],
+    "rules": [
+      {
+        "name": "The Tally Rule",
+        "body": "Tally is a lamp. It marks a live reel and a confirmed copy. It does not fill a panel, a button, or a background.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Palette Rule",
+        "body": "UI chrome uses the five root colors. Lamp colors, chassis metal, and the washes inside a fallback picture stay materials of the bay.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Cormorant Garamond is the title. JetBrains Mono is the machine. A new surface does not add a third family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bracket Rule",
+        "body": "Controls are words in square brackets. The formation names sit in the capsule without brackets.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Chrome Rule",
+        "body": "Panels, rows, and buttons cast no shadow. Depth belongs to the mesh, the fog, and the frost.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Deck Rule",
+        "body": "Motion eases with GSAP power3.out or expo.out only. expo.out carries the long travels: the cassette approach (0.62s), the return to the rack (0.72s), scroll-to (0.9s), the slate entrance (0.7s), and the CRT's horizontal scale (0.35s). power3.out covers the seat into the slot (0.34s), rotations, camera moves (1.05s in, 0.9s out), the formation blend (1.15s), and closing UI. prefers-reduced-motion shortens tweens to 0.01s and stops the grain.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do paint the room, the clear color, and the fog with void.",
+      "Do set titles, numerals, and prompt copy in ivory, and set locating notation in ash.",
+      "Do draw panels, rows, and the capsule with a 1px hairline.",
+      "Do spend tally on the live pip, the current prompt timecode, and a confirmed copy.",
+      "Do keep Cormorant Garamond on the title and JetBrains Mono on the machine text, self-hosted, with the shipped fallbacks.",
+      "Do ease motion with power3.out or expo.out, and honor reduced motion.",
+      "Do keep cassette and screen-glass materials on opacity and clearcoat, with transmission at 0.",
+      "Do keep the formation control as the single frosted capsule."
+    ],
+    "donts": [
+      "Don't add a hue beyond void, ivory, ash, and tally for chrome. Picture washes stay inside the screen.",
+      "Don't fill a panel or a button with tally.",
+      "Don't round the slate, the index, or the action buttons.",
+      "Don't put a box-shadow on chrome. The burn-in glow stays on the picture.",
+      "Don't use elastic, bounce, or overshoot easing.",
+      "Don't use neon or a purple-blue gradient.",
+      "Don't replace bracketed words with glyph icons.",
+      "Don't replace the rack with a thumbnail grid or a row of equal cards."
+    ]
+  }
+}
