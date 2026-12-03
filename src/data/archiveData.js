@@ -34,31 +34,31 @@ export const META_KEYS = [
 export const archive = [
   {
     id: '01',
-    title: 'Salt Wind Over Concrete',
+    title: 'Infinite Poolrooms',
     videoUrl: '/videos/01.mp4',
     metadata: {
-      lens: '40mm',
-      body: 'Arriflex 235',
-      ratio: '2.39:1',
-      fps: 24,
-      gate: '4-perf',
+      lens: '24mm',
+      body: 'Digital plate',
+      ratio: '16:9',
+      fps: 30,
+      gate: '1080p',
       process: 'Hi3D pass 04',
     },
     prompts: [
       {
         t: 0,
         slug: 'ESTABLISH',
-        text: 'A sea wall of poured concrete, waist-high, running out of frame left. Salt haze flattens the horizon. 40mm, eye height, the camera already on a slow lateral move, no stabiliser heroism. Overcast, no sun disc. Fine grain, slightly warm print.',
+        text: 'An endless indoor pool, yellow tile and still water under a grid of fluorescent tubes. 24mm, eye height, no people and no exit in frame. The camera is already drifting forward, as if the room repeats past the far wall.',
       },
       {
-        t: 4.5,
+        t: 11,
         slug: 'DRIFT',
-        text: 'The move continues. Wind worries a scrap of fishing line caught on the wall. Focus sits on the concrete lip, the sea a soft grey band. No people. No music in the image. Hold the lateral pace steady, as if the dolly is a tide.',
+        text: 'Keep the move level. Columns and lane lines slide past and return in the same order. Reflections stay too clean. A hum sits in the lights. Do not reveal a door, a window, or the outside.',
       },
       {
-        t: 9.5,
+        t: 22,
         slug: 'HOLD',
-        text: 'Arrive and stop. A single gull crosses the upper third and leaves the frame empty. Let the wall and the water sit for a long beat. End on the texture of salt dried into the formwork holes.',
+        text: 'Arrive at another identical bay and let the drift die. Water, tile, and tubes hold. The next room is already the same room. End before any title or cut to black.',
       },
     ],
   },

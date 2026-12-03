@@ -2,10 +2,12 @@ import gsap from 'gsap';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 
 export class ScreeningRoom {
-  constructor({ reduced = false, onEject, onSeek } = {}) {
+  constructor({ reduced = false, onEject, onSeek, onFold } = {}) {
     this.reduced = reduced;
     this.onEject = onEject;
     this.onSeek = onSeek;
+    this.onFold = onFold;
+    this.folded = false;
     this.entry = null;
     this.openState = false;
     this.currentPrompt = -1;
@@ -29,6 +31,7 @@ export class ScreeningRoom {
 
     root.innerHTML = `
       <div class="slate-bar">
+        <button type="button" id="fold-btn">[ FOLD ]</button>
         <span>META_SCRIPT</span>
         <span class="slate-id" id="slate-id">01</span>
       </div>
@@ -45,6 +48,15 @@ export class ScreeningRoom {
 
     root.querySelector('#copy-btn').addEventListener('click', () => this.copy());
     root.querySelector('#eject-btn').addEventListener('click', () => this.onEject?.());
+    root.querySelector('#fold-btn').addEventListener('click', () => this.fold());
+    this.tab = document.createElement('button');
+    this.tab.type = 'button';
+    this.tab.id = 'script-tab';
+    this.tab.textContent = '[ SCRIPT ]';
+    this.tab.hidden = true;
+    this.tab.setAttribute('aria-expanded', 'false');
+    this.tab.addEventListener('click', () => this.expand());
+    document.body.appendChild(this.tab);
     this.copyBtn = root.querySelector('#copy-btn');
     this.titleEl = root.querySelector('#slate-title');
     this.idEl = root.querySelector('#slate-id');
@@ -56,6 +68,8 @@ export class ScreeningRoom {
   open(entry) {
     this.entry = entry;
     this.currentPrompt = -1;
+    this.folded = false;
+    if (this.tab) this.tab.hidden = true;
     this.render(entry);
     this.openState = true;
     this.root.setAttribute('aria-hidden', 'false');
@@ -75,9 +89,48 @@ export class ScreeningRoom {
     );
   }
 
+  fold() {
+    if (!this.openState || this.folded) return;
+    this.folded = true;
+    const compact = this.compactQuery.matches;
+    this.tab.hidden = false;
+    this.tab.setAttribute('aria-expanded', 'false');
+    gsap.killTweensOf(this.root);
+    gsap.to(this.root, {
+      autoAlpha: 0,
+      x: compact ? 0 : 36,
+      y: compact ? 28 : 0,
+      duration: this.dur(0.55),
+      ease: 'power3.out',
+      overwrite: 'auto',
+      onComplete: () => this.root.setAttribute('aria-hidden', 'true'),
+    });
+    this.onFold?.(true);
+  }
+
+  expand() {
+    if (!this.openState || !this.folded) return;
+    this.folded = false;
+    this.tab.hidden = true;
+    this.tab.setAttribute('aria-expanded', 'true');
+    this.root.setAttribute('aria-hidden', 'false');
+    gsap.killTweensOf(this.root);
+    gsap.to(this.root, {
+      autoAlpha: 1,
+      x: 0,
+      y: 0,
+      duration: this.dur(0.6),
+      ease: 'expo.out',
+      overwrite: 'auto',
+    });
+    this.onFold?.(false);
+  }
+
   close() {
     if (!this.openState && this.root.getAttribute('aria-hidden') === 'true') return;
     this.openState = false;
+    this.folded = false;
+    if (this.tab) this.tab.hidden = true;
     const compact = this.compactQuery.matches;
     gsap.killTweensOf(this.root);
     gsap.to(this.root, {

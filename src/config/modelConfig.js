@@ -14,13 +14,15 @@ import * as THREE from 'three';
  * 磁带材质不要开 transmission。队列用 opacity + clearcoat，靠棚拍条形光出亚克力边。
  */
 export const modelConfig = {
-  useGLB: false,
+  useGLB: true,
   guides: false,
   monitor: {
     path: '/models/pvm_monitor.glb',
     targetSize: 1.78,
     position: [-1.22, -0.06, 0.12],
     rotation: [0, 0.24, 0],
+    // Spins only the loaded mesh, so the screen overlay can stay put.
+    modelRotation: [0, 0, 0],
     chassis: {
       width: 1.72,
       height: 1.46,
@@ -29,15 +31,16 @@ export const modelConfig = {
   },
   tape: {
     path: '/models/betacam.glb',
-    targetSize: 0.78,
+    targetSize: 0.9,
     forceSmoke: false,
+    modelRotation: [0, 0, 0],
   },
   screen: {
-    position: [0, 0.14, 0.6],
+    position: [0, 0.16, 0.91],
     rotation: [0, 0, 0],
-    width: 1.12,
-    height: 0.84,
-    curvature: 0.026,
+    width: 1.18,
+    height: 0.86,
+    curvature: 0.016,
   },
   slot: {
     position: [0.92, -0.16, 0.02],

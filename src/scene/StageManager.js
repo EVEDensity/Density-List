@@ -140,6 +140,7 @@ export class StageManager {
     this._corner = new THREE.Vector3();
     this.look = new THREE.Vector3();
     this.scanProxy = { p: -0.3 };
+    this.slateFolded = false;
   }
 
   dur(seconds) {
@@ -151,17 +152,20 @@ export class StageManager {
       return {
         vault: { x: -0.02, y: 0.24, z: 6.85, lx: -0.22, ly: 0.0, lz: 0.16 },
         screen: { x: 0.05, y: 0.12, z: 6.2, lx: -0.2, ly: -0.02, lz: 0.04 },
+        watch: { x: -0.15, y: 0.08, z: 5.4, lx: -0.55, ly: 0.0, lz: 0.1 },
       };
     }
     if (aspect < 1.2) {
       return {
         vault: { x: 0.12, y: 0.48, z: 7.7, lx: -0.32, ly: 0.06, lz: 0 },
         screen: { x: -0.28, y: 0.26, z: 5.2, lx: -1.1, ly: 0.14, lz: 0 },
+        watch: { x: -1.05, y: 0.16, z: 4.2, lx: -1.2, ly: 0.06, lz: 0.1 },
       };
     }
     return {
       vault: { x: 0.05, y: 0.32, z: 5.05, lx: -0.18, ly: -0.02, lz: 0.1 },
-      screen: { x: -0.42, y: 0.18, z: 3.35, lx: -1.05, ly: 0.06, lz: 0.08 },
+        screen: { x: -0.42, y: 0.18, z: 3.35, lx: -1.05, ly: 0.06, lz: 0.08 },
+        watch: { x: -1.18, y: 0.08, z: 2.85, lx: -1.22, ly: 0.04, lz: 0.14 },
     };
   }
 
@@ -306,7 +310,10 @@ export class StageManager {
     let usedGLB = false;
     if (modelConfig.useGLB) {
       try {
-        rig.add(await this.loadTemplate(cfg.path, cfg.targetSize));
+        const loaded = await this.loadTemplate(cfg.path, cfg.targetSize);
+        const spin = cfg.modelRotation || [0, 0, 0];
+        loaded.rotation.set(spin[0], spin[1], spin[2]);
+        rig.add(loaded);
         usedGLB = true;
       } catch (error) {
         console.warn('PVM GLB unavailable, using procedural chassis.', error);
@@ -717,17 +724,21 @@ export class StageManager {
       this.computeForm(this.formation, index, 0, built.formPos, built.formEuler);
       built.group.position.copy(built.formPos);
       built.group.rotation.set(built.formEuler.x, built.formEuler.y, built.formEuler.z);
-      built.group.scale.setScalar(1.16);
+      if (!template) built.group.scale.setScalar(1.16);
       this.scene.add(built.group);
       this.tapes.push(built);
     });
   }
 
   tapeFromTemplate(template, entry, index) {
-    const group = template.clone(true);
+    const group = new THREE.Group();
+    const model = template.clone(true);
+    const spin = modelConfig.tape.modelRotation || [0, 0, 0];
+    model.rotation.set(spin[0], spin[1], spin[2]);
+    group.add(model);
     group.name = `tape-${entry.id}`;
     const slots = [];
-    group.traverse((obj) => {
+    model.traverse((obj) => {
       if (!obj.isMesh) return;
       const source = Array.isArray(obj.material) ? obj.material : [obj.material];
       const cloned = source.map((mat) => {
@@ -993,6 +1004,7 @@ export class StageManager {
       this.idleMap.needsUpdate = true;
     }
 
+    if (this.screenRig) this.screenRig.visible = this.mode !== 'vault';
     if (this.plateOn) this.projectPlate();
     this.emit();
   }
@@ -1071,6 +1083,13 @@ export class StageManager {
     this.canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
       this.fail(new Error('The graphics context was lost. Reload the page.'));
+    });
+    this.canvas.addEventListener('webglcontextrestored', () => {
+      const node = document.getElementById('boot-error');
+      if (node) {
+        node.hidden = true;
+        node.textContent = '';
+      }
     });
   }
 
@@ -1287,6 +1306,7 @@ export class StageManager {
     if (!tape || this.mode === 'ejecting') return;
     this.mode = 'ejecting';
     document.body.dataset.mode = 'ejecting';
+    this.slateFolded = false;
     this.live = false;
     this.powerTl?.kill();
     this.stopMedia();
@@ -1752,6 +1772,20 @@ export class StageManager {
     this.plate.style.transform = css;
   }
 
+  setSlateFolded(folded) {
+    this.slateFolded = folded;
+    if (this.mode !== 'screening' && this.mode !== 'inserting') return;
+    const shot = folded ? this.frames.watch : this.frames.screen;
+    if (!shot) return;
+    gsap.killTweensOf(this.cam);
+    gsap.to(this.cam, {
+      ...shot,
+      duration: this.dur(0.9),
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
+  }
+
   fitFrame() {
     const width = window.innerWidth;
     const height = Math.max(window.innerHeight, 1);
@@ -1761,9 +1795,8 @@ export class StageManager {
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
     if (this.mode === 'vault') Object.assign(this.cam, this.frames.vault);
-    else if (this.mode === 'screening' || this.mode === 'inserting') {
-      Object.assign(this.cam, this.frames.screen);
-    }
+    else if (this.slateFolded && this.frames.watch) Object.assign(this.cam, this.frames.watch);
+    else Object.assign(this.cam, this.frames.screen);
   }
 
   onResize() {

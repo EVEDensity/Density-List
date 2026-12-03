@@ -36,6 +36,9 @@ const room = new ScreeningRoom({
   onSeek(time) {
     stage.seek(time);
   },
+  onFold(folded) {
+    stage.setSlateFolded(folded);
+  },
 });
 
 const stage = new StageManager({
