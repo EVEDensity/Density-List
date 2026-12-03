@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
+import { i18n, titleOf, promptOf, metaLabel } from '../i18n.js';
 
 export class ScreeningRoom {
   constructor({ reduced = false, onEject, onSeek, onFold } = {}) {
@@ -19,6 +20,17 @@ export class ScreeningRoom {
     gsap.set(this.root, { autoAlpha: 0, x: 36, y: 0 });
   }
 
+  applyChrome() {
+    if (this.foldBtn) this.foldBtn.textContent = i18n.t('fold');
+    if (this.metaLabel) this.metaLabel.textContent = i18n.t('meta');
+    if (this.tab) this.tab.textContent = i18n.t('script');
+    if (this.copyBtn && !this.copyBtn.classList.contains('is-copied')) {
+      this.copyBtn.textContent = i18n.t('copy');
+    }
+    const eject = this.root.querySelector('#eject-btn');
+    if (eject) eject.textContent = i18n.t('eject');
+  }
+
   dur(seconds) {
     return this.reduced ? 0.01 : seconds;
   }
@@ -31,8 +43,8 @@ export class ScreeningRoom {
 
     root.innerHTML = `
       <div class="slate-bar">
-        <button type="button" id="fold-btn">[ FOLD ]</button>
-        <span>META_SCRIPT</span>
+        <button type="button" id="fold-btn"></button>
+        <span id="slate-meta-label"></span>
         <span class="slate-id" id="slate-id">01</span>
       </div>
       <div class="script-body">
@@ -52,16 +64,28 @@ export class ScreeningRoom {
     this.tab = document.createElement('button');
     this.tab.type = 'button';
     this.tab.id = 'script-tab';
-    this.tab.textContent = '[ SCRIPT ]';
-    this.tab.hidden = true;
-    this.tab.setAttribute('aria-expanded', 'false');
-    this.tab.addEventListener('click', () => this.expand());
-    document.body.appendChild(this.tab);
+    this.tab.textContent = '';
+    this.foldBtn = root.querySelector('#fold-btn');
+    this.metaLabel = root.querySelector('#slate-meta-label');
     this.copyBtn = root.querySelector('#copy-btn');
     this.titleEl = root.querySelector('#slate-title');
     this.idEl = root.querySelector('#slate-id');
     this.metaEl = root.querySelector('#slate-meta');
     this.promptsEl = root.querySelector('#slate-prompts');
+    this.tab.hidden = true;
+    this.tab.setAttribute('aria-expanded', 'false');
+    this.tab.addEventListener('click', () => this.expand());
+    document.body.appendChild(this.tab);
+    this.applyChrome();
+    i18n.on(() => {
+      this.applyChrome();
+      if (this.entry && this.openState) {
+        const time = this.lastTime || 0;
+        this.currentPrompt = -1;
+        this.render(this.entry);
+        this.update(time);
+      }
+    });
     return root;
   }
 
@@ -148,13 +172,13 @@ export class ScreeningRoom {
 
   render(entry) {
     this.idEl.textContent = entry.id;
-    this.titleEl.textContent = entry.title;
+    this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();
-    for (const [key, label] of META_KEYS) {
+    for (const [key] of META_KEYS) {
       const value = entry.metadata?.[key];
       if (value == null || value === '') continue;
       const dt = document.createElement('dt');
-      dt.textContent = label;
+      dt.textContent = metaLabel(key);
       const dd = document.createElement('dd');
       dd.textContent = String(value);
       this.metaEl.append(dt, dd);
@@ -171,15 +195,16 @@ export class ScreeningRoom {
       jump.className = 'prompt-jump';
       const tc = document.createElement('span');
       tc.className = 'prompt-tc';
+      const spoken = promptOf(entry, index, prompt);
       tc.textContent = formatTimecode(prompt.t, fps);
       const slug = document.createElement('span');
       slug.className = 'prompt-slug';
-      slug.textContent = prompt.slug;
+      slug.textContent = spoken.slug;
       jump.append(tc, slug);
       jump.addEventListener('click', () => this.onSeek?.(prompt.t));
       const text = document.createElement('p');
       text.className = 'prompt-text';
-      text.textContent = prompt.text;
+      text.textContent = spoken.text;
       block.append(jump, text);
       this.promptsEl.append(block);
       this.promptNodes[index] = block;
@@ -188,6 +213,7 @@ export class ScreeningRoom {
   }
 
   update(time) {
+    this.lastTime = time;
     if (!this.entry || !this.openState) return;
     const prompts = this.entry.prompts;
     let current = 0;
@@ -205,18 +231,19 @@ export class ScreeningRoom {
     const entry = this.entry;
     if (!entry) return '';
     const fps = Number(entry.metadata?.fps) || 24;
-    const lines = [entry.title, ''];
-    for (const [key, label] of META_KEYS) {
+    const lines = [titleOf(entry), ''];
+    for (const [key] of META_KEYS) {
       const value = entry.metadata?.[key];
       if (value == null || value === '') continue;
-      lines.push(`${label}  ${value}`);
+      lines.push(`${metaLabel(key)}  ${value}`);
     }
     lines.push('');
-    for (const prompt of entry.prompts) {
-      lines.push(`[${formatTimecode(prompt.t, fps)}]  ${prompt.slug}`);
-      lines.push(prompt.text);
+    entry.prompts.forEach((prompt, index) => {
+      const spoken = promptOf(entry, index, prompt);
+      lines.push(`[${formatTimecode(prompt.t, fps)}]  ${spoken.slug}`);
+      lines.push(spoken.text);
       lines.push('');
-    }
+    });
     return lines.join('\n').trim();
   }
 
@@ -230,7 +257,7 @@ export class ScreeningRoom {
     } catch {
       ok = this.copyFallback(text);
     }
-    this.copyBtn.textContent = ok ? '[ COPIED ]' : '[ COPY FAILED ]';
+    this.copyBtn.textContent = ok ? i18n.t('copied') : i18n.t('copyFailed');
     this.copyBtn.classList.toggle('is-copied', ok);
     window.clearTimeout(this.copyTimer);
     this.copyTimer = window.setTimeout(() => this.resetCopy(), 1600);
@@ -256,7 +283,7 @@ export class ScreeningRoom {
 
   resetCopy() {
     if (!this.copyBtn) return;
-    this.copyBtn.textContent = '[ COPY PROMPT ]';
+    this.copyBtn.textContent = i18n.t('copy');
     this.copyBtn.classList.remove('is-copied');
   }
 }

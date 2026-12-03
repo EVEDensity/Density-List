@@ -223,7 +223,31 @@ button {
 
 .hud-actions {
   display: flex;
+  align-items: center;
   gap: 18px;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.lang-switch button {
+  color: var(--ash);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.lang-switch button[aria-pressed="true"],
+.lang-switch button:hover {
+  color: var(--ivory);
+}
+
+.lang-switch .pipe {
+  color: var(--ash);
+  font-size: 11px;
 }
 
 .hud-actions button,

@@ -27,10 +27,15 @@
 
     <header class="hud-top">
       <p class="stamp">
-        BROADCAST_ARCHIVE <span class="dim">//</span>
+        <span id="stamp-name">BROADCAST_ARCHIVE</span> <span class="dim">//</span>
         <span id="stamp-reel">01/24</span>
       </p>
       <div class="hud-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <span class="pipe" aria-hidden="true">|</span>
+          <button type="button" data-lang="zh" aria-pressed="false">中</button>
+        </div>
         <button type="button" id="sound-btn" aria-pressed="false">[ SOUND: OFF ]</button>
         <button type="button" id="index-btn" aria-expanded="false" aria-controls="index-panel">
           [ INDEX ]
@@ -61,7 +66,7 @@
 
     <div id="index-panel" aria-hidden="true">
       <div class="index-head">
-        <span>INDEX</span>
+        <span id="index-label">INDEX</span>
         <button type="button" id="index-close">[ CLOSE ]</button>
       </div>
       <div id="index-list"></div>

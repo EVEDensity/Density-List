@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { modelConfig, normalizeModel } from '../config/modelConfig.js';
 import { formatTimecode } from '../data/archiveData.js';
+import { i18n, titleOf } from '../i18n.js';
 
 const FOCUS = new THREE.Vector3(0.42, -0.1, 0.36);
 const FORMATIONS = new Set(['skewed', 'wave', 'shelf', 'arc']);
@@ -650,7 +651,8 @@ export class StageManager {
     const pip = document.createElement('span');
     pip.className = 'pip';
     const rec = document.createElement('span');
-    rec.textContent = '[ REC • PLAY ]';
+    rec.textContent = i18n.t('rec');
+    this.recEl = rec;
     burnTop.append(pip, rec);
     const burnBottom = document.createElement('div');
     burnBottom.className = 'burn-bottom';
@@ -660,6 +662,9 @@ export class StageManager {
     burnBottom.append(tc);
     plate.append(raster, vignette, flash, scan, burnTop, burnBottom);
     document.body.append(plate);
+    i18n.on(() => {
+      if (this.recEl) this.recEl.textContent = i18n.t('rec');
+    });
 
     this.plate = plate;
     this.videoEl = video;
@@ -1584,7 +1589,7 @@ export class StageManager {
     this.virtualTime = 0;
     this.tallyOn(true);
     if (this.videoEl && this.activeEntry) {
-      this.videoEl.setAttribute('aria-label', this.activeEntry.title);
+      this.videoEl.setAttribute('aria-label', titleOf(this.activeEntry));
     }
   }
 
@@ -1715,19 +1720,20 @@ export class StageManager {
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#EAE8E3';
     ctx.font = '500 68px "Cormorant Garamond", serif';
-    this.wrapTitle(ctx, entry?.title || '', w / 2, h * 0.46, w * 0.72);
+    this.wrapTitle(ctx, titleOf(entry), w / 2, h * 0.46, w * 0.72);
     ctx.font = '400 18px "JetBrains Mono", monospace';
     ctx.fillStyle = '#6E6D6A';
-    ctx.fillText('PROCEDURAL SIGNAL', w / 2, h * 0.78);
+    ctx.fillText(i18n.t('procedural'), w / 2, h * 0.78);
     ctx.fillText(entry?.videoUrl || '', w / 2, h * 0.84);
   }
 
   wrapTitle(ctx, title, x, y, maxWidth) {
-    const words = title.split(' ');
+    const words = title.includes(' ') ? title.split(' ') : [...title];
+    const joiner = title.includes(' ') ? ' ' : '';
     const lines = [];
     let line = '';
     for (const word of words) {
-      const test = line ? `${line} ${word}` : word;
+      const test = line ? `${line}${joiner}${word}` : word;
       if (ctx.measureText(test).width > maxWidth && line) {
         lines.push(line);
         line = word;

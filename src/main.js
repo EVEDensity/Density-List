@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { archive, pad } from './data/archiveData.js';
 import { StageManager } from './scene/StageManager.js';
 import { ScreeningRoom } from './ui/ScreeningRoom.js';
+import { i18n, titleOf } from './i18n.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const totalLabel = pad(archive.length);
@@ -12,6 +13,9 @@ const focusCurrent = document.getElementById('focus-current');
 const focusTotal = document.getElementById('focus-total');
 const soundBtn = document.getElementById('sound-btn');
 const indexBtn = document.getElementById('index-btn');
+const indexLabel = document.getElementById('index-label');
+const stampName = document.getElementById('stamp-name');
+const langSwitch = document.getElementById('lang-switch');
 const indexPanel = document.getElementById('index-panel');
 const indexList = document.getElementById('index-list');
 const indexClose = document.getElementById('index-close');
@@ -59,8 +63,8 @@ const stage = new StageManager({
       stampReel.textContent = label;
       focusCurrent.textContent = pad(state.focus + 1);
       document.title = state.entry
-        ? `${pad(state.focus + 1)} ${state.entry.title} — Broadcast Archive`
-        : 'Broadcast Archive';
+        ? `${pad(state.focus + 1)} ${titleOf(state.entry)} — ${i18n.t('docTitle')}`
+        : i18n.t('docTitle');
       indexList.querySelectorAll('.index-row').forEach((row) => {
         row.classList.toggle('is-on', Number(row.dataset.index) === state.focus);
       });
@@ -73,7 +77,7 @@ const stage = new StageManager({
 });
 
 function syncSound(on) {
-  soundBtn.textContent = on ? '[ SOUND: ON ]' : '[ SOUND: OFF ]';
+  soundBtn.textContent = on ? i18n.t('soundOn') : i18n.t('soundOff');
   soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
 }
 
@@ -96,6 +100,7 @@ soundBtn.addEventListener('click', () => {
 });
 
 function buildIndex() {
+  indexList.replaceChildren();
   archive.forEach((entry, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -106,7 +111,7 @@ function buildIndex() {
     id.textContent = entry.id;
     const name = document.createElement('span');
     name.className = 'index-name';
-    name.textContent = entry.title;
+    name.textContent = titleOf(entry);
     button.append(id, name);
     button.addEventListener('click', () => pickIndex(index));
     indexList.append(button);
@@ -152,13 +157,52 @@ indexBtn.addEventListener('click', () => {
 });
 indexClose.addEventListener('click', closeIndex);
 
+let localName = '';
+
+function paintLocal() {
+  localClear.textContent = i18n.t('clear');
+  if (!localName) {
+    localBtn.textContent = i18n.t('test');
+    localClear.hidden = true;
+    return;
+  }
+  const short = localName.length > 22 ? `${localName.slice(0, 20)}...` : localName;
+  localBtn.textContent = i18n.local(short);
+  localClear.hidden = false;
+}
+
+function applyLanguage() {
+  stampName.textContent = i18n.t('stamp');
+  indexBtn.textContent = i18n.t('index');
+  indexLabel.textContent = i18n.t('indexHead');
+  indexClose.textContent = i18n.t('close');
+  dropVeil.textContent = i18n.t('drop');
+  formationBar.setAttribute('aria-label', i18n.t('formationLabel'));
+  formationBar.querySelectorAll('button[data-formation]').forEach((button) => {
+    button.textContent = i18n.t('formations')[button.dataset.formation] || button.dataset.formation;
+  });
+  langSwitch.querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-pressed', button.dataset.lang === i18n.lang ? 'true' : 'false');
+  });
+  syncSound(stage.soundOn);
+  paintLocal();
+  buildIndex();
+  shownFocus = '';
+}
+
+langSwitch.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-lang]');
+  if (!button) return;
+  i18n.set(button.dataset.lang);
+});
+i18n.on(applyLanguage);
+
 function useFile(file) {
   if (!file || !file.type.startsWith('video/')) return;
   const url = URL.createObjectURL(file);
   stage.setLocalMedia(url);
-  const short = file.name.length > 22 ? `${file.name.slice(0, 20)}...` : file.name;
-  localBtn.textContent = `[ LOCAL: ${short} ]`;
-  localClear.hidden = false;
+  localName = file.name;
+  paintLocal();
   if (stage.mode === 'vault') stage.insert(stage.getFocus());
   else if (stage.mode === 'screening') stage.playLocal();
 }
@@ -166,8 +210,8 @@ function useFile(file) {
 localBtn.addEventListener('click', () => fileInput.click());
 localClear.addEventListener('click', () => {
   stage.clearLocalMedia();
-  localBtn.textContent = '[ + TEST LOCAL VIDEO ]';
-  localClear.hidden = true;
+  localName = '';
+  paintLocal();
   fileInput.value = '';
 });
 fileInput.addEventListener('change', () => {
@@ -214,5 +258,5 @@ window.addEventListener('keydown', (event) => {
 });
 
 gsap.set(indexPanel, { autoAlpha: 0 });
-buildIndex();
+applyLanguage();
 stage.start();
