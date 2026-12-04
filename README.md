@@ -27,7 +27,7 @@ Vite prints the local URL when it starts. The default is `http://localhost:5173/
 
 Hi3D created the website's 3D models.
 
-All project content may be shared as open source and republished. If you republish any part of this project, you must prominently include the following credit.
+All project content may be shared as open source and republished. If you repost any part of this project, you must prominently include the credit below and @mention the author's account on the platform where you repost it.
 
 > Density | AI魔法师
 
