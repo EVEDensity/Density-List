@@ -1,8 +1,18 @@
 # Broadcast Archive
 
-[简体中文](README.md)
+[简体中文](README.md) · [Open the archive](https://evedensity.github.io/Density-List/)
 
 Broadcast Archive presents work on interactive 3D tapes. Insert a tape to play its video, read the original prompt and timeline notes, or open the interactive scene.
+
+## Video demos
+
+### 01 · Infinite Poolrooms
+
+https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
+
+32 seconds · GPT 6.2 Astra
+
+[View original MP4](reels/01/video.mp4) · [Read the original prompt](reels/01/prompt.txt)
 
 ## Run locally
 
@@ -40,6 +50,7 @@ A minimal `reel.json` looks like this. Setting `published` to `true` makes the r
 - Set `metadata.model` to show which model made the reel. The screening panel omits the field when it is empty.
 - `prompt.txt` contains the full prompt, while timeline notes live in `reel.json`. If the TXT file is missing, the page can copy the available timeline notes.
 - Name the standalone interactive page `experience.html` and place it in the same numbered directory. The screening panel automatically adds an **Open Experience** link that opens the page in a new tab.
+- Add a demo entry to both language versions of the README. Put the GitHub video attachment URL on its own line to display a player.
 - The static build includes recognized assets under `reels/`. Keep local drafts outside that directory. The previous demo catalog is saved in [examples/demo-reels.json](examples/demo-reels.json).
 
 ## Project structure
