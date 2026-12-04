@@ -1,5 +1,3 @@
-import { zhCatalog } from './data/zhCatalog.js';
-
 const dict = {
   en: {
     stamp: 'BROADCAST_ARCHIVE',
@@ -8,21 +6,41 @@ const dict = {
     soundOff: '[ SOUND: OFF ]',
     index: '[ INDEX ]',
     indexHead: 'INDEX',
+    unreleasedReel: 'Unreleased tape',
     close: '[ CLOSE ]',
     fold: '[ FOLD ]',
-    script: '[ SCRIPT ]',
+    script: '[ PROMPTS ]',
     copy: '[ COPY PROMPT ]',
     copied: '[ COPIED ]',
     copyFailed: '[ COPY FAILED ]',
+    copyDialogTitle: 'Prompt copied',
+    copyDialogDescription: 'Enjoying the archive? Give the project a star on GitHub.',
+    copyDialogStar: '[ STAR ON GITHUB ]',
+    copyDialogAttribution: 'You must credit Density | AI魔法师 when reposting.',
+    copyDialogSocials: 'Density’s social profiles',
+    copyDialogBilibili: 'Bilibili',
+    copyDialogDouyin: 'Douyin',
+    copyDialogXiaohongshu: 'Xiaohongshu',
+    experience: '[ OPEN EXPERIENCE ]',
+    sourcePrompt: 'Original prompt',
+    sourceLoading: 'Loading prompt…',
+    sourceFailed: 'Could not load the prompt. Close and reopen to retry.',
+    timelineNotes: 'Timeline notes',
     eject: '[ EJECT / BACK ]',
-    test: '[ + TEST LOCAL VIDEO ]',
-    clear: '[ CLEAR ]',
+    clear: '[ CLEAR LOCAL VIDEO ]',
     drop: 'DROP TO PREVIEW',
     rec: '[ REC • PLAY ]',
+    standby: 'STANDBY',
+    introPlay: 'Click to play',
+    introDrag: 'Hold and drag to turn',
+    playback: 'Playback controls',
+    position: 'Playback position in seconds',
+    play: '[ Play ]',
+    pause: '[ Pause ]',
+    paused: '[ PAUSED ]',
+    ejectShort: '[ Eject ]',
     procedural: 'PROCEDURAL SIGNAL',
-    formationLabel: 'Rack formation',
     meta: 'META_SCRIPT',
-    formations: { skewed: 'Skewed', wave: 'Wave', shelf: 'Shelf', arc: 'Wheel' },
     metaKeys: {
       lens: 'LENS',
       body: 'BODY',
@@ -30,6 +48,7 @@ const dict = {
       fps: 'FPS',
       gate: 'GATE',
       process: 'PROCESS',
+      model: 'MODEL',
     },
   },
   zh: {
@@ -39,21 +58,41 @@ const dict = {
     soundOff: '[ 声音: 关 ]',
     index: '[ 索引 ]',
     indexHead: '索引',
+    unreleasedReel: '未公开磁带',
     close: '[ 关闭 ]',
     fold: '[ 折叠 ]',
-    script: '[ 脚本 ]',
+    script: '[ 提示词 ]',
     copy: '[ 复制提示词 ]',
     copied: '[ 已复制 ]',
     copyFailed: '[ 复制失败 ]',
+    copyDialogTitle: '提示词已复制',
+    copyDialogDescription: '如果你喜欢这个档案，欢迎到 GitHub 给项目点个 Star。',
+    copyDialogStar: '[ 去 GitHub 点 Star ]',
+    copyDialogAttribution: '转载时必须注明作者署名「Density | AI魔法师」。',
+    copyDialogSocials: 'Density 的社交账号',
+    copyDialogBilibili: '哔哩哔哩',
+    copyDialogDouyin: '抖音',
+    copyDialogXiaohongshu: '小红书',
+    experience: '[ 体验场景 ]',
+    sourcePrompt: '原始提示词',
+    sourceLoading: '正在读取提示词…',
+    sourceFailed: '提示词读取失败。收起后重新打开即可重试。',
+    timelineNotes: '分段注记',
     eject: '[ 退带 / 返回 ]',
-    test: '[ + 测试本地视频 ]',
-    clear: '[ 清除 ]',
+    clear: '[ 清除本地视频 ]',
     drop: '松开以预览',
     rec: '[ 录制 • 播放 ]',
+    standby: '待机',
+    introPlay: '点击播放',
+    introDrag: '按住拖动查看',
+    playback: '播放控制',
+    position: '播放进度（秒）',
+    play: '[ 播放 ]',
+    pause: '[ 暂停 ]',
+    paused: '[ 已暂停 ]',
+    ejectShort: '[ 退带 ]',
     procedural: '程序信号',
-    formationLabel: '磁带队形',
     meta: '提示词脚本',
-    formations: { skewed: '斜列', wave: '波形', shelf: '层架', arc: '轮圈' },
     metaKeys: {
       lens: '镜头',
       body: '机身',
@@ -61,6 +100,7 @@ const dict = {
       fps: '帧率',
       gate: '片门',
       process: '工艺',
+      model: '模型',
     },
   },
 };
@@ -76,9 +116,6 @@ export const i18n = {
   listeners: new Set(),
   t(key) {
     return dict[this.lang]?.[key] ?? dict.en[key] ?? key;
-  },
-  local(name) {
-    return this.lang === 'zh' ? `[ 本地: ${name} ]` : `[ LOCAL: ${name} ]`;
   },
   set(lang) {
     if (lang !== 'en' && lang !== 'zh') return;
@@ -98,16 +135,13 @@ document.documentElement.lang = i18n.lang === 'zh' ? 'zh-CN' : 'en';
 
 export function titleOf(entry) {
   if (!entry) return '';
-  if (i18n.lang === 'zh' && zhCatalog[entry.id]?.title) return zhCatalog[entry.id].title;
-  return entry.title;
+  if (!entry.published) return '?';
+  return localized(entry.title);
 }
 
-export function promptOf(entry, index, prompt) {
-  const zh = i18n.lang === 'zh' ? zhCatalog[entry?.id]?.prompts?.[index] : null;
-  return {
-    slug: zh?.slug || prompt.slug,
-    text: zh?.text || prompt.text,
-  };
+export function localized(value) {
+  if (typeof value === 'string') return value;
+  return value?.[i18n.lang] || value?.en || value?.zh || '';
 }
 
 export function metaLabel(key) {

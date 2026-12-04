@@ -1,0 +1,147 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: the
+Infinite Poolrooms—a serene, surreal labyrinth of sunlit white-tiled arches,
+shallow turquoise pools, nonsensical staircases, and echoing water. I want
+the highest visual quality you can achieve, and the soft atmospheric bounce
+light, caustic shimmer, and liminal stillness must feel photorealistic and
+hypnotically dreamlike from every angle.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no CDN, no image, model, or audio files, no network
+  requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All geometry, ceramic tile textures, caustics, and noise are generated
+  procedurally in code at load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English.
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE POOLROOMS ARCHITECTURE (original liminal design, sprawling multi-chamber
+layout about 60 m x 60 m with deep receding corridors)
+- A grand central vaulted chamber connected to receding arched colonnades,
+  sunken pool basins, narrow tiled walkways, and dark shadowy tunnel
+  openings that suggest an endless labyrinth beyond.
+- Every surface clad in procedural small white/off-white square ceramic
+  tiles with crisp grout seams, subtle per-tile normal and color variation,
+  and realistic wet-line darkening just above the waterline.
+- Surreal liminal architecture: tiled staircases descending directly into
+  deep water, a bridge arch with no railings, recessed circular skylights
+  cut into the high vaulted ceiling, and a couple of dead-end doorways
+  opening onto sheer tiled walls.
+- Subtle iconic details: gleaming chrome pool ladders descending into the
+  water, submerged tiled ledges, a dark drain grate on the deep pool floor,
+  and a single pastel-striped inflatable swim ring gently bobbing and
+  drifting on the water surface.
+- No part may intersect another part. Check clearances on arches, stairs,
+  ladders, and walkways. Ensure the architecture is fully enclosed so no
+  exterior void or backfaces are ever visible.
+
+THE WATER & ATMOSPHERE (WEBGPU COMPUTE-DRIVEN)
+- Crystal-clear, ankle-to-waist-deep turquoise pool water simulated via a
+  WGSL compute shader (2D wave/ripple heightfield or multi-directional
+  gentle wave spectrum): slow, hypnotic ripples radiating from submerged
+  stairs, ladders, and the bobbing swim ring.
+- Real-time animated underwater caustics projected across the submerged
+  white tiles, stairs, and lower walls, dancing softly with the surface
+  ripples.
+- Soft volumetric sunlight shafts streaming down through the ceiling
+  skylights into the humid tiled air, with subtle floating dust/mist motes
+  updated on the GPU via compute shaders and storage buffers.
+- Gentle exponential humid haze that softens the deepest receding arches
+  into dreamy, ambiguous depth.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, compute-shader
+  separable bloom (tuned for a soft, dreamy halation around bright skylight
+  highlights and water glints), ACES filmic tone mapping, and blue-noise /
+  interleaved-gradient dithering against banding.
+- Strict multi-pass rendering order to prevent WebGPU MSAA read/write
+  validation errors:
+  1. Render all opaque tiled architecture and props into the 4x MSAA HDR
+     color and depth targets, plus a PCF-filtered shadow map.
+  2. Resolve the opaque HDR color and single-sampled depth into readable
+     textures.
+  3. Render the transparent water surface in a subsequent pass that safely
+     samples the resolved opaque color and depth textures for accurate
+     underwater refraction and Beer-Lambert turquoise depth absorption.
+  4. Drive volumetric skylight shafts from the single-sampled depth and
+     shadow map before bloom and tone mapping.
+- Analytically filtered procedural tiles in WGSL: use screen-space
+  derivatives (`fwidth`) on the procedural tile grid and grout seams so
+  distant corridors and grazing angles remain smooth with zero moire
+  shimmering or aliasing.
+- Physically based materials in WGSL: glossy glazed ceramic tiles (with
+  sharper specular reflection near the wet waterline and matte grout),
+  brushed chrome ladders, matte vinyl swim ring, and physically plausible
+  water with Fresnel reflection.
+- Rich procedural ambient occlusion and sky/water bounce lighting (soft
+  cyan bounce light from the pool onto the white ceilings and undersides of
+  arches) so shadowed corners never look flat or muddy.
+- Submerged recessed pool lights along the deep basin walls that glow softly
+  in cyan-white as the overhead skylight dims.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize the entire liminal soundscape in real time using generated
+  noise buffers, biquad filters, resonant oscillators, and a Web Audio
+  `ConvolverNode` loaded with a procedurally generated, exponentially
+  decaying stereo impulse response (tall tiled-hall reverb) at startup so
+  the reverb is lush, cavernous, and guaranteed free of feedback howling:
+  - Vast tiled-room ambience: a very faint, warm, low-frequency distant
+    ventilation/pool-pump hum that gives the empty space an eerie sense of
+    scale.
+  - Gentle lapping water: softly band-pass filtered noise modulated by slow
+    irregular LFOs, fed into the convolver reverb so it echoes faintly
+    against the tiled arches.
+  - Echoing water drips: occasional, randomized resonant sine-pitch-drop
+    water droplets followed by bright, cavernous reverb tails.
+- Subtle spatial mix: lower angles near the water emphasize gentle lapping;
+  higher angles near the vaults emphasize vast hollow room resonance.
+- All audio layers respond dynamically to the "Daylight" slider (brighter
+  and calmer in afternoon light; deeper, more cavernous and eerie at night).
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting to prevent clipping or clicks.
+
+INTERACTION
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth damping.
+- Indoor camera boundary clamping: strictly clamp camera position and zoom
+  radius within the interior chamber walls, floor/waterline, and vaulted
+  ceiling so orbiting or zooming out can never clip outside the building or
+  expose exterior void.
+- A "Daylight" slider that smoothly transitions from bright, nostalgic
+  overexposed afternoon skylights (vivid turquoise water, dancing caustics,
+  warm white tiles) to eerie midnight liminality (dark skylights, dim
+  glowing underwater pool lights, deep shadowy arches), updating lighting,
+  caustics, underwater lamps, and audio live. Default to ~75% Daylight on
+  load (serene sunlit skylights with rich cyan bounce light and mysterious
+  shadowed corridors in the background) so the opening frame is immediately
+  iconic while leaving headroom in both directions.
+- Buttons: Audio on/off, Trigger Water Ripple/Drip, Auto-rotate, Quality
+  (Low/Medium/High/Ultra), Fullscreen, Hide UI. Keyboard shortcuts for each.
+- Eight camera presets with smooth transitions: Hero atrium, Waterline low
+  angle, Skylight looking up, Submerged stairs, Endless colonnade, Chrome
+  ladder close-up, Floating swim ring, Dark tunnel threshold.
+- Automatic quality reduction (scaling resolution, volumetric steps, and
+  particle count) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation status),
+  and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- It should look and sound like a photorealistic liminal-space render or
+  dreamcore art film, from every camera angle and at every Daylight slider
+  position, both in close-up on the wet tiles and looking down the endless
+  arches.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result from several
+  angles, and fix what looks wrong (camera clipping outside walls, moire
+  shimmering on distant tiles, flat tile lighting, harsh volumetric banding,
+  intersections, blown-out highlights, muddy shadows, static water, or
+  harsh/clipping audio).
+
+Deliver the complete file.
