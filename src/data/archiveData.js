@@ -1,3 +1,5 @@
+import { publicUrl } from '../publicUrl.js';
+
 /**
  * 档案目录。演示文案，不是实拍成片。
  * 新增一盘：追加一条记录，把 mp4 放到 public/videos/，videoUrl 写成 /videos/文件名.mp4。
@@ -35,7 +37,7 @@ export const archive = [
   {
     id: '01',
     title: 'Infinite Poolrooms',
-    videoUrl: '/videos/01.mp4',
+    videoUrl: publicUrl('/videos/01.mp4'),
     metadata: {
       lens: '24mm',
       body: 'Digital plate',
@@ -65,7 +67,7 @@ export const archive = [
   {
     id: '02',
     title: 'Night Ferry, Unmanned',
-    videoUrl: '/videos/02.mp4',
+    videoUrl: publicUrl('/videos/02.mp4'),
     metadata: {
       lens: '50mm',
       body: 'Aaton XTR',
@@ -95,7 +97,7 @@ export const archive = [
   {
     id: '03',
     title: 'Glasshouse at Blue Hour',
-    videoUrl: '/videos/03.mp4',
+    videoUrl: publicUrl('/videos/03.mp4'),
     metadata: {
       lens: '32mm',
       body: 'Arriflex 235',
@@ -125,7 +127,7 @@ export const archive = [
   {
     id: '04',
     title: 'The Last Overhead Fluorescent',
-    videoUrl: '/videos/04.mp4',
+    videoUrl: publicUrl('/videos/04.mp4'),
     metadata: {
       lens: '35mm',
       body: 'Panaflex',
@@ -155,7 +157,7 @@ export const archive = [
   {
     id: '05',
     title: 'Dust in the Projector Gate',
-    videoUrl: '/videos/05.mp4',
+    videoUrl: publicUrl('/videos/05.mp4'),
     metadata: {
       lens: '75mm',
       body: 'Arri 416',
@@ -185,7 +187,7 @@ export const archive = [
   {
     id: '06',
     title: 'River Under the Overpass',
-    videoUrl: '/videos/06.mp4',
+    videoUrl: publicUrl('/videos/06.mp4'),
     metadata: {
       lens: '24mm',
       body: 'Bolex H16',
@@ -215,7 +217,7 @@ export const archive = [
   {
     id: '07',
     title: 'A Room That Kept the Weather',
-    videoUrl: '/videos/07.mp4',
+    videoUrl: publicUrl('/videos/07.mp4'),
     metadata: {
       lens: '40mm',
       body: 'Arriflex 35 BL',
@@ -245,7 +247,7 @@ export const archive = [
   {
     id: '08',
     title: 'Red Tally in an Empty Booth',
-    videoUrl: '/videos/08.mp4',
+    videoUrl: publicUrl('/videos/08.mp4'),
     metadata: {
       lens: '50mm',
       body: 'Sony BVW-400',
@@ -275,7 +277,7 @@ export const archive = [
   {
     id: '09',
     title: 'Orchard After the Frost',
-    videoUrl: '/videos/09.mp4',
+    videoUrl: publicUrl('/videos/09.mp4'),
     metadata: {
       lens: '85mm',
       body: 'Arriflex 235',
@@ -305,7 +307,7 @@ export const archive = [
   {
     id: '10',
     title: 'Platform 4, No Announcement',
-    videoUrl: '/videos/10.mp4',
+    videoUrl: publicUrl('/videos/10.mp4'),
     metadata: {
       lens: '35mm',
       body: 'Eclair NPR',
@@ -335,7 +337,7 @@ export const archive = [
   {
     id: '11',
     title: 'Kitchen Light, 4:12 A.M.',
-    videoUrl: '/videos/11.mp4',
+    videoUrl: publicUrl('/videos/11.mp4'),
     metadata: {
       lens: '28mm',
       body: 'Arriflex 235',
@@ -365,7 +367,7 @@ export const archive = [
   {
     id: '12',
     title: 'The Crane That Never Swung',
-    videoUrl: '/videos/12.mp4',
+    videoUrl: publicUrl('/videos/12.mp4'),
     metadata: {
       lens: '100mm',
       body: 'Panaflex',
@@ -395,7 +397,7 @@ export const archive = [
   {
     id: '13',
     title: 'Wet Asphalt, No Cars',
-    videoUrl: '/videos/13.mp4',
+    videoUrl: publicUrl('/videos/13.mp4'),
     metadata: {
       lens: '40mm',
       body: 'Arriflex 235',
@@ -425,7 +427,7 @@ export const archive = [
   {
     id: '14',
     title: 'Archive Stair, Sublevel',
-    videoUrl: '/videos/14.mp4',
+    videoUrl: publicUrl('/videos/14.mp4'),
     metadata: {
       lens: '25mm',
       body: 'Aaton XTR',
@@ -455,7 +457,7 @@ export const archive = [
   {
     id: '15',
     title: 'Wheat and Telephone Wire',
-    videoUrl: '/videos/15.mp4',
+    videoUrl: publicUrl('/videos/15.mp4'),
     metadata: {
       lens: '50mm',
       body: 'Bolex H16',
@@ -485,7 +487,7 @@ export const archive = [
   {
     id: '16',
     title: 'Hotel Corridor, Ice Machine',
-    videoUrl: '/videos/16.mp4',
+    videoUrl: publicUrl('/videos/16.mp4'),
     metadata: {
       lens: '32mm',
       body: 'Arriflex 235',
@@ -515,7 +517,7 @@ export const archive = [
   {
     id: '17',
     title: 'A Window Filmed From Inside',
-    videoUrl: '/videos/17.mp4',
+    videoUrl: publicUrl('/videos/17.mp4'),
     metadata: {
       lens: '40mm',
       body: 'Arriflex 35 BL',
@@ -545,7 +547,7 @@ export const archive = [
   {
     id: '18',
     title: 'Breakwater, Long Lens',
-    videoUrl: '/videos/18.mp4',
+    videoUrl: publicUrl('/videos/18.mp4'),
     metadata: {
       lens: '135mm',
       body: 'Arriflex 235',
@@ -575,7 +577,7 @@ export const archive = [
   {
     id: '19',
     title: 'Switcher Bay',
-    videoUrl: '/videos/19.mp4',
+    videoUrl: publicUrl('/videos/19.mp4'),
     metadata: {
       lens: '35mm',
       body: 'Sony BVW-400',
@@ -605,7 +607,7 @@ export const archive = [
   {
     id: '20',
     title: 'Paper City, One Wind',
-    videoUrl: '/videos/20.mp4',
+    videoUrl: publicUrl('/videos/20.mp4'),
     metadata: {
       lens: '28mm',
       body: 'Arriflex 235',
@@ -635,7 +637,7 @@ export const archive = [
   {
     id: '21',
     title: 'The Monitor Left On',
-    videoUrl: '/videos/21.mp4',
+    videoUrl: publicUrl('/videos/21.mp4'),
     metadata: {
       lens: '50mm',
       body: 'Aaton XTR',
@@ -665,7 +667,7 @@ export const archive = [
   {
     id: '22',
     title: 'Northbound Freight',
-    videoUrl: '/videos/22.mp4',
+    videoUrl: publicUrl('/videos/22.mp4'),
     metadata: {
       lens: '75mm',
       body: 'Eclair NPR',
@@ -695,7 +697,7 @@ export const archive = [
   {
     id: '23',
     title: 'Salt on the Lens',
-    videoUrl: '/videos/23.mp4',
+    videoUrl: publicUrl('/videos/23.mp4'),
     metadata: {
       lens: '40mm',
       body: 'Arriflex 235',
@@ -725,7 +727,7 @@ export const archive = [
   {
     id: '24',
     title: 'End of the Tape',
-    videoUrl: '/videos/24.mp4',
+    videoUrl: publicUrl('/videos/24.mp4'),
     metadata: {
       lens: '32mm',
       body: 'Arriflex 235',
@@ -753,3 +755,4 @@ export const archive = [
     ],
   },
 ];
+
