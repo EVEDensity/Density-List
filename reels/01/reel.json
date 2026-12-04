@@ -1,0 +1,51 @@
+{
+  "published": true,
+  "title": {
+    "en": "Infinite Poolrooms",
+    "zh": "无尽泳池"
+  },
+  "metadata": {
+    "lens": "24mm",
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "HI 3D 模型制作",
+    "model": "GPT 6.2 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "en": "ESTABLISH",
+        "zh": "建立"
+      },
+      "text": {
+        "en": "An endless indoor pool, yellow tile and still water under a grid of fluorescent tubes. 24mm, eye height, no people and no exit in frame. The camera is already drifting forward, as if the room repeats past the far wall.",
+        "zh": "一座没有尽头的室内泳池。黄瓷砖，静水，头顶是荧光灯网格。24mm，齐眼高度，画面里没有人，也没有出口。摄影机已经在向前漂，像是远墙后面还是同一间房。"
+      }
+    },
+    {
+      "t": 11,
+      "slug": {
+        "en": "DRIFT",
+        "zh": "漂移"
+      },
+      "text": {
+        "en": "Keep the move level. Columns and lane lines slide past and return in the same order. Reflections stay too clean. A hum sits in the lights. Do not reveal a door, a window, or the outside.",
+        "zh": "保持平移。柱子和泳道线滑过，又按同样的次序回来。倒影干净得过分。灯里有一声嗡鸣。不要露出门、窗，或室外。"
+      }
+    },
+    {
+      "t": 22,
+      "slug": {
+        "en": "HOLD",
+        "zh": "停留"
+      },
+      "text": {
+        "en": "Arrive at another identical bay and let the drift die. Water, tile, and tubes hold. The next room is already the same room. End before any title or cut to black.",
+        "zh": "停在另一处一模一样的水湾，让漂移停下来。水、砖和灯管都还在。下一间已经是这一间。结束在字幕或切黑之前。"
+      }
+    }
+  ]
+}

@@ -18,19 +18,28 @@
     <canvas id="stage"></canvas>
     <div class="grain" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
+    <div id="tape-hint" class="tape-hint" inert>
+      <button type="button" id="intro-play"></button>
+      <span id="intro-drag"></span>
+    </div>
 
     <p class="sr-only">
       Broadcast archive. A monitor stands on the left and a rack of tapes on the right.
-      Scroll or drag to move the rack. Click a tape to insert it and play.
-      Escape ejects the tape.
+      Scroll or drag the background to turn the wheel. Hold and drag the center tape to rotate it.
+      Click a tape to play it. Escape resets the tape's angle or ejects it during playback.
     </p>
 
     <header class="hud-top">
       <p class="stamp">
-        BROADCAST_ARCHIVE <span class="dim">//</span>
-        <span id="stamp-reel">01/24</span>
+        <span id="stamp-name">BROADCAST_ARCHIVE</span> <span class="dim">//</span>
+        <span id="stamp-reel">01/??</span>
       </p>
       <div class="hud-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <span class="pipe" aria-hidden="true">|</span>
+          <button type="button" data-lang="zh" aria-pressed="false">中</button>
+        </div>
         <button type="button" id="sound-btn" aria-pressed="false">[ SOUND: OFF ]</button>
         <button type="button" id="index-btn" aria-expanded="false" aria-controls="index-panel">
           [ INDEX ]
@@ -42,34 +51,65 @@
       <p class="focus-index" id="focus-index">
         <span id="focus-current">01</span>
         <span class="dim">/</span>
-        <span id="focus-total">24</span>
+        <span id="focus-total">??</span>
       </p>
-      <div class="formation-bar" id="formation-bar" role="tablist" aria-label="Rack formation">
-        <button type="button" role="tab" data-formation="skewed" aria-selected="true">Skewed</button>
-        <span class="pipe" aria-hidden="true">|</span>
-        <button type="button" role="tab" data-formation="wave" aria-selected="false">Wave</button>
-        <span class="pipe" aria-hidden="true">|</span>
-        <button type="button" role="tab" data-formation="shelf" aria-selected="false">Shelf</button>
-        <span class="pipe" aria-hidden="true">|</span>
-        <button type="button" role="tab" data-formation="arc" aria-selected="false">Arc</button>
-      </div>
       <div class="local-cluster" id="local-cluster">
-        <button type="button" id="local-btn">[ + TEST LOCAL VIDEO ]</button>
         <button type="button" id="local-clear" hidden>[ CLEAR ]</button>
       </div>
     </div>
 
     <div id="index-panel" aria-hidden="true">
       <div class="index-head">
-        <span>INDEX</span>
+        <span id="index-label">INDEX</span>
         <button type="button" id="index-close">[ CLOSE ]</button>
       </div>
       <div id="index-list"></div>
     </div>
 
+    <dialog id="copy-dialog" aria-labelledby="copy-dialog-title"
+      aria-describedby="copy-dialog-description copy-dialog-attribution">
+      <div class="copy-dialog-content">
+        <div class="copy-dialog-heading">
+          <h2 id="copy-dialog-title" data-copy-text="copyDialogTitle"></h2>
+          <button class="copy-dialog-close" type="button" autofocus data-copy-text="close"></button>
+        </div>
+        <p id="copy-dialog-description" data-copy-text="copyDialogDescription"></p>
+        <a class="copy-dialog-star" href="https://github.com/EVEDensity/List" target="_blank"
+          rel="noopener noreferrer" data-copy-text="copyDialogStar"></a>
+        <p id="copy-dialog-attribution" data-copy-text="copyDialogAttribution"></p>
+        <div class="copy-dialog-author">
+          <img src="/density-avatar.jpg" alt="" width="48" height="48" />
+          <div>
+            <p class="copy-dialog-name">Density</p>
+            <nav class="copy-dialog-socials" data-copy-label="copyDialogSocials">
+              <!-- SVG marks from Simple Icons; Douyin mark from douyin.com. -->
+              <a href="https://github.com/EVEDensity" target="_blank" rel="noopener noreferrer">
+                <img src="/social/github.svg" alt="" width="13" height="13" />GitHub
+              </a>
+              <a href="https://x.com/Densitylucky" target="_blank" rel="noopener noreferrer">
+                <img src="/social/x.svg" alt="" width="13" height="13" />X
+              </a>
+              <a href="https://space.bilibili.com/511755561" target="_blank" rel="noopener noreferrer">
+                <img src="/social/bilibili.svg" alt="" width="13" height="13" />
+                <span data-copy-text="copyDialogBilibili"></span>
+              </a>
+              <a href="https://v.douyin.com/PNGIXYbcZZ8/" target="_blank" rel="noopener noreferrer">
+                <img class="social-icon-color" src="/social/douyin.ico" alt="" width="13" height="13" />
+                <span data-copy-text="copyDialogDouyin"></span>
+              </a>
+              <a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+                target="_blank" rel="noopener noreferrer">
+                <img src="/social/xiaohongshu.svg" alt="" width="13" height="13" />
+                <span data-copy-text="copyDialogXiaohongshu"></span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <div id="drop-veil" hidden>DROP TO PREVIEW</div>
     <p id="boot-error" hidden></p>
-    <input id="file-input" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
 
     <script type="module" src="/src/main.js"></script>
     <noscript>This archive needs JavaScript to run the monitor and the tape rack.</noscript>

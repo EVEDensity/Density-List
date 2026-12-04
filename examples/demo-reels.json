@@ -1,0 +1,1175 @@
+[
+  {
+    "id": "02",
+    "published": false,
+    "title": {
+      "en": "Night Ferry, Unmanned",
+      "zh": "夜渡，无人"
+    },
+    "metadata": {
+      "lens": "50mm",
+      "body": "Aaton XTR",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 02"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "DECK",
+          "zh": "甲板"
+        },
+        "text": {
+          "en": "An empty car deck on a night ferry. Sodium practicals, puddles, painted arrows worn to the metal. 50mm from inside a lane, looking toward the closed bow door. The ship hum is visible only as a faint vibration in the puddles.",
+          "zh": "夜班渡轮上空着的车辆甲板。钠灯，水洼，油漆箭头已经磨到铁皮。50mm，从一条车道里看向关上的船首门。船的嗡鸣只在水洼的轻颤里看得见。"
+        }
+      },
+      {
+        "t": 5,
+        "slug": {
+          "en": "CROSS",
+          "zh": "推进"
+        },
+        "text": {
+          "en": "A slow push in. A chain swings once and settles. No vehicles, no crew. Reflections stretch and break. Keep the color to sodium, steel, and black water glimpsed through a scupper.",
+          "zh": "缓慢推近。一条链子摆一下，停住。没有车，没有船员。倒影拉长又碎开。颜色只留钠灯、钢和从排水口瞥见的黑水。"
+        }
+      },
+      {
+        "t": 11,
+        "slug": {
+          "en": "DOOR",
+          "zh": "门"
+        },
+        "text": {
+          "en": "Stop short of the bow door. A red instruction placard is out of focus at the edge. Hold. Somewhere above, a footstep crosses and fades. The deck stays unmanned.",
+          "zh": "停在船首门前面。边上有一块失焦的红色告示牌。停住。头顶某处，脚步走过又消失。甲板仍然无人。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "published": false,
+    "title": {
+      "en": "Glasshouse at Blue Hour",
+      "zh": "蓝调玻璃房"
+    },
+    "metadata": {
+      "lens": "32mm",
+      "body": "Arriflex 235",
+      "ratio": "1.66:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D volume"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "EXTERIOR",
+          "zh": "外景"
+        },
+        "text": {
+          "en": "A Victorian glasshouse seen from the gravel path at blue hour. Interior tungsten against a deep blue sky. 32mm, static, condensation starting on the nearer panes. One door propped with a brick.",
+          "zh": "蓝调时刻，从砾石小径看一座维多利亚玻璃房。室内钨丝灯对着深蓝的天。32mm，固定，近处玻璃开始起雾。一扇门用砖抵着。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "ENTER",
+          "zh": "靠近"
+        },
+        "text": {
+          "en": "Cut closer, still outside. A hand is not in frame. The door moves an inch in the wind and taps the brick. Leaves inside throw soft shadows on the glass. No faces.",
+          "zh": "切近一些，人还在外面。画面里没有手。门被风推开一寸，碰了一下那块砖。里面的叶子在玻璃上投下软影。没有脸。"
+        }
+      },
+      {
+        "t": 8.5,
+        "slug": {
+          "en": "PANE",
+          "zh": "玻璃"
+        },
+        "text": {
+          "en": "A tight pane fills the frame. The garden beyond is a blur of blue, the interior a blur of warm leaves. A drop of condensation releases and runs. Hold until the drop leaves the glass.",
+          "zh": "一块玻璃占满画面。外面的园子是一片蓝，里面是一片暖叶子。一滴冷凝水松开，往下走。停到这滴水离开玻璃。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "published": false,
+    "title": {
+      "en": "The Last Overhead Fluorescent",
+      "zh": "最后一根顶灯"
+    },
+    "metadata": {
+      "lens": "35mm",
+      "body": "Panaflex",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D pass 06"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "OFFICE",
+          "zh": "办公室"
+        },
+        "text": {
+          "en": "An open office after hours, one fluorescent still on at the far end. Everything else is practical-off, city light through blinds. Desks cleared, one chair not pushed in. 35mm, slow dolly down the aisle.",
+          "zh": "下班后的开敞办公室，尽头还亮着一根荧光灯。其余都灭了，城市的光从百叶窗进来。桌子收干净了，一把椅子没有推进去。35mm，沿过道缓慢移动。"
+        }
+      },
+      {
+        "t": 5.5,
+        "slug": {
+          "en": "BUZZ",
+          "zh": "嗡鸣"
+        },
+        "text": {
+          "en": "Pass dark desks. A monitor LED blinks once on a sleeping tower. The lit bay ahead flickers, almost fails, then holds. No people. Carpet muted, metal drawer fronts catching a thin line of the tube.",
+          "zh": "经过暗着的桌子。一台休眠主机上的指示灯闪了一下。前面那排灯晃了一下，几乎灭掉，又稳住。没有人。地毯发闷，金属抽屉沿接住灯管的一条细光。"
+        }
+      },
+      {
+        "t": 12,
+        "slug": {
+          "en": "BAY",
+          "zh": "灯下"
+        },
+        "text": {
+          "en": "Arrive under the working tube. It hums in the picture as a faint roll in the highlight. An empty mug, a ring dried inside. Hold, then the tube ticks and steadies.",
+          "zh": "停在那根还亮的灯管下面。它在高光里轻轻滚动。一只空杯子，里面干了一圈。停住，然后灯管嗒了一声，稳住。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "published": false,
+    "title": {
+      "en": "Dust in the Projector Gate",
+      "zh": "片门里的灰"
+    },
+    "metadata": {
+      "lens": "75mm",
+      "body": "Arri 416",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "super 16",
+      "process": "Hi3D plate"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "BOOTH",
+          "zh": "放映室"
+        },
+        "text": {
+          "en": "A projection booth, lamp warmed up, no film threaded. The beam is visible in dust between the lamphouse and the port glass. 75mm, static, the frame cropped by the port edge.",
+          "zh": "放映室，灯箱已经热了，没有穿片。光束显在灯箱和放映窗之间的灰尘里。75mm，固定，画幅被窗沿裁切。"
+        }
+      },
+      {
+        "t": 3.5,
+        "slug": {
+          "en": "GATE",
+          "zh": "片门"
+        },
+        "text": {
+          "en": "Closer on the empty gate. A hair and a speck of dust sit in the beam and bloom. The auditorium beyond the port is a dark rectangle with three exit lamps.",
+          "zh": "靠近空着的片门。一根头发和一粒灰停在光束里，发虚。窗外的观众厅是一块黑，三盏出口灯。"
+        }
+      },
+      {
+        "t": 8,
+        "slug": {
+          "en": "BEAM",
+          "zh": "光束"
+        },
+        "text": {
+          "en": "Rack focus from the dust to the port glass, then back. The beam never finds a picture. End with the dust sharp and the exits soft.",
+          "zh": "从灰尘对焦到窗玻璃，再对回去。光束始终找不到画面。结束时灰尘是实的，出口灯是虚的。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "published": false,
+    "title": {
+      "en": "River Under the Overpass",
+      "zh": "桥下的河"
+    },
+    "metadata": {
+      "lens": "24mm",
+      "body": "Bolex H16",
+      "ratio": "1.37:1",
+      "fps": 24,
+      "gate": "16mm",
+      "process": "Hi3D pass 01"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "ARCH",
+          "zh": "桥拱"
+        },
+        "text": {
+          "en": "Under a concrete road bridge, looking along a low river. Daylight enters in slabs between the beams. 24mm, tripod in the shallows, slight swell if the head is not perfectly steady. 16mm grain, not digital noise.",
+          "zh": "混凝土公路桥下，顺着一条浅河看过去。日光从梁缝里一块一块进来。24mm，三脚架立在浅水里，云台若不完全稳，就有一点起伏。16mm 颗粒，不是数字噪点。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "TRAFFIC",
+          "zh": "车流"
+        },
+        "text": {
+          "en": "A truck crosses above. The shadow travels the water and the opposite bank. A plastic bottle turns in an eddy and does not leave. No sky except a bright crack at the far mouth of the bridge.",
+          "zh": "一辆卡车从上面经过。影子走过水面和对岸。一只塑料瓶在涡流里转，不离开。除了桥洞尽头那道亮缝，看不见天。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "MOUTH",
+          "zh": "洞口"
+        },
+        "text": {
+          "en": "Hold as the water carries light toward the camera. The far opening flares, then a cloud kills it. The arch returns to grey. Stay until the bottle comes around again.",
+          "zh": "停住，让水把光带到镜头前。远处的开口亮一下，云又把它灭掉。桥拱回到灰色。等到那只瓶子再转回来。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "published": false,
+    "title": {
+      "en": "A Room That Kept the Weather",
+      "zh": "留住天气的房间"
+    },
+    "metadata": {
+      "lens": "40mm",
+      "body": "Arriflex 35 BL",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D pass 03"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "ROOM",
+          "zh": "房间"
+        },
+        "text": {
+          "en": "A shut-up sitting room, curtains half drawn, rain on the glass. One armchair, a cold fireplace, wallpaper lifting at the skirting. 40mm from the doorway, static. The only motion is rain and the curtain hem.",
+          "zh": "一间关着的起居室，窗帘半拉，雨在玻璃上。一把扶手椅，冷壁炉，墙纸在踢脚线处翘起。40mm，从门口固定拍摄。动的只有雨和窗帘下摆。"
+        }
+      },
+      {
+        "t": 6,
+        "slug": {
+          "en": "LIGHT",
+          "zh": "光"
+        },
+        "text": {
+          "en": "Cloud moves. A pale patch of sun crosses the armchair and the empty grate, then leaves. Dust in the shaft. No one enters. The room keeps the weather and nothing else.",
+          "zh": "云在动。一块淡淡的日光照过椅子和空炉膛，又离开。光柱里有灰。没有人进来。房间只留住天气。"
+        }
+      },
+      {
+        "t": 12,
+        "slug": {
+          "en": "HEM",
+          "zh": "下摆"
+        },
+        "text": {
+          "en": "Lower the frame to the curtain hem and the wet light on the floorboards. A draft pushes the cloth once. Settle. End on the dark line where the polish has worn off the board.",
+          "zh": "把画幅降到窗帘下摆，和地板上的湿光。一阵穿堂风把布推了一下。稳住。结束在地板漆磨掉的那条深色线上。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "published": false,
+    "title": {
+      "en": "Red Tally in an Empty Booth",
+      "zh": "空播音室里的红灯"
+    },
+    "metadata": {
+      "lens": "50mm",
+      "body": "Sony BVW-400",
+      "ratio": "4:3",
+      "fps": 24,
+      "gate": "video",
+      "process": "Hi3D pass 05"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "BAY",
+          "zh": "机位"
+        },
+        "text": {
+          "en": "A commentary booth above an empty sports hall. A red tally lamp is lit on a camera that has no operator. 50mm through the glass from the gantry. House lights at half. Court markings dull.",
+          "zh": "空体育馆上方的解说间。一台没有人操作的摄像机亮着红色提示灯。50mm，从廊桥透过玻璃看。场灯开到一半。场地线发暗。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "GLASS",
+          "zh": "玻璃"
+        },
+        "text": {
+          "en": "The reflection of the booth mixes with the court. A headset rests on the desk. The tally does not blink. Somewhere a ventilation fan cycles off and the fine vibration in the glass stops.",
+          "zh": "解说间的倒影和场地叠在一起。耳机放在桌上。红灯不闪。某处排风扇停转，玻璃里那一点细颤也停了。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "TALLY",
+          "zh": "红灯"
+        },
+        "text": {
+          "en": "Punch in until the tally is a red disc and the hall is a soft grey. Hold. The lamp stays on. No replay, no crowd, no voice.",
+          "zh": "推到红灯变成一枚红点，体育馆变成一块软灰。停住。灯还亮着。没有回放，没有观众，没有声音。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "published": false,
+    "title": {
+      "en": "Orchard After the Frost",
+      "zh": "霜后的果园"
+    },
+    "metadata": {
+      "lens": "85mm",
+      "body": "Arriflex 235",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D volume"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "ROW",
+          "zh": "树列"
+        },
+        "text": {
+          "en": "Dawn in a low orchard. Frost on the grass between rows, fruit already picked, a few leaves blackened. 85mm compressed rows, camera at chest height on a short track, moving with the row not across it.",
+          "zh": "黎明，低矮的果园。树列之间的草上有霜，果子已经摘完，几片叶子发黑。85mm 把树列压紧。摄影机在胸高的短轨道上，顺着树列走，不横穿。"
+        }
+      },
+      {
+        "t": 5,
+        "slug": {
+          "en": "BREATH",
+          "zh": "气息"
+        },
+        "text": {
+          "en": "No person, but breath would have shown. Instead a strip of mist slides between two trunks and thins. The sun is not in frame, only a warm edge on the bark. Background rows fall to soft circles.",
+          "zh": "没有人，但呼气本来会显出来。取而代之的是一缕雾从两棵树干之间滑过，变淡。太阳不在画面里，只有树皮上一条暖边。后面的树列化成软圆。"
+        }
+      },
+      {
+        "t": 10.5,
+        "slug": {
+          "en": "END",
+          "zh": "尽头"
+        },
+        "text": {
+          "en": "The track ends at a broken stake and a tied ribbon. Stop. The ribbon turns once and hangs. Frost on the grass does not melt in the time we watch.",
+          "zh": "轨道停在一根断桩和一条系着的带子前。停住。带子转一下，垂下。我们看着的这段时间里，草上的霜没有化。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "published": false,
+    "title": {
+      "en": "Platform 4, No Announcement",
+      "zh": "四站台，无广播"
+    },
+    "metadata": {
+      "lens": "35mm",
+      "body": "Eclair NPR",
+      "ratio": "1.66:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 02"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "PLATFORM",
+          "zh": "站台"
+        },
+        "text": {
+          "en": "A regional platform at night, number 4 painted on a post. Fluorescent canopy, wet concrete, a departure board stuck on an earlier hour. 35mm, static, looking down the platform toward a signal showing red.",
+          "zh": "夜里的地方站台，柱子上漆着 4。雨棚荧光灯，湿地坪，出发显示屏停在更早的一个钟点。35mm，固定，顺着站台看向一盏红灯信号。"
+        }
+      },
+      {
+        "t": 4.5,
+        "slug": {
+          "en": "BOARD",
+          "zh": "显示屏"
+        },
+        "text": {
+          "en": "No train. A speaker grille is in the upper corner and stays silent. Wind moves a paper timetable in its case. The signal remains red. One bench, no luggage.",
+          "zh": "没有列车。上角一只喇叭一直不响。风吹动框里的纸质时刻表。信号仍是红的。一条长椅，没有行李。"
+        }
+      },
+      {
+        "t": 10,
+        "slug": {
+          "en": "SIGNAL",
+          "zh": "信号"
+        },
+        "text": {
+          "en": "A goods train passes on the far line, not stopping, mostly dark wagons and one lit cab. After it, the signal is still red. Hold on the empty platform and the wrong time on the board.",
+          "zh": "一列货车从远线经过，不停，大多是暗车厢，只有驾驶室亮着。过后信号还是红的。停在空站台和显示屏上那个错误的时间。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "published": false,
+    "title": {
+      "en": "Kitchen Light, 4:12 A.M.",
+      "zh": "厨房的灯，凌晨四点十二分"
+    },
+    "metadata": {
+      "lens": "28mm",
+      "body": "Arriflex 235",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 07"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "KITCHEN",
+          "zh": "厨房"
+        },
+        "text": {
+          "en": "A small kitchen, one under-cabinet light, 4:12 on a microwave. Kettle cooling, a single cup, window still night. 28mm from the doorway, static. The rest of the flat is black behind the camera.",
+          "zh": "一间小厨房，柜下只开一盏灯，微波炉上是 4:12。壶在凉，一只杯子，窗外还是夜。28mm，从门口固定拍摄。镜头后面的公寓是黑的。"
+        }
+      },
+      {
+        "t": 5,
+        "slug": {
+          "en": "CLOCK",
+          "zh": "时钟"
+        },
+        "text": {
+          "en": "The microwave clock ticks to 4:13. Steam is already gone. A tap drips once. The light is slightly green, the cupboard faces slightly yellow. No hands enter.",
+          "zh": "微波炉跳到 4:13。蒸汽已经没了。水龙头滴了一下。光有一点绿，柜门有一点黄。没有手进来。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "WINDOW",
+          "zh": "窗"
+        },
+        "text": {
+          "en": "Pan gently to the window over the sink. The street is a sodium smear and one parked car. The drip hits the steel again. Hold with the clock out of frame but the light unchanged.",
+          "zh": "轻轻摇到水槽上的窗。街道是一团钠灯，停着一辆车。水又滴在钢板上。时钟出画，光不变。停住。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "published": false,
+    "title": {
+      "en": "The Crane That Never Swung",
+      "zh": "不再转动的吊车"
+    },
+    "metadata": {
+      "lens": "100mm",
+      "body": "Panaflex",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D pass 04"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "YARD",
+          "zh": "工地"
+        },
+        "text": {
+          "en": "A tower crane over a paused site, late afternoon, long shadows. The jib does not move. 100mm from across the street, compressing the mast against office windows. A hook hangs still.",
+          "zh": "停工的工地上一座塔吊，午后，影子很长。吊臂不动。100mm，从街对面把塔身压到办公楼窗前。吊钩静静地挂着。"
+        }
+      },
+      {
+        "t": 6,
+        "slug": {
+          "en": "HOOK",
+          "zh": "吊钩"
+        },
+        "text": {
+          "en": "Tilt down the cable to the hook and a bundle of slings that never left the ground. Wind moves a strap and nothing else. No workers, no engine. The site fencing rattles once.",
+          "zh": "顺着缆绳向下，到吊钩和一捆从未离地的吊带。风只吹动一条带子。没有工人，没有引擎。围挡响了一下。"
+        }
+      },
+      {
+        "t": 12,
+        "slug": {
+          "en": "MAST",
+          "zh": "塔身"
+        },
+        "text": {
+          "en": "Return up the mast until the jib is a dark bar on a pale sky. It still has not swung. End when a passenger jet crosses far behind it, silent in the frame.",
+          "zh": "再沿塔身向上，直到吊臂成为浅色天上的一条黑杠。它还是没有转。一架客机从很远的后面穿过，画面里没有声音。结束。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "published": false,
+    "title": {
+      "en": "Wet Asphalt, No Cars",
+      "zh": "湿沥青，没有车"
+    },
+    "metadata": {
+      "lens": "40mm",
+      "body": "Arriflex 235",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D plate"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "ROAD",
+          "zh": "路"
+        },
+        "text": {
+          "en": "An empty two-lane road after rain, white line freshly bright, fields on both sides. Low camera, 40mm, the lens close to the asphalt so the reflection of the sky is a path. No cars for the whole shot.",
+          "zh": "雨后空着的双车道，白线刚刚发亮，两边是田。机位很低，40mm，镜头贴近沥青，天的倒影变成一条路。整段镜头里没有车。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "LINE",
+          "zh": "白线"
+        },
+        "text": {
+          "en": "A very slow creep forward along the white line. A puddle takes the cloud and gives it back broken. Telegraph poles tick past at the edge, never the subject.",
+          "zh": "沿着白线极慢地爬。一洼水接住云，又把它还成碎的。电线杆在边上一下一下过去，从来不是主体。"
+        }
+      },
+      {
+        "t": 9.5,
+        "slug": {
+          "en": "STOP",
+          "zh": "停下"
+        },
+        "text": {
+          "en": "Stop where the line has been patched with a darker tar snake. The reflection steadies. A bird crosses the sky in the puddle only. We never look up.",
+          "zh": "停在白线被一条更深的沥青补过的地方。倒影稳住。一只鸟只从水洼里的天上飞过。我们始终不抬头。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "published": false,
+    "title": {
+      "en": "Archive Stair, Sublevel",
+      "zh": "档案楼梯，地下层"
+    },
+    "metadata": {
+      "lens": "25mm",
+      "body": "Aaton XTR",
+      "ratio": "1.66:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 03"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "STAIR",
+          "zh": "楼梯"
+        },
+        "text": {
+          "en": "A concrete stair below a municipal archive. Green exit sign, scuffed nosings, a handrail polished only in the middle. 25mm from the landing, looking down one flight. The air looks dry and slightly dusty in the sign light.",
+          "zh": "市立档案馆下面的混凝土楼梯。绿色出口灯，磨过的踏步前缘，扶手只有中间被摸亮。25mm，从平台往下看一层。指示灯下的空气干燥，略有灰尘。"
+        }
+      },
+      {
+        "t": 4.5,
+        "slug": {
+          "en": "FLIGHT",
+          "zh": "下行"
+        },
+        "text": {
+          "en": "Walk down with the camera at shoulder height, not a gimbal float, a human pace with a small bounce. A door at the bottom is shut, a small wired window, darkness beyond.",
+          "zh": "肩高往下走。不是稳定器那种飘，是人的步子，有一点起伏。底层一扇关着的门，一小块镶线的窗，窗后是黑的。"
+        }
+      },
+      {
+        "t": 10,
+        "slug": {
+          "en": "DOOR",
+          "zh": "门"
+        },
+        "text": {
+          "en": "Stop at the door. Through the glass, compact shelving and one work lamp left on, far away. No one at the lamp. The exit sign buzzes. Hold.",
+          "zh": "停在门前。透过玻璃，密集的架子，远处留着一盏工作灯。灯下没有人。出口灯在响。停住。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "published": false,
+    "title": {
+      "en": "Wheat and Telephone Wire",
+      "zh": "麦田与电话线"
+    },
+    "metadata": {
+      "lens": "50mm",
+      "body": "Bolex H16",
+      "ratio": "1.37:1",
+      "fps": 24,
+      "gate": "16mm",
+      "process": "Hi3D pass 01"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "FIELD",
+          "zh": "田"
+        },
+        "text": {
+          "en": "Late wheat under a hard blue sky, a single telephone wire crossing the upper third. 50mm, 16mm, tripod. Wind moves the heads in a wide, slow pattern. No buildings.",
+          "zh": "硬蓝色的天下，晚熟的麦子。一根电话线横过上三分之一。50mm，16mm，三脚架。风把麦穗推成宽而慢的纹。没有房子。"
+        }
+      },
+      {
+        "t": 5,
+        "slug": {
+          "en": "WIRE",
+          "zh": "线"
+        },
+        "text": {
+          "en": "The wire is sharp, the field softer, then rack to a single head of wheat and leave the wire as a dark stroke. A grasshopper leaves one stem. The wind does not stop for the rack.",
+          "zh": "线是实的，田是虚的，再对到一穗麦子，把线留成一道黑。一只蚱蜢离开一根茎。对焦的时候风不停。"
+        }
+      },
+      {
+        "t": 10,
+        "slug": {
+          "en": "HEADS",
+          "zh": "麦穗"
+        },
+        "text": {
+          "en": "Stay on the heads. The wire dips once as if something landed far down the line, then rises. We never see the bird. End with the wheat still working.",
+          "zh": "停在麦穗上。线往下沉一下，像是远处落了什么，又抬起来。我们始终看不见那只鸟。结束时麦子还在动。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "published": false,
+    "title": {
+      "en": "Hotel Corridor, Ice Machine",
+      "zh": "旅馆走廊，制冰机"
+    },
+    "metadata": {
+      "lens": "32mm",
+      "body": "Arriflex 235",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 05"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "CORRIDOR",
+          "zh": "走廊"
+        },
+        "text": {
+          "en": "A hotel corridor, carpet pattern dated, sconces at half. An ice machine alcove hums at the far end. 32mm, symmetrical, static. All doors shut, one tray with an untouched cup outside 214.",
+          "zh": "旅馆走廊，地毯花纹过时，壁灯开到一半。尽头的制冰机凹室在响。32mm，对称，固定。门都关着，214 门外一只托盘，杯子没人动过。"
+        }
+      },
+      {
+        "t": 5,
+        "slug": {
+          "en": "TRAY",
+          "zh": "托盘"
+        },
+        "text": {
+          "en": "A slow push toward the tray, then past it. The cup is cold enough to bead. No door opens. The ice machine grows louder only because we get closer.",
+          "zh": "慢慢推向托盘，再越过它。杯子冷得起了水珠。没有门开。制冰机变响，只是因为我们走近了。"
+        }
+      },
+      {
+        "t": 10.5,
+        "slug": {
+          "en": "ALCOVE",
+          "zh": "凹室"
+        },
+        "text": {
+          "en": "Arrive at the alcove. The machine’s ready-light is a small green point. A scoop hangs on a chain and turns a few degrees, then stops. Hold on the green light and the chain.",
+          "zh": "停在凹室。机器的就绪灯是一个小绿点。勺子挂在链子上，转了几度，停住。停在绿灯和链子上。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "published": false,
+    "title": {
+      "en": "A Window Filmed From Inside",
+      "zh": "从室内拍的一扇窗"
+    },
+    "metadata": {
+      "lens": "40mm",
+      "body": "Arriflex 35 BL",
+      "ratio": "1.66:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D pass 02"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "GLASS",
+          "zh": "玻璃"
+        },
+        "text": {
+          "en": "Looking out from a dark room through a window that needs cleaning. The street is overexposed and ordinary: a bakery shutter, a bicycle, a person who does not look up. 40mm, static, the room’s darkness vignettes the glass naturally.",
+          "zh": "从暗房间看出去，窗该擦了。街过曝，也很平常：一家面包店的卷帘，一辆自行车，一个不抬头的人。40mm，固定，房间的暗自然给玻璃加了暗角。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "PASS",
+          "zh": "经过"
+        },
+        "text": {
+          "en": "The person passes and is gone. The bicycle stays. A bus reflection crosses the pane and wipes the street, then the street returns. Focus on a smear on the glass, not on the bakery.",
+          "zh": "人走过，不见了。自行车还在。一辆巴士的倒影擦过玻璃，把街抹掉，街又回来。对焦在玻璃上的一块污迹，不是面包店。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "SMEAR",
+          "zh": "污迹"
+        },
+        "text": {
+          "en": "The smear holds a tiny inverted bakery. A fly crosses the pane and leaves. We never go outside. End when the shutter slats brighten because a cloud moved, not because anyone touched them.",
+          "zh": "污迹里有一家倒着的小面包店。一只苍蝇飞过玻璃，离开。我们始终不出去。卷帘亮起来，是因为云动了，不是因为有人碰它。结束。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "published": false,
+    "title": {
+      "en": "Breakwater, Long Lens",
+      "zh": "防波堤，长焦"
+    },
+    "metadata": {
+      "lens": "135mm",
+      "body": "Arriflex 235",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D volume"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "WALL",
+          "zh": "堤"
+        },
+        "text": {
+          "en": "A concrete breakwater in a grey sea, shot from the beach on a 135mm so the blocks stack into a flat wall of spray. Static. Each wave hits and lifts a sheet of white that falls back into the same place.",
+          "zh": "灰海里的混凝土防波堤。从海滩用 135mm 拍，块体叠成一面平的浪墙。固定。每一浪打上去，掀起一张白，又落回原处。"
+        }
+      },
+      {
+        "t": 4.5,
+        "slug": {
+          "en": "SHEET",
+          "zh": "浪"
+        },
+        "text": {
+          "en": "Time the cut of the spray so it almost fills the frame, then drops and shows the block joints again. No surfers, no boats. A buoy in the deep background bobs half a frame.",
+          "zh": "让浪花几乎填满画幅，再落下，露出块体的缝。没有冲浪的人，没有船。深处一只浮标只动半格。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "JOINT",
+          "zh": "接缝"
+        },
+        "text": {
+          "en": "After a wave, hold on the wet joints and the rust stains. The next wave is late. Let the wait be part of the shot. When it hits, do not reframe.",
+          "zh": "一浪之后，停在湿缝和锈迹上。下一浪来得晚。把等待留在镜头里。浪打上来时，不要重新构图。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "published": false,
+    "title": {
+      "en": "Switcher Bay",
+      "zh": "切换台"
+    },
+    "metadata": {
+      "lens": "35mm",
+      "body": "Sony BVW-400",
+      "ratio": "4:3",
+      "fps": 24,
+      "gate": "video",
+      "process": "Hi3D pass 06"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "RACK",
+          "zh": "机架"
+        },
+        "text": {
+          "en": "A dim machine room of a small broadcaster. Patchbays, a switcher with most buttons dark, two monitors showing color bars and a locked-off empty studio. 35mm, 4:3, the bars are the only saturated color.",
+          "zh": "一家小电视台昏暗的机房。跳线架，一台大部分键都暗着的切换台，两台监视器分别是彩条和锁死的空演播室。35mm，4:3。彩条是唯一饱和的颜色。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "BARS",
+          "zh": "彩条"
+        },
+        "text": {
+          "en": "The color bars hum. The studio monitor shows a stool and a cyc, no presenter. A button under a finger that never appears is already lit: preview, not program. Do not zoom into the UI. This is a room.",
+          "zh": "彩条在响。演播室监视器里是一只凳子和一块背景，没有主持人。一只不会出现的手指下面，有一颗键已经亮着：预监，不是播出。不要推进界面。这是一间房。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "PROGRAM",
+          "zh": "播出"
+        },
+        "text": {
+          "en": "Program cuts by itself from bars to the empty studio, then back to bars. No hand. The tally on the studio camera, visible small on the monitor, lights and dies. Hold on the bars.",
+          "zh": "播出自己从彩条切到空演播室，再切回彩条。没有手。演播室摄像机上的提示灯在监视器里小小地亮一下，灭掉。停在彩条上。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "published": false,
+    "title": {
+      "en": "Paper City, One Wind",
+      "zh": "纸城，一阵风"
+    },
+    "metadata": {
+      "lens": "28mm",
+      "body": "Arriflex 235",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 08"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "MODEL",
+          "zh": "模型"
+        },
+        "text": {
+          "en": "A paper architectural model of a low city on a work table, one desk lamp, night outside the real window. 28mm, slightly above, the paper edges bright. No hands. A window is open somewhere: the paper trees shiver.",
+          "zh": "工作台上一座低矮城市的纸模型。一盏台灯，真窗外面是夜。28mm，略高角度，纸边发亮。没有手。某处窗户开着：纸树在抖。"
+        }
+      },
+      {
+        "t": 5,
+        "slug": {
+          "en": "BLOCK",
+          "zh": "街区"
+        },
+        "text": {
+          "en": "Move in along a paper street. A loose façade leans and does not fall. The lamp makes the streets too warm and the paper too white. The real window behind is a cold rectangle.",
+          "zh": "沿一条纸街推近。一块松动的立面斜着，不倒。灯把街道照得太暖，纸太白。后面那扇真窗是一块冷的矩形。"
+        }
+      },
+      {
+        "t": 10,
+        "slug": {
+          "en": "TREE",
+          "zh": "树"
+        },
+        "text": {
+          "en": "Stop on a paper tree whose trunk has split. The wind worries it. A shadow of a real blind crosses the whole model once, slowly, and leaves. The tree is still split.",
+          "zh": "停在一棵树干裂开的纸树上。风拨弄它。一块真百叶的影子慢慢扫过整个模型，离开。树还是裂的。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "published": false,
+    "title": {
+      "en": "The Monitor Left On",
+      "zh": "没关的监视器"
+    },
+    "metadata": {
+      "lens": "50mm",
+      "body": "Aaton XTR",
+      "ratio": "4:3",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 04"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "SET",
+          "zh": "起居室"
+        },
+        "text": {
+          "en": "A living room at night, the only light a CRT television left on with no signal. Snow, soft, not harsh digital noise. 50mm from the sofa the owner is not sitting on. A blanket folded too neatly.",
+          "zh": "夜里的起居室，唯一的光是一台没关、没有信号的显像管电视。雪花是软的，不是刺眼的数字噪点。50mm，从主人没有坐的沙发拍。毯子叠得太整齐。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "SNOW",
+          "zh": "雪花"
+        },
+        "text": {
+          "en": "The snow lights the opposite wall and a framed photograph we do not read. The channel does not change. A clock off-screen ticks, visible only if a glass on the table trembles, and it does, once.",
+          "zh": "雪花照亮对面的墙和一张我们不读的相框。频道不换。画外的钟在走，只有桌上的杯子颤一下才看得见，它颤了一次。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "GLASS",
+          "zh": "玻璃"
+        },
+        "text": {
+          "en": "Closer, the CRT curve and the reflection of the dark sofa. No face in the glass. The snow rolls. End before any logo or menu can appear. The set stays on.",
+          "zh": "再近一些，显像管的弧和暗沙发的倒影。玻璃里没有脸。雪花还在滚。结束在任何台标或菜单出现之前。电视一直开着。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "published": false,
+    "title": {
+      "en": "Northbound Freight",
+      "zh": "北上的货车"
+    },
+    "metadata": {
+      "lens": "75mm",
+      "body": "Eclair NPR",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "3-perf",
+      "process": "Hi3D pass 03"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "WAIT",
+          "zh": "等待"
+        },
+        "text": {
+          "en": "A field edge and a freight line, late day, golden but not pretty. 75mm looking along the rails so they vanish. We hear the train before we should see it: heat shimmer over the rails, nothing else.",
+          "zh": "田边和一条货运线，傍晚，金色，但并不好看。75mm 顺着铁轨看，直到它们消失。火车还没该看见，先听见：铁轨上的热浪，除此之外什么也没有。"
+        }
+      },
+      {
+        "t": 3.5,
+        "slug": {
+          "en": "PASS",
+          "zh": "经过"
+        },
+        "text": {
+          "en": "The freight enters and takes the frame: containers, a graffitied box, a gap, another box. Do not pan to follow. Let the train wipe the picture. Between wagons, the far field flashes.",
+          "zh": "货车进画，占满画面：集装箱，一节涂鸦车厢，一个空档，又是一节。不要跟着摇。让火车把画面擦过去。车厢之间，远处的田闪一下。"
+        }
+      },
+      {
+        "t": 9,
+        "slug": {
+          "en": "AFTER",
+          "zh": "过后"
+        },
+        "text": {
+          "en": "The last wagon goes. The rails sing in the heat shimmer. A piece of straw turns on the ballast and stops. Hold the empty line until the light drops a stop.",
+          "zh": "最后一节过去。铁轨在热浪里发响。一根草在道砟上转一下，停住。空轨道停到光线掉一档。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "published": false,
+    "title": {
+      "en": "Salt on the Lens",
+      "zh": "镜片上的盐"
+    },
+    "metadata": {
+      "lens": "40mm",
+      "body": "Arriflex 235",
+      "ratio": "1.85:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D pass 09"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "SPRAY",
+          "zh": "浪花"
+        },
+        "text": {
+          "en": "On a headland path, the lens already has salt on it. Highlights bloom wrong, a soft veil on the left. 40mm handheld but disciplined, walking stopped. Sea below, a white navigation mark out of focus.",
+          "zh": "岬角的小路上，镜头上已经有盐。高光晕得不对，左边一层软雾。40mm，手持但克制，人已经站住。下面是海，一块白色航标失焦。"
+        }
+      },
+      {
+        "t": 4.5,
+        "slug": {
+          "en": "VEIL",
+          "zh": "雾"
+        },
+        "text": {
+          "en": "Do not wipe the lens. Let the salt be the shot. A wave hits the rocks below and the veil thickens for a moment as spray finds the glass, then the same view returns, slightly worse.",
+          "zh": "不要擦镜头。让盐成为这一镜。下面的浪打上岩石，水雾碰到玻璃，雾厚了一下，然后还是原来的景，只是更差一点。"
+        }
+      },
+      {
+        "t": 9.5,
+        "slug": {
+          "en": "MARK",
+          "zh": "航标"
+        },
+        "text": {
+          "en": "Rack toward the navigation mark. It never quite sharpens, because the salt is on the glass not in the air. Give up the rack halfway and let both be soft. End there.",
+          "zh": "往航标对焦。它始终对不实，因为盐在玻璃上，不在空气里。对到一半放弃，两边都虚着。结束在这里。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "published": false,
+    "title": {
+      "en": "End of the Tape",
+      "zh": "磁带尽头"
+    },
+    "metadata": {
+      "lens": "32mm",
+      "body": "Arriflex 235",
+      "ratio": "2.39:1",
+      "fps": 24,
+      "gate": "4-perf",
+      "process": "Hi3D pass 04"
+    },
+    "notes": [
+      {
+        "t": 0,
+        "slug": {
+          "en": "BENCH",
+          "zh": "工作台"
+        },
+        "text": {
+          "en": "A tape bench in a small post house. One Betacam cassette standing, the rest racked. A window with no view worth describing, only a brick wall. 32mm, static. The standing cassette is labeled 24.",
+          "zh": "一家小后期机房的磁带台。一盘 Betacam 立着，其余都在架上。窗外没有值得描述的景，只有一面砖墙。32mm，固定。立着的那盘标着 24。"
+        }
+      },
+      {
+        "t": 4,
+        "slug": {
+          "en": "LABEL",
+          "zh": "标签"
+        },
+        "text": {
+          "en": "Push in until the handwritten label is almost readable and then stop short, so the number is clear and the title is not. A timecode display on a deck behind rolls and is not in focus.",
+          "zh": "推到手写标签几乎能读，然后停住，号码清楚，标题不清楚。后面一台机器上的时间码在走，不在焦点上。"
+        }
+      },
+      {
+        "t": 8.5,
+        "slug": {
+          "en": "RUNOUT",
+          "zh": "走带"
+        },
+        "text": {
+          "en": "The picture begins to fail the way a tape fails: a soft flag of noise at the bottom, then the frame holds one more second of the cassette, then a calm white flash and black. No logo after the black.",
+          "zh": "画面开始像磁带那样失败：底部一块软噪波，然后再留一秒那盘磁带，接着一声平静的白闪，然后黑。黑之后没有标志。"
+        }
+      }
+    ]
+  }
+]

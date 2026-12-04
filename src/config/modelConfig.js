@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import { publicUrl } from '../publicUrl.js';
 
 /**
  * 换模型只改这个文件。
@@ -17,7 +17,7 @@ export const modelConfig = {
   useGLB: true,
   guides: false,
   monitor: {
-    path: '/models/pvm_monitor.glb',
+    path: publicUrl('/models/pvm_monitor.glb?v=3'),
     targetSize: 1.78,
     position: [-1.22, -0.06, 0.12],
     rotation: [0, 0.24, 0],
@@ -30,10 +30,12 @@ export const modelConfig = {
     },
   },
   tape: {
-    path: '/models/betacam.glb',
+    path: publicUrl('/models/betacam.glb?v=3'),
     targetSize: 0.9,
     forceSmoke: false,
     modelRotation: [0, 0, 0],
+    // Relative to the normalized cassette's width and height.
+    label: { widthRatio: 0.895, centerXRatio: 0.012, centerYRatio: 0.256 },
   },
   screen: {
     position: [0, 0.16, 0.91],
@@ -47,39 +49,3 @@ export const modelConfig = {
     rotation: [0, Math.PI / 2, 0],
   },
 };
-
-/**
- * 把任意 GLB 根节点包进一个组：几何中心落到原点，最大边缩放到 targetSize。
- * 返回的组可以直接摆位，不必再猜模型原始尺寸。
- */
-export function normalizeModel(object, targetSize) {
-  const sizeTarget = Number(targetSize);
-  const safeTarget = Number.isFinite(sizeTarget) && sizeTarget > 0 ? sizeTarget : 1;
-  const inner = new THREE.Group();
-  inner.add(object);
-
-  const box = new THREE.Box3().setFromObject(object);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-  object.position.sub(center);
-
-  const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  inner.scale.setScalar(safeTarget / maxDim);
-
-  const outer = new THREE.Group();
-  outer.name = 'normalized';
-  outer.add(inner);
-  inner.updateWorldMatrix(true, true);
-
-  const fitted = new THREE.Box3().setFromObject(inner);
-  const fittedCenter = fitted.getCenter(new THREE.Vector3());
-  inner.position.sub(fittedCenter);
-
-  const fittedSize = fitted.getSize(new THREE.Vector3());
-  outer.userData.size = {
-    x: fittedSize.x,
-    y: fittedSize.y,
-    z: fittedSize.z,
-  };
-  return outer;
-}

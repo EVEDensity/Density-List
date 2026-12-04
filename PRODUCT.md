@@ -24,12 +24,12 @@ The catalog is a physical rack, not a thumbnail grid. Choosing a work is the act
 
 ## Operating Context
 
-Desktop browser, local Vite dev server. The author drops `.mp4` files into `public/videos/` and optional Hi3D `.glb` files into `public/models/`. A quiet local-file control and drag-and-drop exist so a tape can be previewed before those files are in place. Demonstration prompt copy ships in the catalog so the bay is readable on a fresh checkout; it is not client footage.
+Desktop browser, local Vite dev server. Each reel has a numbered directory in `reels/` with its catalog record, video, and original prompt. A standalone `experience.html` in the same directory can be opened from the screening panel. Optional Hi3D `.glb` files live in `public/models/`. Drag-and-drop supports previewing a video before adding it to the catalog.
 
 ## Capabilities and Constraints
 
 - One archive record per tape: id, title, video URL, camera metadata, timed prompts.
-- Formations of the rack: Skewed, Wave, Shelf, Arc.
+- The rack is a wheel with a rotatable cassette at its focus.
 - Insert, CRT power-on, play, eject, and Escape.
 - Procedural monitor and cassette when `useGLB` is false. GLB swap is normalized and does not replace the independent screen.
 - Tape materials stay on opacity and clearcoat. No transmission.
@@ -43,7 +43,7 @@ On-screen name: BROADCAST_ARCHIVE. Voice is restrained broadcast notation: timec
 
 ## Evidence on Hand
 
-No author videos or Hi3D models are in the repo yet. `public/videos/` and `public/models/` are empty on purpose. Catalog titles and prompts in `src/data/archiveData.js` are authored demonstration copy for the empty bay.
+Reel 01 includes the Infinite Poolrooms video, its original prompt, and separate timeline notes. The remaining positions are reserved slots. The previous demonstration catalog is kept in `examples/demo-reels.json`.
 
 ## Product Principles
 
