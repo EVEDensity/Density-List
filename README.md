@@ -1,8 +1,18 @@
 # 广播档案
 
-[English](README.en.md)
+[English](README.en.md) · [打开网页档案](https://evedensity.github.io/Density-List/)
 
 「广播档案」是一个用 3D 磁带展示作品的网站。插入磁带即可播放视频、查看原始提示词和分段注记，或进入互动场景。
+
+## 作品演示
+
+### 01 · 无尽泳池
+
+<!-- reel-01-player -->
+
+32 秒 · GPT 6.2 Astra
+
+[查看原片 MP4](reels/01/video.mp4) · [查看原始提示词](reels/01/prompt.txt)
 
 ## 本地运行
 
@@ -40,6 +50,7 @@ reels/
 - 可以在 `metadata.model` 填写制作模型。留空时放映页会省略这一项。
 - `prompt.txt` 是一卷的完整提示词，分段注记单独写在 `reel.json`。没有 TXT 时，页面可以复制已有的分段注记。
 - 将可独立运行的互动网页命名为 `experience.html`，放进同一个编号目录。放映面板会自动显示「体验场景」，在新标签页打开对应作品。
+- 在中英文 README 的演示区各加一个作品条目。把 GitHub 视频附件链接单独放一行，即可在 README 中显示播放器。
 - `reels/` 下识别到的素材会进入静态构建。只在本机保存的草稿素材可放在 `reels/` 之外。旧演示目录保存在 [examples/demo-reels.json](examples/demo-reels.json)。
 
 ## 项目目录
