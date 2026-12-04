@@ -8,7 +8,7 @@
 
 ### 01 · 无尽泳池
 
-<!-- reel-01-player -->
+https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
 
 32 秒 · GPT 6.2 Astra
 

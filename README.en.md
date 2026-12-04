@@ -8,7 +8,7 @@ Broadcast Archive presents work on interactive 3D tapes. Insert a tape to play i
 
 ### 01 · Infinite Poolrooms
 
-<!-- reel-01-player -->
+https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
 
 32 seconds · GPT 6.2 Astra
 
