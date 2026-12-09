@@ -1,18 +1,24 @@
+![Broadcast Archive's CRT monitor and 3D tape rack](docs/images/archive-cover.webp)
+
 # Broadcast Archive
 
-[Open the archive](https://evedensity.github.io/Density-List/) · [Video demos](#video-demos) · [简体中文](README.zh-CN.md)
+[Open the archive](https://evedensity.github.io/Density-List/) · [Challenge rules (踢馆规则)](https://evedensity.github.io/Density-List/challenge-rules.html) · [简体中文](README.zh-CN.md)
 
-Broadcast Archive presents work on interactive 3D tapes. Insert a tape to play its video, read the original prompt and timeline notes, or open the interactive scene.
+Broadcast Archive is an interactive catalog of AI-generated work. Browse the 3D tape rack or use the index. Insert a published tape to watch its video, read or copy the original prompt, and jump to timestamped notes. Tapes can also link to standalone HTML experiences. The screening panel shows the author and model for each work when provided.
 
-## Video demos
+## Published reels
 
 ### 01 · Infinite Poolrooms
 
-https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
+32 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
 
-32 seconds · GPT 6.2 Astra
+An endless tiled pool. In the screening panel, select **Open Experience** to explore the companion scene, switch camera views, adjust daylight, or make ripples in the water.
 
-[View original MP4](reels/01/video.mp4) · [Read the original prompt](reels/01/prompt.txt)
+[Original MP4](reels/01/video.mp4) · [Original prompt](reels/01/prompt.txt)
+
+## The one-shot challenge
+
+Think you can make a better HTML experience for a reel? Use the original prompt or rewrite it, choose any model, and generate your single-file HTML entry in one shot. Post a demo, then open a pull request with your entry, prompt, model, proof of the single turn, and profile link. Accepted entries become the featured experience for that reel and retain author credit. [Read the full challenge rules](https://evedensity.github.io/Density-List/challenge-rules.html)
 
 ## Run locally
 
@@ -21,14 +27,14 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL when it starts. The default is `http://localhost:5173/`. Run `npm run build` to generate `dist/` and `npm run preview` to check the production build.
+Vite prints the local URL when it starts, usually `http://localhost:5173/`. Run `npm run build` to build the site and `npm run preview` to check the production output. GitHub Pages serves the site from `main`.
 
-## 3D modeling and attribution
+## Reel files
 
-Hi3D created the website's 3D models.
+Each numbered directory under `reels/` holds a work. Its `reel.json` controls publication, title, author, model, and timeline notes. `video.mp4` or `video.webm` supplies the film, `prompt.txt` holds the original prompt, and `experience.html` adds an interactive scene when available. [See reel 01](reels/01/)
 
-All project content may be shared as open source and republished. If you repost any part of this project, you must prominently include the credit below and @mention the author's account on the platform where you repost it.
+## Credits and license
 
-> Density | AI魔法师
+Hi3D modeled the archive's monitor and tapes. Works can be reposted with the credit listed for the reel and an @mention of the author on the platform where you repost. The repost credit for reel 01 is **Density | AI魔法师**.
 
 The source code is licensed under the [Apache License 2.0](LICENSE).

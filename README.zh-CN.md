@@ -1,18 +1,24 @@
+![广播档案的 CRT 监视器与 3D 磁带架](docs/images/archive-cover.webp)
+
 # 广播档案
 
-[打开网页档案](https://evedensity.github.io/Density-List/) · [作品演示](#作品演示) · [English](README.md)
+[打开网页档案](https://evedensity.github.io/Density-List/) · [踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html) · [English](README.md)
 
-「广播档案」是一个用 3D 磁带展示作品的网站。插入磁带即可播放视频、查看原始提示词和分段注记，或进入互动场景。
+「广播档案」是一个用 3D 磁带陈列 AI 生成作品的互动档案。转动磁带架或打开索引，找到已发布的作品后插入磁带，就能看视频、阅读和复制原始提示词，或点击分段注记跳到对应时间。放映面板会显示作品配置中的作者和模型，有配套互动场景的作品也可以从这里进入。
 
-## 作品演示
+## 已发布作品
 
 ### 01 · 无尽泳池
 
-https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
+32 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
 
-32 秒 · GPT 6.2 Astra
+一座没有尽头的室内泳池。在放映面板点击「体验场景」，可以探索配套的 HTML 场景，切换机位、调整日光，也可以触发水面涟漪。
 
-[查看原片 MP4](reels/01/video.mp4) · [查看原始提示词](reels/01/prompt.txt)
+[原片 MP4](reels/01/video.mp4) · [原始提示词](reels/01/prompt.txt)
+
+## 提示词擂台赛
+
+觉得能为某一号磁带做出更好的 HTML 场景？可以沿用或魔改原提示词，任选模型，用一条提示词生成单文件 HTML。先按规则发布演示，再通过 Pull Request 提交作品、提示词、模型、单轮直出的凭证和个人主页。入选作品会成为该号磁带的展示擂主，并保留作者署名。[查看完整踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html)
 
 ## 本地运行
 
@@ -21,14 +27,14 @@ npm install
 npm run dev
 ```
 
-本地地址由 Vite 启动后显示，默认是 `http://localhost:5173/`。使用 `npm run build` 生成 `dist/`，使用 `npm run preview` 检查构建结果。
+Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运行 `npm run build` 构建网站，运行 `npm run preview` 检查构建结果。线上站点由 `main` 分支部署到 GitHub Pages。
 
-## 建模与转载署名
+## 作品目录
 
-「广播档案」网站的 3D 建模由 Hi3D 制作。
+`reels/` 下每个编号目录对应一部作品。`reel.json` 管理发布状态、标题、作者、模型和分段注记，`video.mp4` 或 `video.webm` 是片源，`prompt.txt` 保存原始提示词，可选的 `experience.html` 提供互动场景。[查看 01 号作品目录](reels/01/)
 
-本项目的全部内容均允许开源和转载。转载全部或部分内容时，必须注明下方署名，并在转载帖中 @ 作者在该平台的账号。
+## 建模、署名与许可
 
-> Density | AI魔法师
+档案的监视器和磁带模型由 Hi3D 制作。作品可转载，转载时须注明对应磁带的署名，并在转载平台 @ 作者的账号。01 号作品的转载署名为 **Density | AI魔法师**。
 
 源代码采用 [Apache License 2.0](LICENSE)。
