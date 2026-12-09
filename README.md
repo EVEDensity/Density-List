@@ -2,7 +2,12 @@
 
 <h1 align="center"><a href="https://github.com/EVEDensity/Density-List">Density-List</a></h1>
 
-[Open the archive](https://evedensity.github.io/Density-List/) · [Challenge rules (踢馆规则)](https://evedensity.github.io/Density-List/challenge-rules.html) · [Video demos](#published-reels) · [简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="https://evedensity.github.io/Density-List/">Open the archive</a> ·
+  <a href="https://evedensity.github.io/Density-List/challenge-rules.html">Challenge rules (踢馆规则)</a> ·
+  <a href="#published-reels">Video demos</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
 **Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
 
@@ -11,6 +16,8 @@
 ### 01 · Infinite Poolrooms
 
 32 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+
+**01作品**
 
 https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
 

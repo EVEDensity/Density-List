@@ -2,7 +2,12 @@
 
 <h1 align="center"><a href="https://github.com/EVEDensity/Density-List">Density-List</a></h1>
 
-[打开网页档案](https://evedensity.github.io/Density-List/) · [踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html) · [作品演示](#已发布作品) · [English](README.md)
+<p align="center">
+  <a href="https://evedensity.github.io/Density-List/">打开网页档案</a> ·
+  <a href="https://evedensity.github.io/Density-List/challenge-rules.html">踢馆规则</a> ·
+  <a href="#已发布作品">作品演示</a> ·
+  <a href="README.md">English</a>
+</p>
 
 **Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
@@ -11,6 +16,8 @@
 ### 01 · 无尽泳池
 
 32 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+
+**01作品**
 
 https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
 
