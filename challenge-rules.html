@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>提示词擂台赛 · 踢馆规则</title>
+    <link rel="stylesheet" href="/src/styles/challengeRules.css" />
+  </head>
+  <body>
+    <main class="rules">
+      <header class="rules-header">
+        <a class="rules-back" href="./">返回广播档案</a>
+        <h1><span>提示词擂台赛</span><span class="rules-title-divider"> · </span><span>踢馆规则</span></h1>
+      </header>
+
+      <section aria-labelledby="one-shot">
+        <h2 id="one-shot">1. 什么算合规的 One-Shot？</h2>
+        <ul>
+          <li><strong>单轮直出</strong>：允许任意修改、重写原版提示词，也允许使用任何 AI 模型或工具，但<strong>只能发 1 条提示词，由 AI 一次性生成完整代码</strong>，不允许连续多轮对话修 Bug、迭代微调或手工补写功能代码。</li>
+          <li>
+            <strong>允许的情况</strong>：
+            <ul>
+              <li>允许用同一条提示词多抽几轮（Roll 多次），挑效果最好的一次提交；</li>
+              <li>允许做极小限度的运行清理（比如去掉 Markdown 代码块包裹、补齐被截断的闭合标签）。</li>
+            </ul>
+          </li>
+          <li><strong>基础自证</strong>：提交时附上<strong>完整提示词 + 所用模型/工具名称 + 生成对话截图或分享链接</strong>（能看出是单轮直出即可）。</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="submission">
+        <h2 id="submission">2. HTML 作品要求与提交方式</h2>
+        <h3>文件要求</h3>
+        <ul>
+          <li>必须是<strong>单文件 <code>.html</code></strong>（CSS / JS 全部内联），浏览器打开就能直接运行，无需本地构建或 <code>npm install</code>；</li>
+          <li>允许引入主流公共 CDN（如 Three.js、GSAP 等），<strong>禁止外链本地图片、失效图床，严禁任何恶意脚本或隐私追踪代码</strong>；</li>
+          <li>尽量保证主流桌面端浏览器流畅运行、无明显报错。</li>
+        </ul>
+        <h3>提交步骤</h3>
+        <ol>
+          <li><strong>社媒晒作品</strong>：在 X / B站 / 小红书 / 抖音发一段演示录屏并 <code>@</code> 我，注明挑战的是几号磁带（例如：<code>踢馆 01 号《无尽泳池》</code>）；</li>
+          <li>
+            <strong>GitHub 提 PR</strong>：Fork 仓库 <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a>，提交 Pull Request，放入你的单文件 <code>.html</code> 和对应提示词文档。
+            <ul>
+              <li><strong>PR 标题格式</strong>：<code>[踢馆] 01-无尽泳池 - 你的ID</code></li>
+              <li><strong>PR 正文附带</strong>：所用模型、完整提示词、社媒帖子链接（或效果截图/录屏）、你的主页链接（用于署名）。</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="judging">
+        <h2 id="judging">3. 怎么评选？</h2>
+        <p>主要看四个维度，由我综合拍板（难分伯仲时会在评论区开投票由大家定）：</p>
+        <ol>
+          <li><strong>视觉质感</strong>：光影、材质、构图、氛围感有没有明显压过当前版本；</li>
+          <li><strong>交互体验</strong>：上手顺不顺滑、帧率稳不稳、有没有让人眼前一亮的小细节；</li>
+          <li><strong>提示词含金量</strong>：写法是否清晰、可复现，别人抄过去也能跑出高水准；</li>
+          <li><strong>社区反响</strong>：你发出的演示贴在评论区的真实反馈和互动热度会作为重要加分项。</li>
+        </ol>
+        <p>评审结论会直接在你的 PR 下回复同步，不暗箱。</p>
+      </section>
+
+      <section aria-labelledby="credit">
+        <h2 id="credit">4. 入选后怎么合并与署名？</h2>
+        <ul>
+          <li><strong>合并上线</strong>：评审通过后直接 Merge 进主分支，同步更新到在线 3D 磁带档案库；<strong>新版本成为该号磁带的展示擂主</strong>（原版记录保留在仓库中可随时回溯）。</li>
+          <li>
+            <strong>永久署名</strong>：
+            <ul>
+              <li><strong>网站前台</strong>：在该作品页面永久展示你的 <strong>昵称/ID</strong>、<strong>所用模型</strong> 以及你指定的 <strong>X / GitHub / 个人主页链接</strong>；</li>
+              <li><strong>仓库荣誉</strong>：保留你的 GitHub Contributor 提交记录，并列入 <code>README.md</code> 的「踢馆名人堂」；</li>
+              <li><strong>开源约定</strong>：入选作品与仓库保持一致的免费开源协议，供大家学习与二次修改，作者署名永久保留。</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

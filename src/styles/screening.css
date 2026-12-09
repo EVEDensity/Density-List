@@ -56,19 +56,25 @@
   text-wrap: balance;
 }
 
-#copy-dialog-description,
-#copy-dialog-challenge {
+#copy-dialog-description {
+  margin: 12px 0 18px;
   color: #b6b3ac;
   line-height: 1.65;
 }
 
-#copy-dialog-description {
-  margin: 12px 0 18px;
+.copy-dialog-rules {
+  margin: 12px 0 0;
 }
 
-#copy-dialog-challenge {
-  margin: 16px 0 0;
-  text-wrap: pretty;
+.copy-dialog-rules a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  text-underline-offset: 3px;
+}
+
+.copy-dialog-rules a:hover {
+  text-decoration-color: rgba(234, 232, 227, 0.65);
 }
 
 #copy-dialog-attribution {

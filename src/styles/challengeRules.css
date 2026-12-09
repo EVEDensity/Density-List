@@ -1,0 +1,90 @@
+@import './base.css';
+
+html,
+body {
+  height: auto;
+  overflow: visible;
+}
+
+body {
+  min-height: 100dvh;
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  user-select: text;
+}
+
+.rules {
+  width: min(700px, calc(100% - 2 * clamp(20px, 6vw, 48px)));
+  margin-inline: auto;
+  padding-block: clamp(32px, 8vw, 84px);
+}
+
+.rules a {
+  text-underline-offset: 0.22em;
+  text-decoration-color: #b6b3ac;
+}
+
+.rules a:hover {
+  text-decoration-color: var(--ivory);
+}
+
+.rules-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #b6b3ac;
+  font-size: 13px;
+}
+
+.rules h1 {
+  margin: 20px 0 32px;
+  font: 600 clamp(30px, 6vw, 54px) / 1.15 var(--serif);
+}
+
+.rules h1 span {
+  white-space: nowrap;
+}
+
+.rules section {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.rules h2 {
+  margin: 0 0 16px;
+  font: 600 clamp(22px, 4vw, 28px) / 1.3 var(--serif);
+}
+
+.rules h3 {
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+
+.rules :where(p, ol, ul) {
+  margin-block: 8px 0;
+}
+
+.rules :where(ol, ul) {
+  padding-inline-start: 1.5em;
+}
+
+.rules li + li {
+  margin-top: 8px;
+}
+
+.rules code {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+  .rules h1 span {
+    display: block;
+  }
+
+  .rules h1 .rules-title-divider {
+    display: none;
+  }
+}
