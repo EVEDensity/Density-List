@@ -1,6 +1,6 @@
 ![A CRT scan sweeps across a monitor beside a stack of tapes](docs/images/archive-cover.gif)
 
-# Broadcast Archive
+<h1 align="center"><a href="https://github.com/EVEDensity/Density-List">Density-List</a></h1>
 
 [Open the archive](https://evedensity.github.io/Density-List/) · [Challenge rules (踢馆规则)](https://evedensity.github.io/Density-List/challenge-rules.html) · [Video demos](#published-reels) · [简体中文](README.zh-CN.md)
 
@@ -11,8 +11,6 @@ Broadcast Archive is an interactive catalog of AI-generated work. Browse the 3D 
 ### 01 · Infinite Poolrooms
 
 32 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
-
-An endless tiled pool. In the screening panel, select **Open Experience** to explore the companion scene, switch camera views, adjust daylight, or make ripples in the water.
 
 https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
 

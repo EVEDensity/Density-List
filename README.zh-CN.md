@@ -1,6 +1,6 @@
 ![录像带旁的 CRT 监视器掠过一道扫描光](docs/images/archive-cover.gif)
 
-# 广播档案
+<h1 align="center"><a href="https://github.com/EVEDensity/Density-List">Density-List</a></h1>
 
 [打开网页档案](https://evedensity.github.io/Density-List/) · [踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html) · [作品演示](#已发布作品) · [English](README.md)
 
@@ -11,8 +11,6 @@
 ### 01 · 无尽泳池
 
 32 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
-
-一座没有尽头的室内泳池。在放映面板点击「体验场景」，可以探索配套的 HTML 场景，切换机位、调整日光，也可以触发水面涟漪。
 
 https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
 
