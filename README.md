@@ -14,6 +14,8 @@ Broadcast Archive is an interactive catalog of AI-generated work. Browse the 3D 
 
 An endless tiled pool. In the screening panel, select **Open Experience** to explore the companion scene, switch camera views, adjust daylight, or make ripples in the water.
 
+https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
+
 [Original MP4](reels/01/video.mp4) · [Original prompt](reels/01/prompt.txt)
 
 ## The one-shot challenge

@@ -14,6 +14,8 @@
 
 一座没有尽头的室内泳池。在放映面板点击「体验场景」，可以探索配套的 HTML 场景，切换机位、调整日光，也可以触发水面涟漪。
 
+https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
+
 [原片 MP4](reels/01/video.mp4) · [原始提示词](reels/01/prompt.txt)
 
 ## 提示词擂台赛
