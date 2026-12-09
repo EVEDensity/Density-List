@@ -56,10 +56,19 @@
   text-wrap: balance;
 }
 
-#copy-dialog-description {
-  margin: 12px 0 18px;
+#copy-dialog-description,
+#copy-dialog-challenge {
   color: #b6b3ac;
   line-height: 1.65;
+}
+
+#copy-dialog-description {
+  margin: 12px 0 18px;
+}
+
+#copy-dialog-challenge {
+  margin: 16px 0 0;
+  text-wrap: pretty;
 }
 
 #copy-dialog-attribution {
