@@ -31,8 +31,9 @@
 
 #copy-dialog-title {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: 10px;
+  min-width: 0;
   margin: 0;
   font-family: var(--serif);
   font-size: clamp(25px, 5vw, 36px);
@@ -45,7 +46,14 @@
   content: '';
   flex: 0 0 7px;
   height: 7px;
+  margin-top: calc((1.15em - 7px) / 2);
   background: var(--tally);
+}
+
+#copy-dialog-title span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 #copy-dialog-description {
@@ -91,9 +99,8 @@
   color: var(--ivory);
 }
 
-.copy-dialog-author {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+.copy-dialog-author:not([hidden]) {
+  display: flex;
   align-items: center;
   gap: 12px;
   margin-top: 24px;
@@ -101,8 +108,8 @@
   border-top: 1px solid var(--line);
 }
 
-.copy-dialog-author > img {
-  display: block;
+.copy-dialog-author > img:not([hidden]) {
+  flex: none;
   border: 1px solid var(--line);
   object-fit: cover;
 }
@@ -110,15 +117,20 @@
 .copy-dialog-name {
   margin: 0;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
-.copy-dialog-socials {
+.copy-dialog-author > div {
+  min-width: 0;
+}
+
+.copy-dialog-socials:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   column-gap: 12px;
 }
 
-.copy-dialog-socials a {
+.copy-dialog-socials a:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -467,8 +479,26 @@
   font-variant-numeric: tabular-nums;
 }
 
-.meta-grid dd[data-field="model"] {
+.meta-grid dd[data-field="model"],
+.meta-grid dd[data-field="author"] {
   text-transform: none;
+}
+
+.meta-grid dt[data-field="author"] {
+  grid-column: 1;
+}
+
+.meta-grid dd[data-field="author"] {
+  overflow-wrap: anywhere;
+}
+
+.meta-grid dd[data-field="author"] a {
+  text-decoration-color: rgba(234, 232, 227, 0.45);
+  text-underline-offset: 3px;
+}
+
+.meta-grid dd[data-field="author"] a:hover {
+  text-decoration-color: currentColor;
 }
 
 .source-prompt,

@@ -1,4 +1,4 @@
-const RESERVED_SLOTS = 24;
+const RESERVED_SLOTS = 30;
 
 const manifests = import.meta.glob('../../reels/*/reel.json', { eager: true, import: 'default' });
 const videos = import.meta.glob('../../reels/*/video.{mp4,webm}', {
@@ -51,6 +51,7 @@ for (const [path, manifest] of Object.entries(manifests)) {
     id,
     published: manifest.published === true,
     title: manifest.title,
+    author: manifest.author,
     metadata: manifest.metadata,
     notes: [...(manifest.notes ?? [])].sort((a, b) => a.t - b.t),
     videoUrl: videos[`${folder}video.mp4`] ?? videos[`${folder}video.webm`],

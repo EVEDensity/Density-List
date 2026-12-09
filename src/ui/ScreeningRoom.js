@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 import { i18n, titleOf, localized, metaLabel } from '../i18n.js';
+import { publicUrl } from '../publicUrl.js';
 
 export class ScreeningRoom {
   constructor({ reduced = false, onEject, onSeek, onFold, onPlaybackToggle } = {}) {
@@ -270,16 +271,29 @@ export class ScreeningRoom {
     this.idEl.textContent = entry.id;
     this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();
-    for (const key of META_KEYS) {
-      const value = entry.metadata?.[key];
+    const metadata = META_KEYS.map((key) => [key, entry.metadata?.[key]]);
+    metadata.push(['author', entry.author?.name]);
+    for (const [key, value] of metadata) {
       if (value == null || value === '') continue;
       const dt = document.createElement('dt');
+      dt.dataset.field = key;
       dt.textContent = metaLabel(key);
       const dd = document.createElement('dd');
       dd.dataset.field = key;
-      dd.textContent = String(value);
+      const url = key === 'author' && (entry.author.url ?? entry.author.profiles?.github);
+      if (url) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = value;
+        dd.append(link);
+      } else {
+        dd.textContent = String(value);
+      }
       this.metaEl.append(dt, dd);
     }
+    this.renderCopyDialog(entry);
 
     this.sourceDetails.hidden = !entry.promptUrl;
     this.experienceLink.hidden = !entry.experienceUrl;
@@ -315,6 +329,37 @@ export class ScreeningRoom {
       this.promptNodes[index] = block;
     });
     this.resetCopy();
+  }
+
+  renderCopyDialog(entry) {
+    const { author } = entry;
+    const dialog = this.copyDialog;
+    dialog.querySelector('#copy-dialog-title span').textContent = i18n.t('copyDialogTitle')
+      .replace('{work}', () => titleOf(entry));
+
+    const attribution = dialog.querySelector('#copy-dialog-attribution');
+    attribution.hidden = !author?.credit;
+    attribution.textContent = author?.credit
+      ? i18n.t('copyDialogAttribution').replace('{author}', () => author.credit)
+      : '';
+
+    const profile = dialog.querySelector('.copy-dialog-author');
+    profile.hidden = !author?.name;
+    profile.querySelector('.copy-dialog-name').textContent = author?.name ?? '';
+    const avatar = profile.querySelector('img');
+    avatar.hidden = !author?.avatar;
+    if (author?.avatar) avatar.src = publicUrl(author.avatar);
+    else avatar.removeAttribute('src');
+
+    const socials = profile.querySelector('.copy-dialog-socials');
+    const links = socials.querySelectorAll('[data-copy-profile]');
+    for (const link of links) {
+      const url = author?.profiles?.[link.dataset.copyProfile];
+      link.hidden = !url;
+      if (url) link.href = url;
+      else link.removeAttribute('href');
+    }
+    socials.hidden = !socials.querySelector('a[href]');
   }
 
   update(time) {
