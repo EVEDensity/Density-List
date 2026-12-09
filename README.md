@@ -17,7 +17,7 @@
 
 32 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
 
-https://github.com/user-attachments/assets/badbfa09-89f7-4455-8060-1bf3b8f14345
+https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 
 [Original MP4](reels/01/video.mp4) · [Original prompt](reels/01/prompt.txt)
 
