@@ -1,8 +1,8 @@
-![Broadcast Archive's CRT monitor and 3D tape rack](docs/images/archive-cover.webp)
+![A CRT scan sweeps across a monitor beside a stack of tapes](docs/images/archive-cover.gif)
 
 # Broadcast Archive
 
-[Open the archive](https://evedensity.github.io/Density-List/) · [Challenge rules (踢馆规则)](https://evedensity.github.io/Density-List/challenge-rules.html) · [简体中文](README.zh-CN.md)
+[Open the archive](https://evedensity.github.io/Density-List/) · [Challenge rules (踢馆规则)](https://evedensity.github.io/Density-List/challenge-rules.html) · [Video demos](#published-reels) · [简体中文](README.zh-CN.md)
 
 Broadcast Archive is an interactive catalog of AI-generated work. Browse the 3D tape rack or use the index. Insert a published tape to watch its video, read or copy the original prompt, and jump to timestamped notes. Tapes can also link to standalone HTML experiences. The screening panel shows the author and model for each work when provided.
 

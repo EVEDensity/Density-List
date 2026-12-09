@@ -1,8 +1,8 @@
-![广播档案的 CRT 监视器与 3D 磁带架](docs/images/archive-cover.webp)
+![录像带旁的 CRT 监视器掠过一道扫描光](docs/images/archive-cover.gif)
 
 # 广播档案
 
-[打开网页档案](https://evedensity.github.io/Density-List/) · [踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html) · [English](README.md)
+[打开网页档案](https://evedensity.github.io/Density-List/) · [踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html) · [作品演示](#已发布作品) · [English](README.md)
 
 「广播档案」是一个用 3D 磁带陈列 AI 生成作品的互动档案。转动磁带架或打开索引，找到已发布的作品后插入磁带，就能看视频、阅读和复制原始提示词，或点击分段注记跳到对应时间。放映面板会显示作品配置中的作者和模型，有配套互动场景的作品也可以从这里进入。
 
