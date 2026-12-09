@@ -63,13 +63,20 @@
 }
 
 .copy-dialog-rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
   margin: 12px 0 0;
+  color: #b6b3ac;
+  line-height: 1.65;
 }
 
 .copy-dialog-rules a {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
+  color: var(--ivory);
   text-underline-offset: 3px;
 }
 
