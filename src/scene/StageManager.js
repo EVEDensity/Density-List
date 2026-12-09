@@ -427,7 +427,7 @@ export class StageManager {
   }
 
   uiTarget(event) {
-    return event.target.closest?.('button, a, input, #meta-script, #index-panel, #local-cluster');
+    return event.target.closest?.('button, a, input, #meta-script, #index-panel, #leaderboard-panel, #local-cluster');
   }
 
   onPointerDown(event) {
@@ -548,7 +548,7 @@ export class StageManager {
 
   onWheel(event) {
     if (this.mode !== 'vault') return;
-    if (event.target.closest?.('#meta-script, #index-panel')) return;
+    if (event.target.closest?.('#meta-script, #index-panel, #leaderboard-panel')) return;
     event.preventDefault();
     if (this.pointer?.dragged) return;
     let steps = event.deltaY;

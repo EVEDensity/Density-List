@@ -44,6 +44,9 @@
         <button type="button" id="index-btn" aria-expanded="false" aria-controls="index-panel">
           [ INDEX ]
         </button>
+        <button type="button" id="leaderboard-btn" popovertarget="leaderboard-panel">
+          [ LEADERBOARD ]
+        </button>
       </div>
     </header>
 
@@ -65,6 +68,15 @@
       </div>
       <div id="index-list"></div>
     </div>
+
+    <section id="leaderboard-panel" popover aria-labelledby="leaderboard-label">
+      <div class="index-head">
+        <h2 id="leaderboard-label"></h2>
+        <button type="button" id="leaderboard-close" popovertarget="leaderboard-panel" popovertargetaction="hide"></button>
+      </div>
+      <ol id="leaderboard-list"></ol>
+      <p id="leaderboard-empty" hidden></p>
+    </section>
 
     <dialog id="copy-dialog" aria-labelledby="copy-dialog-title"
       aria-describedby="copy-dialog-description copy-dialog-attribution">

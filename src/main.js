@@ -1,6 +1,7 @@
 import { archive, pad, reelNumber, UNKNOWN_REEL } from './data/archiveData.js';
 import { StageManager } from './scene/StageManager.js';
 import { ArchiveIndex } from './ui/ArchiveIndex.js';
+import { bindLeaderboard } from './ui/ChallengeLeaderboard.js';
 import { ScreeningRoom } from './ui/ScreeningRoom.js';
 import { bindLocalPreview } from './ui/localPreview.js';
 import { i18n, titleOf } from './i18n.js';
@@ -26,6 +27,9 @@ const index = new ArchiveIndex({
     else if (stage.mode === 'vault') stage.animateScrollTo(position);
   },
 });
+
+const leaderboard = bindLeaderboard({ archive, onOpen: () => index.close() });
+index.toggle.addEventListener('click', () => leaderboard.close());
 
 const room = new ScreeningRoom({
   reduced,
@@ -95,6 +99,7 @@ function applyLanguage() {
   });
   syncSound(stage.soundOn);
   index.refresh();
+  leaderboard.refresh();
   localPreview.refresh();
   stage.refreshLabels();
   shownFocus = -1;
@@ -108,7 +113,7 @@ langSwitch.addEventListener('click', (event) => {
 introPlay.addEventListener('click', () => stage.insert(stage.getFocus()));
 
 window.addEventListener('keydown', (event) => {
-  if (room.copyDialog.open) return;
+  if (room.copyDialog.open || leaderboard.isOpen) return;
   if (event.key === 'Escape') {
     if (index.isOpen) index.close();
     else stage.eject();
