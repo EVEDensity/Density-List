@@ -3236,7 +3236,7 @@ class LightStationRenderer {
 
 
 const $=id=>document.getElementById(id);
-const sceneCanvas=$('sea');
+let sceneCanvas=$('sea');
 const seal=`<svg viewBox="0 0 42 48" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 39.5c4.8 0 5-2.5 9.2-2.5s5 2.5 9.2 2.5 5-2.5 9-2.5m-25 7c4.6 0 5-2.3 9-2.3s5 2.3 9 2.3 5-2.3 9-2.3M14.4 36l3.3-18.5h6.5l3.4 19.9M15.3 17.5h11.4M17 15.1h8.1v-5.4H17zM15.9 9.7l5.2-4.5 5.1 4.5M21.1 5.2V2.4M11.1 10.7l-8-2m8.1 5.2-9 1.7m28.9-5.1 8.2-2m-8.4 5.3 9.2 1.7M18.2 24.8l5.5-2.4m-6.3 8 7-3"/></svg>`;
 const icons={
   view:'<path d="M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4"/><circle cx="12" cy="12" r="3"/>',
@@ -3394,8 +3394,6 @@ function revealControl(){
   document.body.classList.add('reveal-control');clearTimeout(revealTimer);
   revealTimer=setTimeout(()=>document.body.classList.remove('reveal-control'),1650);
 }
-sceneCanvas.addEventListener('pointerdown',revealControl,{passive:true});
-sceneCanvas.addEventListener('pointermove',e=>{if(e.clientX>innerWidth-120&&e.clientY>innerHeight-110)revealControl();},{passive:true});
 async function fullscreen(){
   closePopups();
   try{
@@ -3471,25 +3469,36 @@ function manualZoom(mult){
   freeCamera();
   desired.radius=clampValue(desired.radius*mult,2.4,380);
 }
-sceneCanvas.addEventListener('contextmenu',e=>e.preventDefault());
-sceneCanvas.addEventListener('pointerdown',e=>{
-  if(!running)return;sceneCanvas.focus({preventScroll:true});
-  if(e.pointerType==='mouse'&&e.button!==0&&e.button!==2&&e.button!==1)return;
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2||e.button===1});
-  try{sceneCanvas.setPointerCapture(e.pointerId);}catch{}
-});
-sceneCanvas.addEventListener('pointermove',e=>{
-  const p=pointers.get(e.pointerId);if(!p)return;
-  const before=pointers.size===2?pointPair():null, dx=e.clientX-p.x,dy=e.clientY-p.y;
-  p.x=e.clientX;p.y=e.clientY;
-  if(before){const after=pointPair();if(before.d>3&&after.d>3)manualZoom(before.d/after.d);manualPan(after.x-before.x,after.y-before.y);}
-  else if(pointers.size===1){if(p.pan||e.shiftKey)manualPan(dx,dy);else manualOrbit(dx,dy);}
-});
-['pointerup','pointercancel','lostpointercapture'].forEach(name=>sceneCanvas.addEventListener(name,e=>pointers.delete(e.pointerId)));
-sceneCanvas.addEventListener('wheel',e=>{
-  e.preventDefault();if(running)manualZoom(Math.exp(clampValue(e.deltaY*(e.deltaMode===1?14:1),-300,300)*.00145));
-},{passive:false});
-sceneCanvas.addEventListener('dblclick',e=>{e.preventDefault();chooseView(0);});
+function newSceneCanvas(){
+  const canvas=sceneCanvas.cloneNode(false);
+  const hadFocus=document.activeElement===sceneCanvas;
+  sceneCanvas.replaceWith(canvas);
+  sceneCanvas=canvas;
+  pointers.clear();
+  if(hadFocus)canvas.focus({preventScroll:true});
+  canvas.addEventListener('pointerdown',revealControl,{passive:true});
+  canvas.addEventListener('pointermove',e=>{if(e.clientX>innerWidth-120&&e.clientY>innerHeight-110)revealControl();},{passive:true});
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  canvas.addEventListener('pointerdown',e=>{
+    if(!running)return;canvas.focus({preventScroll:true});
+    if(e.pointerType==='mouse'&&e.button!==0&&e.button!==2&&e.button!==1)return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2||e.button===1});
+    try{canvas.setPointerCapture(e.pointerId);}catch{}
+  });
+  canvas.addEventListener('pointermove',e=>{
+    const p=pointers.get(e.pointerId);if(!p)return;
+    const before=pointers.size===2?pointPair():null, dx=e.clientX-p.x,dy=e.clientY-p.y;
+    p.x=e.clientX;p.y=e.clientY;
+    if(before){const after=pointPair();if(before.d>3&&after.d>3)manualZoom(before.d/after.d);manualPan(after.x-before.x,after.y-before.y);}
+    else if(pointers.size===1){if(p.pan||e.shiftKey)manualPan(dx,dy);else manualOrbit(dx,dy);}
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,e=>pointers.delete(e.pointerId)));
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();if(running)manualZoom(Math.exp(clampValue(e.deltaY*(e.deltaMode===1?14:1),-300,300)*.00145));
+  },{passive:false});
+  canvas.addEventListener('dblclick',e=>{e.preventDefault();chooseView(0);});
+  return canvas;
+}
 document.addEventListener('keydown',e=>{
   if(!running||e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key.toLowerCase(), el=e.target;
@@ -3536,7 +3545,7 @@ function cameraFrame(dt){
 }
 function frame(now,initial=false){
   if(!running||document.hidden)return;
-  frameID=requestAnimationFrame(frame);
+  if(!initial)frameID=requestAnimationFrame(frame);
   if(inFlight>=2&&!initial)return;
   const raw=previousFrame?(now-previousFrame)*.001:1/60;
   previousFrame=now;const dt=clampValue(raw,.0005,.20);
@@ -3561,7 +3570,10 @@ function frame(now,initial=false){
         slowFrames=0;slowSeconds=0;
       }
     }
-  }catch(err){console.error('[Blackglass Sound]',err);failScene(err.message);}
+  }catch(err){
+    if(initial)throw err;
+    console.error('[Blackglass Sound]',err);failScene(err.message);
+  }
 }
 function failScene(message){
   running=false;cancelAnimationFrame(frameID);++bootToken;inFlight=0;
@@ -5199,26 +5211,20 @@ class WebGLStationRenderer{
   }
 }
 
-async function start(){
-  const epoch=++bootToken;running=false;inFlight=0;cancelAnimationFrame(frameID);previousFrame=0;
-  $('loading').hidden=false;$('retry').hidden=true;$('track').hidden=false;$('loadTitle').textContent='Blackglass Sound';
-  progress(2,'Opening the light station…');
-  const report=message=>{if(epoch===bootToken)failScene(message);};
-  let instance=null;
+async function startRenderer(Renderer){
+  const epoch=++bootToken;
+  let ready=false, startupError=null;
+  const report=message=>{
+    if(epoch!==bootToken)return;
+    if(ready)failScene(message);
+    else startupError=new Error(message);
+  };
+  // A canvas keeps its context type even after the renderer releases its resources.
+  const instance=new Renderer(newSceneCanvas(),report);
+  renderer=instance;
   try{
-    try{
-      instance=new LightStationRenderer(sceneCanvas,report);
-      renderer=instance;
-      await instance.start((n,msg)=>{if(epoch===bootToken)progress(n,msg);});
-    }catch(gpuError){
-      console.warn('[Blackglass Sound] WebGPU could not start; using WebGL 2.',gpuError);
-      try{instance?.dispose();}catch{}
-      if(epoch!==bootToken)return;
-      instance=new WebGLStationRenderer(sceneCanvas,report);
-      renderer=instance;
-      await instance.start((n,msg)=>{if(epoch===bootToken)progress(n,msg);});
-    }
-    if(epoch!==bootToken){instance.dispose();return;}
+    await instance.start((n,msg)=>{if(epoch===bootToken)progress(n,msg);});
+    if(startupError)throw startupError;
     instance.setQuality(tier);
     terrainCollision??=makeTerrainProbe(islandCPU);
     openTime=performance.now();qualityGrace=openTime+8000;slowFrames=0;slowSeconds=0;
@@ -5227,10 +5233,29 @@ async function start(){
       frame(performance.now(),true);
       await instance.device.queue.onSubmittedWorkDone();
     }
-    if(epoch!==bootToken||!running)return;
+    if(startupError)throw startupError;
+    ready=true;
+    cancelAnimationFrame(frameID);
+    if(!document.hidden)frameID=requestAnimationFrame(frame);
+  }catch(error){
+    running=false;inFlight=0;previousFrame=0;cancelAnimationFrame(frameID);
+    instance.dispose();renderer=null;
+    throw error;
+  }
+}
+
+async function start(){
+  $('loading').hidden=false;$('retry').hidden=true;$('track').hidden=false;$('loadTitle').textContent='Blackglass Sound';
+  progress(2,'Opening the light station…');
+  try{
+    try{
+      await startRenderer(LightStationRenderer);
+    }catch(gpuError){
+      console.warn('[Blackglass Sound] WebGPU could not start; using WebGL 2.',gpuError);
+      await startRenderer(WebGLStationRenderer);
+    }
     progress(100,'Ready');$('loading').hidden=true;
   }catch(error){
-    if(epoch!==bootToken)return;
     console.error('[Blackglass Sound]',error);
     failScene(error.message||String(error));
   }

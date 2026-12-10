@@ -264,7 +264,8 @@ export class CrtDisplay {
 
   paintPlaybackStatus(paused) {
     if (!this.recEl) return;
-    const label = i18n.t(paused ? 'paused' : 'rec');
+    const key = this.mediaMode === 'loading' ? 'videoLoading' : paused ? 'paused' : 'rec';
+    const label = i18n.t(key);
     if (this.recEl.textContent !== label) this.recEl.textContent = label;
     this.plate.classList.toggle('is-paused', paused);
   }
@@ -405,7 +406,15 @@ export class CrtDisplay {
             .catch(() => finish('fallback'));
         } else ready();
       };
-      const timer = setTimeout(() => finish('fallback'), 4500);
+      const timer = setTimeout(() => {
+        if (settled || token !== this.mediaToken) return;
+        this.mediaMode = 'loading';
+        this.videoEl.style.visibility = 'hidden';
+        this.viewCanvas.style.visibility = 'visible';
+        this.drawFallback(0);
+        gsap.set(this.viewCanvas, { opacity: 1 });
+        this.paintPlaybackStatus(false);
+      }, 4500);
       if (!url) {
         finish('fallback');
         return;
@@ -479,8 +488,12 @@ export class CrtDisplay {
   }
 
   seek(time) {
-    if (!this.live) return;
     const t = Math.max(0, Number(time) || 0);
+    if (this.mediaMode === 'loading') {
+      this.videoEl.currentTime = t;
+      return;
+    }
+    if (!this.live) return;
     const duration = this.playbackDuration();
     const position = duration > 0 ? Math.min(t, Math.max(0, duration - 0.04)) : t;
     if (this.mediaMode === 'video') {
