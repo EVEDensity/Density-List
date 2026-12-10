@@ -42,6 +42,8 @@ https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
 
 ## 提示词擂台赛
 
+[投稿文件放哪里？查看目录示例与版本切换命令](challenges/README.md)
+
 觉得能为某一号磁带做出更好的 HTML 场景？可以沿用或魔改原提示词，任选模型，用一条提示词生成单文件 HTML。先按规则发布演示，再通过 Pull Request 提交作品、提示词、模型、单轮直出的凭证和个人主页。入选作品会成为该号磁带的展示擂主，并保留作者署名。[查看完整踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html)
 
 ## 本地运行

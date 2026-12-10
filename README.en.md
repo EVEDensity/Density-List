@@ -42,6 +42,8 @@ https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
 
 ## The one-shot challenge
 
+[Submission folders, author metadata, and how to switch the featured version](challenges/README.md)
+
 Think you can make a better HTML experience for a reel? Use the original prompt or rewrite it, choose any model, and generate your single-file HTML entry in one shot. Post a demo, then open a pull request with your entry, prompt, model, proof of the single turn, and profile link. Accepted entries become the featured experience for that reel and retain author credit. [Read the full challenge rules](https://evedensity.github.io/Density-List/challenge-rules.en.html)
 
 ## Run locally

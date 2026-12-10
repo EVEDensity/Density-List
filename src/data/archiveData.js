@@ -1,6 +1,11 @@
 const RESERVED_SLOTS = 30;
 
 const manifests = import.meta.glob('../../reels/*/reel.json', { eager: true, import: 'default' });
+const selections = import.meta.glob('../../reels/*/featured.json', { eager: true, import: 'default' });
+const submissions = import.meta.glob('../../challenges/*/*/entry.json', { eager: true, import: 'default' });
+const submissionFiles = import.meta.glob('../../challenges/*/*/{experience.html,prompt.txt}', {
+  eager: true, import: 'default', query: '?url&no-inline',
+});
 const videos = import.meta.glob('../../reels/*/video.{mp4,webm}', {
   eager: true,
   import: 'default',
@@ -47,16 +52,20 @@ for (const [path, manifest] of Object.entries(manifests)) {
   if (!match) continue;
   const [, id] = match;
   const folder = path.slice(0, -'reel.json'.length);
+  const version = selections[`${folder}featured.json`]?.version;
+  const submission = `../../challenges/${id}/${version}/`;
+  const featured = version && version !== 'original' ? submissions[`${submission}entry.json`] : null;
+  if (version && version !== 'original' && !featured) throw new Error(`Missing submission: ${id}/${version}`);
   reels.set(id, {
     id,
     published: manifest.published === true,
     title: manifest.title,
-    author: manifest.author,
-    metadata: manifest.metadata,
+    author: featured ? featured.author : manifest.author,
+    metadata: featured ? { ...manifest.metadata, model: featured.model } : manifest.metadata,
     notes: [...(manifest.notes ?? [])].sort((a, b) => a.t - b.t),
     videoUrl: videos[`${folder}video.mp4`] ?? videos[`${folder}video.webm`],
-    promptUrl: sourcePrompts[`${folder}prompt.txt`],
-    experienceUrl: experiences[`${folder}experience.html`],
+    promptUrl: featured ? submissionFiles[`${submission}prompt.txt`] : sourcePrompts[`${folder}prompt.txt`],
+    experienceUrl: featured ? submissionFiles[`${submission}experience.html`] : experiences[`${folder}experience.html`],
   });
 }
 
