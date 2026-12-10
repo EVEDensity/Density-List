@@ -21,6 +21,12 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 
 [Original MP4](reels/01/video.mp4) · [Original prompt](reels/01/prompt.txt)
 
+### 02 · Blackglass Sound
+
+37 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+
+[Original MP4](reels/02/video.mp4) · [Original prompt](reels/02/prompt.txt)
+
 ## The one-shot challenge
 
 Think you can make a better HTML experience for a reel? Use the original prompt or rewrite it, choose any model, and generate your single-file HTML entry in one shot. Post a demo, then open a pull request with your entry, prompt, model, proof of the single turn, and profile link. Accepted entries become the featured experience for that reel and retain author credit. [Read the full challenge rules](https://evedensity.github.io/Density-List/challenge-rules.html)
@@ -40,6 +46,6 @@ Each numbered directory under `reels/` holds a work. Its `reel.json` controls pu
 
 ## Credits and license
 
-Hi3D modeled the archive's monitor and tapes. Works can be reposted with the credit listed for the reel and an @mention of the author on the platform where you repost. The repost credit for reel 01 is **Density | AI魔法师**.
+Hi3D modeled the archive's monitor and tapes. Works can be reposted with the credit listed for the reel and an @mention of the author on the platform where you repost. The repost credit for reel 01 and reel 02 is **Density | AI魔法师**.
 
 The source code is licensed under the [Apache License 2.0](LICENSE).

@@ -1,0 +1,107 @@
+{
+  "published": true,
+  "title": {
+    "en": "Blackglass Sound",
+    "zh": "黑玻璃湾"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "lens": "30mm",
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "HI 3D 模型制作",
+    "model": "GPT 6.2 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "en": "ESTABLISH",
+        "zh": "建立"
+      },
+      "text": {
+        "en": "A distant stone islet in pale water. The title reads Blackglass Sound. A red-and-white tower, a cottage, a copper lantern, and a small buoy. The sea is still, and the storm has not arrived.",
+        "zh": "远处一座石岛，水色很浅。字幕写下 Blackglass Sound。红白相间的塔，一间小屋，铜绿色的灯室，和一枚小浮标。海还静着，风暴还没到。"
+      }
+    },
+    {
+      "t": 6,
+      "slug": {
+        "en": "STORM",
+        "zh": "风暴"
+      },
+      "text": {
+        "en": "Night falls on the same rock. A moon sits in the cloud, the beam cuts the rain, and waves break white against the pier. The buoy's red lamp blinks at the edge of frame.",
+        "zh": "夜落在同一块岩石上。云里有月亮，光柱切开雨，浪在码头上拍成白沫。浮标的红灯在画面边缘一闪一闪。"
+      }
+    },
+    {
+      "t": 11,
+      "slug": {
+        "en": "LANTERN",
+        "zh": "灯室"
+      },
+      "text": {
+        "en": "Up on the gallery. Oxidized copper dome, iron mullions, and a brass Fresnel lens turning in its own light. The sea is far below the rail.",
+        "zh": "升到回廊。氧化的铜穹顶，铁棂，一具黄铜菲涅尔透镜在自己的光里转。海远在栏杆下面。"
+      }
+    },
+    {
+      "t": 15,
+      "slug": {
+        "en": "KEEPER",
+        "zh": "守塔"
+      },
+      "text": {
+        "en": "The keeper's cottage on the grass. Slate roof, warm windows, a thin line of smoke. Stone stairs drop toward the water beside the tower.",
+        "zh": "草地上的守塔人小屋。石板屋顶，暖色的窗，一缕细烟。石阶贴着塔身通向水面。"
+      }
+    },
+    {
+      "t": 21,
+      "slug": {
+        "en": "SURF",
+        "zh": "拍岸"
+      },
+      "text": {
+        "en": "Down at the waterline. Spray hits the basalt and the stone landing. The buoy rides the swell, and the beam reaches up into the dark behind the tower.",
+        "zh": "降到水线。浪花打在玄武岩和石码头上。浮标随着涌浪起伏，光柱从塔后伸进夜色。"
+      }
+    },
+    {
+      "t": 24,
+      "slug": {
+        "en": "BEAM",
+        "zh": "光柱"
+      },
+      "text": {
+        "en": "A high night view. Rain streaks the frame. The beam sweeps a long white bar across the cloud, and the cottage stays lit on the rock.",
+        "zh": "高处的夜景。雨划过画面。光柱在云上扫出一条长长的白杠，小屋的灯还亮在岩石上。"
+      }
+    },
+    {
+      "t": 29,
+      "slug": {
+        "en": "HORIZON",
+        "zh": "远景"
+      },
+      "text": {
+        "en": "Pull back until the islet is small. The beam thins out over a wide sea. Windows hold their amber, and the horizon stays open.",
+        "zh": "拉远，直到石岛变小。光柱在宽阔的海面上变细。窗里的琥珀色还在，地平线一直敞开。"
+      }
+    }
+  ]
+}

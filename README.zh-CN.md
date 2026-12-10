@@ -21,6 +21,12 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 
 [原片 MP4](reels/01/video.mp4) · [原始提示词](reels/01/prompt.txt)
 
+### 02 · 黑玻璃湾
+
+37 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+
+[原片 MP4](reels/02/video.mp4) · [原始提示词](reels/02/prompt.txt)
+
 ## 提示词擂台赛
 
 觉得能为某一号磁带做出更好的 HTML 场景？可以沿用或魔改原提示词，任选模型，用一条提示词生成单文件 HTML。先按规则发布演示，再通过 Pull Request 提交作品、提示词、模型、单轮直出的凭证和个人主页。入选作品会成为该号磁带的展示擂主，并保留作者署名。[查看完整踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html)
@@ -40,6 +46,6 @@ Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运�
 
 ## 建模、署名与许可
 
-档案的监视器和磁带模型由 Hi3D 制作。作品可转载，转载时须注明对应磁带的署名，并在转载平台 @ 作者的账号。01 号作品的转载署名为 **Density | AI魔法师**。
+档案的监视器和磁带模型由 Hi3D 制作。作品可转载，转载时须注明对应磁带的署名，并在转载平台 @ 作者的账号。01 号和 02 号作品的转载署名为 **Density | AI魔法师**。
 
 源代码采用 [Apache License 2.0](LICENSE)。
