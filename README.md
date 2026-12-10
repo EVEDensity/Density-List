@@ -28,16 +28,16 @@
 - GitHub ID、展示名、署名、所用模型
 - 除了 GitHub，要不要加上 X、哔哩哔哩、抖音或小红书。我说没有，就只保留 GitHub 地址。
 
-然后对照仓库 reels/ 选定磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID>-v1/。这个目录已经有投稿时，版本号往后加。仓库还不是 EVEDensity/Density-List 的 Fork 时，先 Fork 再改。改动只放在这个新目录里。
+然后对照仓库 reels/ 选定磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID 小写>-v1/。这个目录已经有投稿时，版本号往后加。当前不在 EVEDensity/Density-List 的 Fork 里时，先 Fork、克隆到新分支再改。改动只放在这个新目录里。
 
 下面由你写好：
 - experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。内容来自我给你的 HTML。
 - prompt.txt · 完整保存生成该作品的提示词。
 - entry.json · 用我刚回答的名字、署名、模型和主页。
-如果附带 video.mp4 或 video.webm，entry.json 必须写 notes。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文，时间对着成片切点。没有 notes，这一版的放映面板不会显示分段注记。
+如果附带 video.mp4 或 video.webm，先看视频里的真实切点再写 notes，不要编时间。entry.json 必须写 notes。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文。没有 notes，这一版的放映面板不会显示分段注记。
 实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
 
-完成后打开 PR，告诉我链接，以及文件放在了哪个文件夹。
+提交前在仓库根目录运行 npm run challenge:check -- origin/main。检查失败就先改，通过后再打开 PR。PR 正文写上版本目录。完成后告诉我链接，以及文件放在了哪个文件夹。
 ```
 
 提交后，PR 里附上单轮生成凭证和演示。实时 3D 作品再附 WebGL 2 实测。合并后作品会被收录，默认展示由投票和维护者设置决定。 [完整投稿指南](challenges/README.md) · [真实投稿示例](https://github.com/EVEDensity/Density-List/pull/5)

@@ -26,16 +26,16 @@ First check that this message includes all four: the work’s HTML, a demo video
 
 When those are present, ask once for my GitHub ID, display name, credit, and model, and whether to add X, Bilibili, Douyin, or Xiaohongshu besides GitHub. If I say no, keep only the GitHub URL. Then write the files.
 
-Match the tape under reels/ and put this version in challenges/<reel>/<my GitHub ID>-v1/. If that folder already exists, use the next version number. Fork EVEDensity/Density-List first if this repo is not already a fork. Keep every change inside the new folder.
+Match the tape under reels/ and put this version in challenges/<reel>/<my GitHub ID in lowercase>-v1/. If that folder already exists, use the next version number. If you are not already in a fork of EVEDensity/Density-List, fork it, clone it, and work on a new branch. Keep every change inside the new folder.
 
 Write these yourself:
 - experience.html — one file, CSS and JS inline, opened directly in a browser, using the HTML I gave you.
 - prompt.txt — the prompt that generated the work.
 - entry.json — the name, credit, model, and profiles I just gave you.
-If you include video.mp4 or video.webm, entry.json must include notes. Each note has t in seconds, plus slug and text in both Chinese and English, timed to the actual cuts. Without notes, that version’s screening panel shows no timeline.
+If you include video.mp4 or video.webm, watch the video and set note times from the real cuts. Do not invent them. entry.json must include notes. Each note has t in seconds, plus slug and text in both Chinese and English. Without notes, that version’s screening panel shows no timeline.
 For real-time 3D, WebGL 2 is enough. If you use WebGPU, fall back to WebGL 2 for the same scene when startup fails.
 
-Then open the pull request and tell me the link and the folder you used.
+Before opening the pull request, run npm run challenge:check -- origin/main from the repo root. Fix failures first. Put the version folder in the pull request body, then tell me the link and the folder you used.
 ```
 
 Open a pull request with your single-turn proof and a demo. For real-time 3D, include a WebGL 2 test as well. Merging adds the entry to the archive. Votes and the maintainer’s selection determine the default version. [Full submission guide](challenges/README.md) · [Example pull request](https://github.com/EVEDensity/Density-List/pull/5)
