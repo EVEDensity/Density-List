@@ -1,5 +1,6 @@
 import gsap from 'gsap';
-import { renderVersions, winningVersion } from './versionPicker.js';
+import { renderVersions } from './versionPicker.js';
+import { winningVersion } from './reelVotes.js';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 import { i18n, titleOf, localized, metaLabel } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
@@ -159,17 +160,12 @@ export class ScreeningRoom {
   }
 
   open(entry, returnVote) {
-    this.versions = entry.versions;
-    this.entry = this.versions.find(version => version.version === returnVote?.version) ?? entry;
+    this.reel = entry;
+    this.entry = entry.versions.find(version => version.version === returnVote?.version) ?? entry;
     this.returnStatus = returnVote?.status;
     const opening = this.opening = Symbol();
     if (!returnVote) winningVersion(entry).then(winner => {
-      if (!this.openState || this.opening !== opening || this.entry !== entry || winner === entry) return;
-      this.entry = winner;
-      this.onVersion?.(winner);
-      this.currentPrompt = -1;
-      this.render(winner);
-      this.update(this.lastTime || 0);
+      if (this.opening === opening) this.selectVersion(winner);
     });
     this.sourceDetails.open = false;
     if (this.entry.promptUrl) this.loadSource(this.entry.promptUrl).catch(() => {});
@@ -197,6 +193,17 @@ export class ScreeningRoom {
         overwrite: 'auto',
       },
     );
+  }
+
+  selectVersion(entry) {
+    if (!this.openState || this.reel.id !== entry.id) return;
+    this.opening = undefined;
+    if (this.entry.version === entry.version) return;
+    this.entry = entry;
+    this.onVersion?.(entry);
+    this.currentPrompt = -1;
+    this.render(entry);
+    this.update(this.lastTime || 0);
   }
 
   fold() {
@@ -290,13 +297,8 @@ export class ScreeningRoom {
   render(entry) {
     const returnStatus = this.returnStatus;
     this.returnStatus = undefined;
-    renderVersions(this.root.querySelector('.work-versions'), this.versions, entry.version, version => {
-      this.entry = version;
-      this.onVersion?.(version);
-      this.currentPrompt = -1;
-      this.render(version);
-      this.update(this.lastTime || 0);
-    }, returnStatus);
+    renderVersions(this.root.querySelector('.work-versions'), this.reel, entry.version,
+      version => this.selectVersion(version), returnStatus);
     this.idEl.textContent = entry.id;
     this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();
@@ -326,7 +328,7 @@ export class ScreeningRoom {
 
     this.sourceDetails.hidden = !entry.promptUrl;
     this.experienceLink.hidden = !entry.experienceUrl;
-    if (entry.experienceUrl) this.experienceLink.href = this.versions.length > 1
+    if (entry.experienceUrl) this.experienceLink.href = this.reel.versions.length > 1
       ? `./scene.html?reel=${entry.id}&version=${encodeURIComponent(entry.version)}`
       : entry.experienceUrl;
     else this.experienceLink.removeAttribute('href');

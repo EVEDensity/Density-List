@@ -1,5 +1,7 @@
 import { i18n } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
+import { votingAvailable } from './voteApi.js';
+import { championFor, readReelVotes, voteChanges } from './reelVotes.js';
 
 const GITHUB_PROFILE = /^https:\/\/github\.com\/([a-z\d][a-z\d-]{0,38})\/?$/i;
 
@@ -67,12 +69,54 @@ export function bindLeaderboard({ archive, onOpen }) {
   const dismiss = document.getElementById('leaderboard-close');
   const list = document.getElementById('leaderboard-list');
   const empty = document.getElementById('leaderboard-empty');
-  const champions = rankChampions(archive);
+  const reels = new Map(archive.filter(reel => reel.published).map(reel => [reel.id, reel]));
+  const winners = new Map(reels);
+  const pending = new Map();
   const supportsPopover = typeof panel.showPopover === 'function';
   toggle.hidden = !supportsPopover;
 
+  function renderRanks() {
+    const champions = rankChampions(winners.values());
+    empty.hidden = champions.length > 0;
+    list.hidden = champions.length === 0;
+    list.replaceChildren(...champions.map(championRow));
+  }
+
+  function updateWinner(reel, counts) {
+    const champion = championFor(reel, counts);
+    if (winners.get(reel.id).version === champion.version) return;
+    winners.set(reel.id, champion);
+    renderRanks();
+  }
+
+  async function refreshReel(reel) {
+    const request = readReelVotes(reel);
+    pending.set(reel.id, request);
+    try {
+      const { counts } = await request;
+      if (pending.get(reel.id) === request) updateWinner(reel, counts);
+    } catch {
+      // Keep the last known winner if voting is unavailable.
+    } finally {
+      if (pending.get(reel.id) === request) pending.delete(reel.id);
+    }
+  }
+
+  voteChanges.addEventListener('change', ({ detail: { id, counts } }) => {
+    const reel = reels.get(id);
+    if (!reel) return;
+    pending.delete(id);
+    updateWinner(reel, counts);
+  });
+
   panel.addEventListener('beforetoggle', (event) => {
-    if (event.newState === 'open') onOpen();
+    if (event.newState !== 'open') return;
+    onOpen();
+    if (votingAvailable) {
+      for (const reel of reels.values()) {
+        if (reel.versions.length > 1) refreshReel(reel);
+      }
+    }
   });
 
   return {
@@ -87,9 +131,7 @@ export function bindLeaderboard({ archive, onOpen }) {
       title.textContent = i18n.t('leaderboardHead');
       dismiss.textContent = i18n.t('close');
       empty.textContent = i18n.t('leaderboardEmpty');
-      empty.hidden = champions.length > 0;
-      list.hidden = champions.length === 0;
-      list.replaceChildren(...champions.map(championRow));
+      renderRanks();
     },
   };
 }

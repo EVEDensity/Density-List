@@ -1,6 +1,7 @@
 import { i18n, localized } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
-import { voteApi, openAuthorization, votingAvailable } from './voteApi.js';
+import { openAuthorization, votingAvailable } from './voteApi.js';
+import { castVote, championFor, rankVersions, readReelVotes } from './reelVotes.js';
 import '../styles/versions.css';
 
 export { takeVoteReturn } from './voteApi.js';
@@ -12,18 +13,9 @@ function el(tag, cls, text) {
   if (text) node.textContent=text;
   return node;
 }
-function ranked(versions,counts) {
-  return [...versions].sort((a,b)=>(counts[b.version]||0)-(counts[a.version]||0));
-}
-export async function winningVersion(reel) {
-  if (reel.versions.length<2 || !votingAvailable) return reel;
-  try {
-    const {counts}=await voteApi('?reel='+reel.id);
-    const [top]=ranked(reel.versions,counts);
-    return (counts[top.version]||0)>(counts[reel.version]||0) ? top : reel;
-  } catch { return reel; }
-}
-export function renderVersions(container, versions, current, select, returnStatus) {
+export function renderVersions(container, reel, current, select, returnStatus) {
+  const { versions } = reel;
+  container.dataset.version = current;
   const label = el('span','version-label',i18n.t('workVersion'));
   const currentName=nameOf(versions.find(v=>v.version===current));
   if (versions.length===1) { container.replaceChildren(label,el('span','',currentName)); return; }
@@ -36,11 +28,11 @@ export function renderVersions(container, versions, current, select, returnStatu
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-label',i18n.t('workVersion')+' · '+currentName);
   container.replaceChildren(trigger);
-  trigger.onclick=()=>openSlip(trigger,versions,current,select);
-  if(returnStatus)openSlip(trigger,versions,current,select,returnStatus);
+  trigger.onclick=()=>openSlip(container,reel,select);
+  if(returnStatus)openSlip(container,reel,select,returnStatus);
 }
-function openSlip(trigger,versions,current,select,returnStatus) {
-  const id=versions[0].id, endpoint='?reel='+id;
+function openSlip(container,reel,select,returnStatus) {
+  const { id, versions } = reel;
   const dialog=el('dialog','vote-slip');
   const machine=el('div','slip-machine');
   machine.append(el('span','','DENSITY  /  REEL '+id));
@@ -63,7 +55,7 @@ function openSlip(trigger,versions,current,select,returnStatus) {
     if(event.clientX<bounds.left || event.clientX>bounds.right ||
        event.clientY<bounds.top || event.clientY>bounds.bottom)dialog.close();
   });
-  dialog.addEventListener('close',()=>{dialog.remove();if(trigger.isConnected)trigger.focus();},{once:true});
+  dialog.addEventListener('close',()=>{dialog.remove();container.querySelector('.slip-trigger')?.focus();},{once:true});
   dialog.showModal();
   let state={counts:{}}, busy=false;
   function action(parent,label,fn,cls='') {
@@ -78,7 +70,7 @@ function openSlip(trigger,versions,current,select,returnStatus) {
   }
   function draw(){
     list.replaceChildren();auth.replaceChildren();
-    for (const v of ranked(versions,state.counts)){
+    for (const v of rankVersions(versions,state.counts)){
       const row=el('li','slip-row');
       const author=v.author||{};
       const avatar=el('span','slip-avatar',(author.name||'?')[0]);
@@ -91,14 +83,18 @@ function openSlip(trigger,versions,current,select,returnStatus) {
       const details=el('div','slip-details');
       const choose=action(details,nameOf(v),()=>{dialog.close();select(v);},'slip-name');
       choose.title=tr('查看此版本','View this version');
-      if(v.version===current) choose.append(el('small','',tr('当前','Viewing')));
+      if(v.version===container.dataset.version) choose.append(el('small','',tr('当前','Viewing')));
       details.append(el('span','',author.name+' · '+(v.metadata?.model||'—')));
       const votes=el('div','slip-count');
       votes.append(el('b','',String(state.counts[v.version]??'—')),el('span','',tr(' 票',' votes')));
       if(state.authenticated){
         const voted=state.mine===v.version;
         action(votes,voted?tr('已投','Voted'):state.mine?tr('改投','Change vote'):tr('投票','Vote'),async()=>{
-          state=await voteApi(endpoint+'&version='+encodeURIComponent(v.version),'POST');draw();
+          const previous = championFor(reel, state.counts);
+          state = await castVote(reel, v.version);
+          const champion = championFor(reel, state.counts);
+          if (champion.version !== previous.version) select(champion);
+          if (dialog.open) draw();
         }).disabled=voted;
       }
       row.append(avatar,details,votes);list.append(row);
@@ -122,7 +118,7 @@ function openSlip(trigger,versions,current,select,returnStatus) {
     busy=true;
     status.textContent=tr('正在打开授权页面…','Opening authorization…');
     try {
-      await openAuthorization(provider,id,current);
+      await openAuthorization(provider,id,container.dataset.version);
     } catch(error) {
       busy=false;
       draw();
@@ -131,7 +127,7 @@ function openSlip(trigger,versions,current,select,returnStatus) {
   }
   draw();
   if (!votingAvailable) return;
-  voteApi(endpoint).then(data=>{
+  readReelVotes(reel).then(data=>{
     state=data;draw();
     if(returnStatus==='ok' && state.authenticated)status.textContent=tr('已登录，可以投票','Signed in. You can vote now.');
     if(returnStatus==='cancel')status.textContent=tr('授权已取消','Authorization canceled');
