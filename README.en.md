@@ -17,22 +17,23 @@ The board on the archive updates with each vote. This card shows the champions o
 
 ## Submit a challenge entry
 
-Copy the whole block to an AI that can edit your fork and open a pull request. Send your page and video with it, and name the work you are challenging. You do not fill in the folder or the JSON.
+Copy the whole block to an AI that can edit a repository and open a pull request. In the same message, attach the work’s HTML, demo video, and the prompt that generated it, and name the tape you are challenging.
 
 ```text
-Submit a challenge to Density-List for me. Edit my fork and open the pull request yourself. Do not stop at instructions.
+Submit a challenge to Density-List for me. Once the materials are complete, edit my fork and open the pull request yourself. Do not stop at instructions.
 
-Look at the HTML and video I gave you, and at the work I want to challenge. Match it to a tape under reels/, then put this version in challenges/<reel>/<my GitHub ID>-v1/. If that folder already exists, use the next version number.
+First check that this message includes all four: the work’s HTML, a demo video, the full prompt that generated the work, and the tape to challenge (title or number). Ask for anything missing in one question. Do not edit the repo, open a pull request, or invent a scene until they are present. prompt.txt must store the prompt that generated the work, not this submission text.
 
-Write these yourself. Do not leave a template for me to fill in:
-- experience.html — one file, CSS and JS inline, opened directly in a browser.
-- prompt.txt — the full prompt that generated this work.
-- entry.json — my name, credit, model, and GitHub profile.
+When those are present, ask once for my GitHub ID, display name, credit, and model, and whether to add X, Bilibili, Douyin, or Xiaohongshu besides GitHub. If I say no, keep only the GitHub URL. Then write the files.
+
+Match the tape under reels/ and put this version in challenges/<reel>/<my GitHub ID>-v1/. If that folder already exists, use the next version number. Fork EVEDensity/Density-List first if this repo is not already a fork. Keep every change inside the new folder.
+
+Write these yourself:
+- experience.html — one file, CSS and JS inline, opened directly in a browser, using the HTML I gave you.
+- prompt.txt — the prompt that generated the work.
+- entry.json — the name, credit, model, and profiles I just gave you.
 If you include video.mp4 or video.webm, entry.json must include notes. Each note has t in seconds, plus slug and text in both Chinese and English, timed to the actual cuts. Without notes, that version’s screening panel shows no timeline.
 For real-time 3D, WebGL 2 is enough. If you use WebGPU, fall back to WebGL 2 for the same scene when startup fails.
-Keep every change inside this new version folder.
-
-Before writing entry.json, ask me whether to add X, Bilibili, Douyin, or Xiaohongshu besides GitHub. If I say no, keep only the GitHub URL.
 
 Then open the pull request and tell me the link and the folder you used.
 ```

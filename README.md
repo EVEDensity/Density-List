@@ -17,22 +17,25 @@
 
 ## 踢馆投稿
 
-把下面整段复制给能改你的 Fork、并能打开 Pull Request 的 AI。连同你的网页和视频一起发，并说明要挑战哪一卷。文件夹和 JSON 不用自己填。
+把下面整段复制给能改仓库、并能打开 Pull Request 的 AI。同一条消息里附上作品的 HTML、演示视频，以及生成该作品的提示词，并写明要挑战哪一卷。
 
 ```text
-请帮我向 Density-List 提交踢馆，并直接在我的 Fork 上改文件、打开 Pull Request。不要只给我步骤。
+请帮我向 Density-List 提交踢馆。材料齐了之后，直接在我的 Fork 上改文件并打开 Pull Request。不要只给我步骤。
 
-先看我给你的 HTML、视频，以及我要挑战的作品。对照仓库 reels/ 里的磁带，选定编号，把这一版放到 challenges/<编号>/<我的 GitHub ID>-v1/。这个目录已经有投稿时，版本号往后加。
+先检查这条消息里有没有这四样：作品 HTML、演示视频、生成该作品的完整提示词、要挑战的磁带（名称或编号）。缺哪样就一次问齐。材料没齐时不要改仓库，不要开 PR，也不要编造场景。prompt.txt 只能保存生成作品的那条提示词，不能保存这段投稿说明。
 
-下面这些由你写好，不要把模板留给我填：
-- experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。
-- prompt.txt · 完整保存我用来生成这个作品的提示词。
-- entry.json · 按我的名字、署名、模型和 GitHub 主页填写。
+材料齐了以后，一次问完这些，再开始写文件：
+- GitHub ID、展示名、署名、所用模型
+- 除了 GitHub，要不要加上 X、哔哩哔哩、抖音或小红书。我说没有，就只保留 GitHub 地址。
+
+然后对照仓库 reels/ 选定磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID>-v1/。这个目录已经有投稿时，版本号往后加。仓库还不是 EVEDensity/Density-List 的 Fork 时，先 Fork 再改。改动只放在这个新目录里。
+
+下面由你写好：
+- experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。内容来自我给你的 HTML。
+- prompt.txt · 完整保存生成该作品的提示词。
+- entry.json · 用我刚回答的名字、署名、模型和主页。
 如果附带 video.mp4 或 video.webm，entry.json 必须写 notes。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文，时间对着成片切点。没有 notes，这一版的放映面板不会显示分段注记。
 实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
-本次改动限定在这个新版本目录内。
-
-写 entry.json 之前先问我：除了 GitHub，要不要加上 X、哔哩哔哩、抖音或小红书。我说没有，就只保留 GitHub 地址。
 
 完成后打开 PR，告诉我链接，以及文件放在了哪个文件夹。
 ```
