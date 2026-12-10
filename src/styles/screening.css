@@ -469,22 +469,22 @@
 
 .script-head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
   margin: 0 0 22px;
 }
 .script-head .work-versions { margin: 0; flex: none; }
 .script-title {
+  flex: 1 0 auto;
   margin: 0;
   font-family: var(--serif);
   font-weight: 500;
   font-size: clamp(36px, 4vw, 52px);
-  line-height: 0.92;
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  text-wrap: balance;
+  text-wrap: nowrap;
   text-transform: none;
-  max-width: 16ch;
 }
 
 .meta-grid {

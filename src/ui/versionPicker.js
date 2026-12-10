@@ -16,13 +16,19 @@ function el(tag, cls, text) {
 export function renderVersions(container, reel, current, select, returnStatus) {
   const { versions } = reel;
   container.dataset.version = current;
-  const label = el('span','version-label',i18n.t('workVersion'));
   const currentName=nameOf(versions.find(v=>v.version===current));
-  if (versions.length===1) { container.replaceChildren(label,el('span','',currentName)); return; }
-  const trigger=el('button','slip-trigger');
-  const name=el('span','version-name',currentName);
-  const reelNo=el('span','version-reel',reel.id);
-  trigger.append(reelNo,name);
+  const plate=(tag)=>{
+    const node=el(tag,'slip-trigger');
+    node.append(el('span','version-reel',reel.id),el('span','version-name',currentName));
+    return node;
+  };
+  if (versions.length===1) {
+    const fixed=plate('span');
+    fixed.classList.add('is-static');
+    container.replaceChildren(fixed);
+    return;
+  }
+  const trigger=plate('button');
   trigger.type='button';
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-label',i18n.t('workVersion')+' · '+currentName);

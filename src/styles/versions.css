@@ -32,8 +32,9 @@
   align-self: stretch;
   background: #c45c45;
 }
-.slip-trigger:hover,
-.slip-trigger:focus-visible {
+.slip-trigger.is-static { cursor: default; }
+.slip-trigger:not(.is-static):hover,
+.slip-trigger:not(.is-static):focus-visible {
   color: #9c341f;
   background: #fffaf3;
   outline: none;
