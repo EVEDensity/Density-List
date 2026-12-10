@@ -80,6 +80,14 @@ text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 `;
 }
 
+const socials = [
+  ['github', { zh: 'GitHub', en: 'GitHub' }],
+  ['x', { zh: 'X', en: 'X' }],
+  ['bilibili', { zh: '哔哩哔哩', en: 'Bilibili' }],
+  ['douyin', { zh: '抖音', en: 'Douyin' }],
+  ['xiaohongshu', { zh: '小红书', en: 'Xiaohongshu' }],
+];
+
 function addPerson(groups, version, label) {
   const login = githubLogin(version.author);
   if (!login) return;
@@ -89,9 +97,18 @@ function addPerson(groups, version, label) {
     name: version.author.name || login,
     href: version.author.profiles.github,
     works: [],
+    profiles: {},
   };
   group.works.push(label);
+  for (const [profile] of socials) {
+    const value = version.author?.profiles?.[profile];
+    if (value && !group.profiles[profile]) group.profiles[profile] = value;
+  }
   groups.set(key, group);
+}
+
+function socialLine(person, lang) {
+  return socials.filter(([profile]) => person.profiles?.[profile]).map(([, label]) => label[lang]).join(' · ');
 }
 
 function ranked(groups, lang) {
@@ -129,10 +146,11 @@ async function paint(kind, lang, title, aside, people, countOf) {
   const rows = [];
   for (const [index, person] of people.entries()) {
     const count = countOf(person.works.length, lang);
+    const subtitle = kind === 'thanks' ? socialLine(person, lang) : person.works.join(' · ');
     const svg = rowSvg({
       rank: String(index + 1),
       name: person.name,
-      subtitle: person.works.join(' · '),
+      subtitle,
       count,
       image: await avatar(person.login),
       last: index === people.length - 1,
@@ -141,7 +159,8 @@ async function paint(kind, lang, title, aside, people, countOf) {
     const file = `${kind}-${lang}-${person.login.toLowerCase()}-${hash}.svg`;
     files.set(file, svg);
     const comma = lang === 'zh' ? '，' : ', ';
-    const alt = [person.name, count, person.works.join(comma)].join(comma);
+    const detail = kind === 'thanks' ? subtitle : person.works.join(comma);
+    const alt = [person.name, count, detail].filter(Boolean).join(comma);
     rows.push(`<a href="${person.href}"><img src="docs/images/boards/${file}" width="100%" alt="${escapeXml(alt)}" align="top"></a>`);
   }
   const headFile = `${kind}-head-${lang}.svg`;
