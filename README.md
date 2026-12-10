@@ -26,6 +26,7 @@ GitHub ID 是 octocat，展示名和署名都是 Octocat，所用模型填「实
 - experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。
 - prompt.txt · 完整保存我刚发给你的这条提示词。
 - entry.json · 使用 {"author":{"name":"Octocat","credit":"Octocat","profiles":{"github":"https://github.com/octocat"}},"model":"实际模型名称"}。
+如果附带 video.mp4 或 video.webm，entry.json 必须写 notes。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文，时间对着成片切点。没有 notes，这一版的放映面板不会显示分段注记。
 实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
 本次改动限定在这个新版本目录内。完成后告诉我生成了哪些文件。
 ```

@@ -26,6 +26,7 @@ Create these three files under challenges/02/octocat-v1/.
 - experience.html — A standalone scene with inline CSS and JavaScript that opens directly in a browser.
 - prompt.txt — The complete text of this prompt as I sent it.
 - entry.json — Use {"author":{"name":"Octocat","credit":"Octocat","profiles":{"github":"https://github.com/octocat"}},"model":"Actual model name"}.
+If you include video.mp4 or video.webm, entry.json must include notes. Each note has t in seconds, plus slug and text in both Chinese and English, timed to the actual cuts. Without notes, that version’s screening panel shows no timeline.
 For real-time 3D, WebGL 2 is sufficient. If you use WebGPU, fall back to WebGL 2 when startup fails, preserving the same scene, key effects, and controls.
 Keep all changes inside this new version folder. Report the files you created.
 ```

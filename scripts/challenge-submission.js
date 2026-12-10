@@ -51,8 +51,16 @@ export async function validateChallengeSubmission(folder) {
   if (typeof github !== 'string' || !/^https:\/\/github\.com\/[a-z\d][a-z\d-]{0,38}\/?$/i.test(github)) {
     problems.push('entry.json 的 author.profiles.github 须填写完整的 GitHub 个人主页 URL');
   }
-  if (entry.notes != null && (!Array.isArray(entry.notes) || !entry.notes.every(isObject))) {
-    problems.push('entry.json 的 notes 须填写分段注记数组');
+  const hasVideo = entries.has('video.mp4') || entries.has('video.webm');
+  const localized = value => isText(value) || (isObject(value) && (isText(value.zh) || isText(value.en)));
+  const notes = entry.notes;
+  const noteOk = note => isObject(note) && Number.isFinite(note.t) && note.t >= 0 && localized(note.slug) && localized(note.text);
+  const validNotes = Array.isArray(notes) && notes.every(noteOk);
+  if (notes != null && !validNotes) {
+    problems.push('entry.json 的 notes 每段都要有 t（秒）、slug 和 text，后两项可写中英文');
+  }
+  if (hasVideo && (!validNotes || notes.length === 0)) {
+    problems.push('带了演示视频时，entry.json 必须写至少一条分段注记，否则放映面板不会显示分段');
   }
 
   return problems;
