@@ -78,18 +78,26 @@ function openSlip(container,reel,select,returnStatus) {
     for (const v of rankVersions(versions,state.counts)){
       const row=el('li','slip-row');
       const author=v.author||{};
-      const avatar=el('span','slip-avatar',(author.name||'?')[0]);
       const profile=author.profiles?.github;
+      const avatar=profile ? el('a','slip-avatar') : el('span','slip-avatar');
+      avatar.textContent=(author.name||'?')[0];
+      if(profile){
+        avatar.href=profile;
+        avatar.target='_blank';
+        avatar.rel='noopener noreferrer';
+        avatar.setAttribute('aria-label', author.name||profile);
+      }
       if(author.avatar || profile){
         const img=el('img');img.alt='';
         img.src=profile ? profile+'.png?size=64' : publicUrl(author.avatar);
         img.onerror=()=>img.remove();avatar.append(img);
       }
       const details=el('div','slip-details');
-      const choose=action(details,nameOf(v),()=>{dialog.close();select(v);},'slip-name');
+      const choose=action(details,'',()=>{dialog.close();select(v);},'slip-name');
       choose.title=tr('查看此版本','View this version');
-      if(v.version===container.dataset.version) choose.append(el('small','',tr('当前','Viewing')));
-      details.append(el('span','',author.name+' · '+(v.metadata?.model||'—')));
+      const title=el('span','slip-title',nameOf(v));
+      if(v.version===container.dataset.version) title.append(el('small','',tr('当前','Viewing')));
+      choose.append(title, el('span','slip-meta', author.name+' · '+(v.metadata?.model||'—')));
       const votes=el('div','slip-count');
       votes.append(el('b','',String(state.counts[v.version]??'—')),el('span','',tr(' 票',' votes')));
       if(state.authenticated){
