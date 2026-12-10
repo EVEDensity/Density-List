@@ -11,9 +11,11 @@
 
 **Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
 
-<p><img src="docs/images/leaderboard-head-en.svg" width="100%" alt="Challenge board, from current votes" align="top"><a href="https://github.com/auraunii"><img src="docs/images/leaderboard-row-auraunii-en.svg" width="100%" alt="auraunii, 1 reel, 02 Blackglass Sound" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/leaderboard-row-density-en.svg" width="100%" alt="Density, 1 reel, 01 Infinite Poolrooms" align="top"></a></p>
+<!-- leaderboard -->
+<p><img src="docs/images/boards/leaderboard-head-en.svg" width="100%" alt="CHALLENGE BOARD, From current votes" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-en-auraunii-eab764ae.svg" width="100%" alt="auraunii, 1 reel, 02 · Blackglass Sound" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-en-evedensity-5f9194f0.svg" width="100%" alt="Density, 1 reel, 01 · Infinite Poolrooms" align="top"></a></p>
+<!-- /leaderboard -->
 
-The board on the archive updates with each vote. This card shows the champions on display now, and it is regenerated when the lead changes.
+The board on the archive updates with each vote. This card and the thank-you board at the end are redrawn from the repository and the current votes.
 
 ## Submit a challenge entry
 
@@ -94,4 +96,6 @@ The source code is licensed under the [Apache License 2.0](LICENSE).
 
 Thank you to the authors who put their work in this archive.
 
-<p><img src="docs/images/thanks-head-en.svg" width="100%" alt="Thank you, by works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/thanks-gh-density-en.svg" width="100%" alt="Density, 2 works, 01 Infinite Poolrooms, 02 Blackglass Sound" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/thanks-gh-auraunii-en.svg" width="100%" alt="auraunii, 1 work, 02 Storm Lighthouse · One Take" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/thanks-gh-qwjcool-en.svg" width="100%" alt="qwjcool, 1 work, 02 Storm Lighthouse" align="top"></a></p>
+<!-- thanks -->
+<p><img src="docs/images/boards/thanks-head-en.svg" width="100%" alt="THANK YOU, By works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-en-evedensity-1e7aab97.svg" width="100%" alt="Density, 2 works, 01 · Infinite Poolrooms, 02 · Blackglass Sound" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-en-auraunii-5ac82531.svg" width="100%" alt="auraunii, 1 work, 02 · Storm Lighthouse · One Take" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-en-rqwj-67b164d7.svg" width="100%" alt="qwjcool, 1 work, 02 · Storm Lighthouse" align="top"></a></p>
+<!-- /thanks -->

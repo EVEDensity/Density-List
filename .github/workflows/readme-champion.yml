@@ -24,10 +24,10 @@ jobs:
           REPOSITORY_ID: ${{ github.repository_id }}
       - name: Publish the updated readout
         run: |
-          git add README.md README.en.md docs/champion-readout.json
+          git add -A README.md README.en.md docs/champion-readout.json docs/images/boards
           if git diff --cached --quiet; then
-            echo "No champion change."
+            echo "No README change."
           else
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update README reels to the current champions."
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update the README boards from the current votes and archive."
             git push
           fi

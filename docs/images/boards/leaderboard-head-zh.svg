@@ -1,12 +1,12 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 84" width="1300" height="84" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 84" width="1300" height="84" role="img">
 <style>
 @keyframes tick{0%,45%{opacity:1}55%,100%{opacity:.35}}
 .tick{animation:tick 1.6s steps(1) infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 </style>
-<defs><clipPath id="card"><path d="M22 0H1278Q1300 0 1300 22V84H0V22Q0 0 22 0Z"/></clipPath></defs>
-<g clip-path="url(#card)">
+<defs><clipPath id="board-head"><path d="M22 0H1278Q1300 0 1300 22V84H0V22Q0 0 22 0Z"/></clipPath></defs>
+<g clip-path="url(#board-head)">
 <rect width="1300" height="84" fill="#F6EFE6"/>
 <rect width="8" height="84" fill="#C46A45"/>
 <rect class="tick" x="48" y="34" width="14" height="14" fill="#C46A45"/>

@@ -1,6 +1,7 @@
 import { access, readFile, readdir, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { replaceMarked, writeBoards } from './readme-boards.js';
 
 const idPattern = /^(0[1-9]|[1-9]\d+)$/;
 const versionPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -163,6 +164,7 @@ function replaceBoard(text, body) {
 const previous = await readJson(statePath).catch(() => ({}));
 const next = {};
 const rendered = { zh: [], en: [] };
+const published = [];
 let changed = false;
 const reels = (await readdir(new URL('../reels/', import.meta.url))).filter(name => idPattern.test(name)).sort();
 
@@ -171,6 +173,7 @@ for (const reel of reels) {
   if (!loaded) continue;
   const counts = loaded.versions.length > 1 ? await voteCounts(reel, loaded.versions) : {};
   const champion = championFor(loaded.original, loaded.versions, counts);
+  published.push({ ...loaded, champion });
   const media = await probe(new URL(`../${champion.videoPath}`, import.meta.url));
   Object.assign(champion, {
     seconds: media.seconds,
@@ -186,9 +189,13 @@ for (const reel of reels) {
   for (const page of pages) rendered[page.lang].push(render(page.lang, reel, champion, asset));
 }
 
+const boards = await writeBoards(published);
+
 for (const page of pages) {
   const source = await readFile(page.file, 'utf8');
-  await writeFile(page.file, replaceBoard(source, table(rendered[page.lang])));
+  const withChampions = replaceBoard(source, table(rendered[page.lang]));
+  const withLeaderboard = replaceMarked(withChampions, 'leaderboard', boards.leaderboard[page.lang]);
+  await writeFile(page.file, replaceMarked(withLeaderboard, 'thanks', boards.thanks[page.lang]));
 }
 
 if (changed) await writeFile(statePath, `${JSON.stringify(next, null, 2)}\n`);

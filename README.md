@@ -11,9 +11,11 @@
 
 **Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
-<p><img src="docs/images/leaderboard-head.svg" width="100%" alt="踢馆排行榜，按当前票数" align="top"><a href="https://github.com/auraunii"><img src="docs/images/leaderboard-row-auraunii.svg" width="100%" alt="auraunii，1 卷，02 黑玻璃湾" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/leaderboard-row-density.svg" width="100%" alt="Density，1 卷，01 无尽泳池" align="top"></a></p>
+<!-- leaderboard -->
+<p><img src="docs/images/boards/leaderboard-head-zh.svg" width="100%" alt="踢馆排行榜，按当前票数" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-zh-auraunii-624663a9.svg" width="100%" alt="auraunii，1 卷，02 · 黑玻璃湾" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-zh-evedensity-b1bae591.svg" width="100%" alt="Density，1 卷，01 · 无尽泳池" align="top"></a></p>
+<!-- /leaderboard -->
 
-档案页上的排行随投票变化。上面这张图是当前默认擂主，换擂主后需要重新生成。
+档案页上的排行随投票变化。上面这张图和文末的感谢榜会按当前仓库和票数自动重画。
 
 ## 踢馆投稿
 
@@ -96,4 +98,6 @@ Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运�
 
 谢谢把作品放进这卷档案的作者。
 
-<p><img src="docs/images/thanks-head.svg" width="100%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/thanks-gh-density.svg" width="100%" alt="Density，2 份，01 无尽泳池，02 黑玻璃湾" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/thanks-gh-auraunii.svg" width="100%" alt="auraunii，1 份，02 风暴灯塔 · 一镜到底" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/thanks-gh-qwjcool.svg" width="100%" alt="qwjcool，1 份，02 风暴灯塔" align="top"></a></p>
+<!-- thanks -->
+<p><img src="docs/images/boards/thanks-head-zh.svg" width="100%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-zh-evedensity-7e2e42c0.svg" width="100%" alt="Density，2 份，01 · 无尽泳池，02 · 黑玻璃湾" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-zh-auraunii-54af2bf5.svg" width="100%" alt="auraunii，1 份，02 · 风暴灯塔 · 一镜到底" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-zh-rqwj-85adb08b.svg" width="100%" alt="qwjcool，1 份，02 · 风暴灯塔" align="top"></a></p>
+<!-- /thanks -->

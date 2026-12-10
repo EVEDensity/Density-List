@@ -5,12 +5,12 @@
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 </style>
-<defs><clipPath id="thanks-head"><path d="M22 0H1278Q1300 0 1300 22V84H0V22Q0 0 22 0Z"/></clipPath></defs>
-<g clip-path="url(#thanks-head)">
+<defs><clipPath id="board-head"><path d="M22 0H1278Q1300 0 1300 22V84H0V22Q0 0 22 0Z"/></clipPath></defs>
+<g clip-path="url(#board-head)">
 <rect width="1300" height="84" fill="#F6EFE6"/>
 <rect width="8" height="84" fill="#C46A45"/>
 <rect class="tick" x="48" y="34" width="14" height="14" fill="#C46A45"/>
-<text x="76" y="48" fill="#9C341F" font-size="22" font-weight="700" letter-spacing="3">感谢作者</text>
-<text x="1180" y="48" fill="#8A8178" font-size="18" text-anchor="end">按提交作品</text>
+<text x="76" y="48" fill="#9C341F" font-size="22" font-weight="700" letter-spacing="3">CHALLENGE BOARD</text>
+<text x="1180" y="48" fill="#8A8178" font-size="18" text-anchor="end">From current votes</text>
 </g>
 </svg>
