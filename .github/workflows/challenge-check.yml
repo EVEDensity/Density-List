@@ -8,6 +8,9 @@ on:
       - '.github/workflows/challenge-check.yml'
       - 'scripts/check-challenge-pr.js'
       - 'scripts/challenge-submission.js'
+      - 'scripts/check-storm-webgl2.js'
+      - 'scripts/sync-storm-webgl2.js'
+      - 'src/scene/stormWebGL2.js'
 
 permissions:
   contents: read
@@ -23,4 +26,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm run webgl:check
       - run: npm run challenge:check -- 'HEAD^1'

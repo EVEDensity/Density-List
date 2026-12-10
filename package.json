@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "challenge:check": "node scripts/check-challenge-pr.js",
+    "webgl:check": "node scripts/check-storm-webgl2.js",
     "reel:switch": "node scripts/switch-reel.js",
     "dev": "vite",
     "build": "vite build",

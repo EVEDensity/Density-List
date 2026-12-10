@@ -26,7 +26,7 @@ challenges/02/octocat-v1/
 }
 ```
 
-`profiles.github` 必填。写 `entry.json` 前先问作者要不要再加上 X、哔哩哔哩、抖音或小红书；没有就只留 GitHub 地址。
+`profiles.github` 必填。写 `entry.json` 前先问作者要不要再加上 X、哔哩哔哩、抖音或小红书；没有就只留 GitHub 地址。头像放在同一版本目录的 `avatar.png`，`author.avatar` 填 `avatar.png`。
 
 独立演示视频可选。上传 `video.mp4` 或 `video.webm` 后，放映面板会随版本切换片源。没有独立视频时，放映面板使用该卷原片和原片的分段注记，仍可打开你提交的互动场景。`displayName` 和 `metadata` 可选，用来填写显示名称和视频参数。
 

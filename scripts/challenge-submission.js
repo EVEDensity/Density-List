@@ -5,7 +5,14 @@ export const reelIdPattern = /^(0[1-9]|[1-9]\d+)$/;
 export const versionPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const requiredFiles = ['experience.html', 'prompt.txt', 'entry.json'];
-export const submissionFiles = new Set([...requiredFiles, 'video.mp4', 'video.webm']);
+export const submissionFiles = new Set([
+  ...requiredFiles,
+  'video.mp4',
+  'video.webm',
+  'avatar.png',
+  'avatar.jpg',
+  'avatar.webp',
+]);
 
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);

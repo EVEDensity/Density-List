@@ -3,7 +3,7 @@ const RESERVED_SLOTS = 30;
 const manifests = import.meta.glob('../../reels/*/reel.json', { eager: true, import: 'default' });
 const selections = import.meta.glob('../../reels/*/featured.json', { eager: true, import: 'default' });
 const submissions = import.meta.glob('../../challenges/*/*/entry.json', { eager: true, import: 'default' });
-const submissionFiles = import.meta.glob('../../challenges/*/*/{experience.html,prompt.txt,video.mp4,video.webm}', {
+const submissionFiles = import.meta.glob('../../challenges/*/*/{experience.html,prompt.txt,video.mp4,video.webm,avatar.png,avatar.jpg,avatar.webp}', {
   eager: true, import: 'default', query: '?url&no-inline',
 });
 const videos = import.meta.glob('../../reels/*/video.{mp4,webm}', {
@@ -46,6 +46,11 @@ export function formatTimecode(seconds, fps = 24) {
 
 export const META_KEYS = ['lens', 'body', 'ratio', 'fps', 'gate', 'process', 'model'];
 
+function bundledAvatar(directory, avatar) {
+  if (!avatar || /^(https?:|data:|blob:)/.test(avatar)) return avatar;
+  return submissionFiles[directory + avatar.replace(/^\.\//, '')] ?? avatar;
+}
+
 const reels = new Map();
 for (const [path, manifest] of Object.entries(manifests)) {
   const match = path.match(/\/(0[1-9]|[1-9]\d+)\/reel\.json$/);
@@ -78,7 +83,10 @@ for (const [path, manifest] of Object.entries(manifests)) {
       ...original,
       version,
       displayName: submission.displayName,
-      author: submission.author,
+      author: submission.author ? {
+        ...submission.author,
+        avatar: bundledAvatar(directory, submission.author.avatar),
+      } : original.author,
       metadata: { ...(videoUrl ? {} : original.metadata), ...submission.metadata, model: submission.model },
       notes: videoUrl ? (submission.notes ?? []) : original.notes,
       videoUrl: videoUrl ?? original.videoUrl,
