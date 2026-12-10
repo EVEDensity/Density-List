@@ -3581,6 +3581,7 @@ function failScene(message){
   if(renderer){renderer.dispose();renderer=null;}
   $('loadTitle').textContent='Graphics unavailable';$('loadText').textContent=message;
   $('loading').hidden=false;$('track').hidden=true;$('retry').hidden=false;
+  if(parent!==window)parent.postMessage({type:'density-list:scene-unavailable',path:location.pathname},location.origin);
 }
 const GL_VERT_LIB = `#version 300 es
 precision highp float;

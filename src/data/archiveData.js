@@ -82,6 +82,7 @@ for (const [path, manifest] of Object.entries(manifests)) {
       metadata: { ...(videoUrl ? {} : original.metadata), ...submission.metadata, model: submission.model },
       notes: videoUrl ? (submission.notes ?? []) : original.notes,
       videoUrl: videoUrl ?? original.videoUrl,
+      demoVideoUrl: videoUrl,
       promptUrl,
       experienceUrl,
     });

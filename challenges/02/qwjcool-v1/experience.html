@@ -5945,6 +5945,7 @@ function startApp(SHADERS) {
     errDetails.textContent = details;
     errDetails.style.display = details ? 'block' : 'none';
     errOverlay.classList.remove('hidden');
+    if (parent !== window) parent.postMessage({ type: 'density-list:scene-unavailable', path: location.pathname }, location.origin);
   }
 
   function hideError() {

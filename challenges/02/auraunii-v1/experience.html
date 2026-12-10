@@ -4319,6 +4319,7 @@ function showFallback(title, msg, detail = '') {
   $('loading').hidden = true; $('fallback').hidden = false;
   $('fbTitle').textContent = title; $('fbMsg').textContent = msg; $('fbDetail').textContent = detail;
   window.__lhError = `${title}: ${msg} ${detail}`;
+  if (parent !== window) parent.postMessage({ type: 'density-list:scene-unavailable', path: location.pathname }, location.origin);
 }
 
 // ── main loop
@@ -4401,7 +4402,8 @@ function onProbe(r) {
 }
 
 async function initGPU(isRestart = false) {
-  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null)
+    ?? await navigator.gpu.requestAdapter();
   if (!adapter) { showFallback('No WebGPU adapter', 'The browser supports WebGPU but did not provide a GPU adapter. It may be blocked or disabled for this device.', 'Try enabling hardware acceleration, updating your graphics driver, or using another browser.'); return null; }
   const device = await adapter.requestDevice({ label: 'storm-lighthouse' });
   device.lost.then((info) => {
