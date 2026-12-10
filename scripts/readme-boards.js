@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 
 function githubLogin(author) {
   const match = String(author?.profiles?.github || '').match(/github\.com\/([A-Za-z0-9-]+)/i);
@@ -16,7 +16,7 @@ function text(value, lang) {
 }
 
 function escapeXml(value) {
-  return String(value).replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[char]));
+  return String(value).replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]));
 }
 
 async function avatar(login) {
@@ -140,17 +140,110 @@ export function thanksGroups(reels) {
   });
 }
 
+const iconDir = new URL('./board-icons/', import.meta.url);
+const iconMarks = new Map();
+const rowHeight = 124;
+const identityPct = 40;
+const iconPct = 8;
+const countPct = 18;
+
+async function iconMark(name) {
+  if (iconMarks.has(name)) return iconMarks.get(name);
+  const raw = (await readFile(new URL(`${name}.svg`, iconDir), 'utf8')).replace(/^\uFEFF/, '');
+  const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 24 24';
+  const fill = raw.match(/<svg[^>]*\sfill="([^"]+)"/)?.[1];
+  const inner = raw.replace(/<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>[\s\S]*?<\/title>/g, '');
+  const mark = { viewBox, inner: fill ? `<g fill="${fill}">${inner}</g>` : inner };
+  iconMarks.set(name, mark);
+  return mark;
+}
+
+function sliceSvg(width, body, last, corner) {
+  const radius = 18;
+  const clip = last && corner === 'left'
+    ? `<path d="M0 0H${width}V${rowHeight}H${radius}Q0 ${rowHeight} 0 ${rowHeight - radius}Z"/>`
+    : last && corner === 'right'
+      ? `<path d="M0 0H${width}V${rowHeight - radius}Q${width} ${rowHeight} ${width - radius} ${rowHeight}H0Z"/>`
+      : `<rect width="${width}" height="${rowHeight}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${width} ${rowHeight}" width="${width}" height="${rowHeight}" role="img">
+<style>
+@keyframes sweep{0%,12%{transform:scaleX(0)}34%,76%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.sweep{transform-box:fill-box;transform-origin:left center;animation:sweep 7s cubic-bezier(.6,0,.2,1) infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+</style>
+<defs><clipPath id="slice">${clip}</clipPath></defs>
+<g clip-path="url(#slice)">
+<rect width="${width}" height="${rowHeight}" fill="#F6EFE6"/>
+${body}
+</g>
+</svg>`;
+}
+
+function stored(files, prefix, svg) {
+  const hash = createHash('sha256').update(svg).digest('hex').slice(0, 8);
+  const file = `${prefix}-${hash}.svg`;
+  files.set(file, svg);
+  return file;
+}
+
+function boardImage(file, width, alt, href) {
+  const img = `<img src="docs/images/boards/${file}" width="${width}%" alt="${escapeXml(alt)}" align="top">`;
+  return href ? `<a href="${escapeXml(href)}">${img}</a>` : img;
+}
+
+async function paintThanks(lang, title, aside, people, countOf) {
+  const files = new Map();
+  const headFile = stored(files, `thanks-head-${lang}`, head(title, aside));
+  const iconFiles = new Map();
+  const parts = [boardImage(headFile, 99, `${title}${lang === 'zh' ? '，' : ', '}${aside}`)];
+  for (const [index, person] of people.entries()) {
+    const filled = socials.filter(([profile]) => person.profiles?.[profile]);
+    const last = index === people.length - 1;
+    const count = countOf(person.works.length, lang);
+    const image = await avatar(person.login);
+    const identity = sliceSvg(identityPct * 10, `
+<rect width="6" height="${rowHeight}" fill="#C46A45"/>
+<text x="24" y="74" fill="#C46A45" font-size="34" font-weight="700">${index + 1}</text>
+<image href="data:${image.mime};base64,${image.data}" x="82" y="36" width="52" height="52" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>
+<circle cx="108" cy="62" r="26" fill="none" stroke="#E4D9CC" stroke-width="2"/>
+<text x="148" y="72" fill="#2A2420" font-size="28" font-weight="650">${escapeXml(person.name)}</text>
+`, last, 'left').replace('</defs>', '<clipPath id="face"><circle cx="108" cy="62" r="26"/></clipPath></defs>');
+    parts.push(boardImage(
+      stored(files, `thanks-${lang}-${person.login.toLowerCase()}-id`, identity),
+      identityPct,
+      person.name,
+      person.href,
+    ));
+    for (const [profile, label] of filled) {
+      if (!iconFiles.has(profile)) {
+        const mark = await iconMark(profile);
+        const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${iconPct * 10} ${rowHeight}" width="${iconPct * 10}" height="${rowHeight}" role="img"><rect width="${iconPct * 10}" height="${rowHeight}" fill="#F6EFE6"/><svg x="12" y="34" width="56" height="56" viewBox="${mark.viewBox}">${mark.inner}</svg></svg>`;
+        iconFiles.set(profile, stored(files, `thanks-icon-${profile}`, tile));
+      }
+      parts.push(boardImage(iconFiles.get(profile), iconPct, label[lang], person.profiles[profile]));
+    }
+    const gapPct = 99 - identityPct - countPct - iconPct * filled.length;
+    if (gapPct > 0) {
+      parts.push(boardImage(stored(files, `thanks-gap-${gapPct}`, sliceSvg(gapPct * 10, '', false)), gapPct, ''));
+    }
+    const countSvg = sliceSvg(countPct * 10, `<text x="${countPct * 10 - 16}" y="74" fill="#2A2420" font-size="24" font-weight="650" text-anchor="end">${escapeXml(count)}</text>`, last, 'right');
+    parts.push(boardImage(stored(files, `thanks-${lang}-${person.login.toLowerCase()}-count`, countSvg), countPct, count));
+  }
+  return { files, markup: `<p>${parts.join('')}</p>` };
+}
+
 async function paint(kind, lang, title, aside, people, countOf) {
+  if (kind === 'thanks') return paintThanks(lang, title, aside, people, countOf);
   const files = new Map();
   files.set(`${kind}-head-${lang}.svg`, head(title, aside));
   const rows = [];
   for (const [index, person] of people.entries()) {
     const count = countOf(person.works.length, lang);
-    const subtitle = kind === 'thanks' ? socialLine(person, lang) : person.works.join(' · ');
     const svg = rowSvg({
       rank: String(index + 1),
       name: person.name,
-      subtitle,
+      subtitle: person.works.join(' · '),
       count,
       image: await avatar(person.login),
       last: index === people.length - 1,
@@ -159,13 +252,11 @@ async function paint(kind, lang, title, aside, people, countOf) {
     const file = `${kind}-${lang}-${person.login.toLowerCase()}-${hash}.svg`;
     files.set(file, svg);
     const comma = lang === 'zh' ? '，' : ', ';
-    const detail = kind === 'thanks' ? subtitle : person.works.join(comma);
-    const alt = [person.name, count, detail].filter(Boolean).join(comma);
+    const alt = [person.name, count, person.works.join(comma)].join(comma);
     rows.push(`<a href="${person.href}"><img src="docs/images/boards/${file}" width="100%" alt="${escapeXml(alt)}" align="top"></a>`);
   }
-  const headFile = `${kind}-head-${lang}.svg`;
   const comma = lang === 'zh' ? '，' : ', ';
-  const markup = `<p><img src="docs/images/boards/${headFile}" width="100%" alt="${escapeXml(`${title}${comma}${aside}`)}" align="top">${rows.join('')}</p>`;
+  const markup = `<p><img src="docs/images/boards/${kind}-head-${lang}.svg" width="100%" alt="${escapeXml(`${title}${comma}${aside}`)}" align="top">${rows.join('')}</p>`;
   return { files, markup };
 }
 
