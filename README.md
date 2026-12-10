@@ -96,4 +96,4 @@ Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运�
 
 谢谢把作品放进这卷档案的作者。
 
-<p><img src="docs/images/thanks-head.svg" width="100%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/thanks-row-density.svg" width="100%" alt="Density，2 份，01 无尽泳池，02 黑玻璃湾" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/thanks-row-auraunii.svg" width="100%" alt="auraunii，1 份，02 风暴灯塔 · 一镜到底" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/thanks-row-qwjcool.svg" width="100%" alt="qwjcool，1 份，02 风暴灯塔" align="top"></a></p>
+<p><img src="docs/images/thanks-head.svg" width="100%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/thanks-gh-density.svg" width="100%" alt="Density，2 份，01 无尽泳池，02 黑玻璃湾" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/thanks-gh-auraunii.svg" width="100%" alt="auraunii，1 份，02 风暴灯塔 · 一镜到底" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/thanks-gh-qwjcool.svg" width="100%" alt="qwjcool，1 份，02 风暴灯塔" align="top"></a></p>

@@ -80,7 +80,7 @@ ${style}
 <rect width="1300" height="124" fill="#F6EFE6"/>
 <rect width="8" height="124" fill="#C46A45"/>
 <text x="48" y="76" fill="#C46A45" font-size="42" font-weight="700">${person.rank}</text>
-<image href="data:image/png;base64,${data}" x="132" y="30" width="64" height="64" clip-path="url(#thanks-face)" preserveAspectRatio="xMidYMid slice"/>
+<image href="data:image/jpeg;base64,${data}" x="132" y="30" width="64" height="64" clip-path="url(#thanks-face)" preserveAspectRatio="xMidYMid slice"/>
 <circle cx="164" cy="62" r="32" fill="none" stroke="#E4D9CC" stroke-width="2"/>
 <text x="220" y="56" fill="#2A2420" font-size="32" font-weight="650">${person.name}</text>
 <text x="220" y="88" fill="#8A8178" font-size="18">${subtitle}</text>
@@ -101,6 +101,6 @@ for (const person of people) {
 await writeFile('docs/images/thanks-head.svg', head('感谢作者', '按提交作品'));
 await writeFile('docs/images/thanks-head-en.svg', head('THANK YOU', 'By works shared'));
 for (const person of people) {
-  await writeFile(`docs/images/thanks-row-${person.file}.svg`, row(person, 'zh'));
-  await writeFile(`docs/images/thanks-row-${person.file}-en.svg`, row(person, 'en'));
+  await writeFile(`docs/images/thanks-gh-${person.file}.svg`, row(person, 'zh'));
+  await writeFile(`docs/images/thanks-gh-${person.file}-en.svg`, row(person, 'en'));
 }
