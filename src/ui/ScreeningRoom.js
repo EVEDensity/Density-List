@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { renderVersions } from './versionPicker.js';
-import { winningVersion } from './reelVotes.js';
+import { cachedChampion } from './reelVotes.js';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 import { i18n, titleOf, localized, metaLabel } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
@@ -161,12 +161,12 @@ export class ScreeningRoom {
 
   open(entry, returnVote) {
     this.reel = entry;
-    this.entry = entry.versions.find(version => version.version === returnVote?.version) ?? entry;
+    const pinned = returnVote?.version
+      ? entry.versions?.find(version => version.version === returnVote.version)
+      : null;
+    this.entry = pinned ?? cachedChampion(entry) ?? entry;
     this.returnStatus = returnVote?.status;
-    const opening = this.opening = Symbol();
-    if (!returnVote) winningVersion(entry).then(winner => {
-      if (this.opening === opening) this.selectVersion(winner);
-    });
+    this.opening = undefined;
     this.sourceDetails.open = false;
     if (this.entry.promptUrl) this.loadSource(this.entry.promptUrl).catch(() => {});
     this.currentPrompt = -1;

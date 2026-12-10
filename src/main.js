@@ -4,6 +4,7 @@ import { ArchiveIndex } from './ui/ArchiveIndex.js';
 import { bindLeaderboard } from './ui/ChallengeLeaderboard.js';
 import { ScreeningRoom } from './ui/ScreeningRoom.js';
 import { takeVoteReturn } from './ui/versionPicker.js';
+import { prefetchVotes } from './ui/reelVotes.js';
 import { bindLocalPreview } from './ui/localPreview.js';
 import { i18n, titleOf } from './i18n.js';
 
@@ -31,6 +32,7 @@ const index = new ArchiveIndex({
 });
 
 const leaderboard = bindLeaderboard({ archive, onOpen: () => index.close() });
+prefetchVotes(archive);
 index.toggle.addEventListener('click', () => leaderboard.close());
 
 const room = new ScreeningRoom({

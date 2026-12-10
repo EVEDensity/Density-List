@@ -5,6 +5,7 @@ import { CassetteFactory } from './CassetteFactory.js';
 import { createMonitor } from './monitorModel.js';
 import { setupStageLighting } from './stageLighting.js';
 import { CrtDisplay } from './crt/CrtDisplay.js';
+import { cachedChampion, winningVersion } from '../ui/reelVotes.js';
 
 function shortest(delta) {
   let d = delta;
@@ -607,6 +608,7 @@ export class StageManager {
     document.body.dataset.mode = 'inserting';
     this.activeIndex = index;
     this.activeEntry = this.archive[index];
+    this.pendingChampion = winningVersion(this.activeEntry);
     this.hovered = -1;
     this.display.setStandby(false);
     tape.locked = true;
@@ -689,11 +691,20 @@ export class StageManager {
   }
 
   beginScreening() {
+    const token = this.screenToken = (this.screenToken ?? 0) + 1;
     this.mode = 'screening';
     document.body.dataset.mode = 'screening';
     this.setSlateFolded(this.viewport.compact);
-    this.activeEntry = this.onScreening?.(this.activeEntry) ?? this.activeEntry;
-    this.display.start(this.activeEntry);
+    const reveal = () => {
+      if (token !== this.screenToken || this.mode !== 'screening') return;
+      this.activeEntry = this.onScreening?.(this.activeEntry) ?? this.activeEntry;
+      this.display.start(this.activeEntry);
+    };
+    if (cachedChampion(this.activeEntry)) {
+      reveal();
+      return;
+    }
+    Promise.resolve(this.pendingChampion).then(reveal);
   }
 
   setScreeningVersion(entry) {
@@ -726,6 +737,7 @@ export class StageManager {
   beginEject() {
     const tape = this.tapes[this.activeIndex];
     if (!tape || this.mode === 'ejecting') return;
+    this.screenToken = (this.screenToken ?? 0) + 1;
     this.mode = 'ejecting';
     document.body.dataset.mode = 'ejecting';
     this.slateFolded = false;

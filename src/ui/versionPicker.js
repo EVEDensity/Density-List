@@ -1,7 +1,7 @@
 import { i18n, localized } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
 import { openAuthorization, votingAvailable } from './voteApi.js';
-import { castVote, championFor, rankVersions, readReelVotes } from './reelVotes.js';
+import { castVote, championFor, loadReelVotes, rankVersions, votePayload } from './reelVotes.js';
 import '../styles/versions.css';
 
 export { takeVoteReturn } from './voteApi.js';
@@ -57,7 +57,7 @@ function openSlip(container,reel,select,returnStatus) {
   });
   dialog.addEventListener('close',()=>{dialog.remove();container.querySelector('.slip-trigger')?.focus();},{once:true});
   dialog.showModal();
-  let state={counts:{}}, busy=false;
+  let state=votePayload(id) ?? {counts:{}}, busy=false;
   function action(parent,label,fn,cls='') {
     const button=el('button',cls,label);
     button.type='button';
@@ -127,8 +127,14 @@ function openSlip(container,reel,select,returnStatus) {
   }
   draw();
   if (!votingAvailable) return;
-  readReelVotes(reel).then(data=>{
-    state=data;draw();
+  loadReelVotes(reel, { refresh: Boolean(votePayload(id)) }).then(data=>{
+    if (!dialog.open || !data) return;
+    const same = state.authenticated === data.authenticated
+      && state.mine === data.mine
+      && state.providers?.join() === data.providers?.join()
+      && JSON.stringify(state.counts) === JSON.stringify(data.counts);
+    state=data;
+    if (!same) draw();
     if(returnStatus==='ok' && state.authenticated)status.textContent=tr('已登录，可以投票','Signed in. You can vote now.');
     if(returnStatus==='cancel')status.textContent=tr('授权已取消','Authorization canceled');
     if(returnStatus==='error')status.textContent=tr('授权未完成，请重试登录','Authorization failed. Please sign in again.');
