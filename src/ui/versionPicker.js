@@ -77,7 +77,7 @@ function openSlip(container,reel,select,returnStatus) {
       const profile=author.profiles?.github;
       if(author.avatar || profile){
         const img=el('img');img.alt='';
-        img.src=author.avatar ? publicUrl(author.avatar) : profile+'.png?size=64';
+        img.src=profile ? profile+'.png?size=64' : publicUrl(author.avatar);
         img.onerror=()=>img.remove();avatar.append(img);
       }
       const details=el('div','slip-details');
