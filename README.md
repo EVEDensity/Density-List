@@ -13,6 +13,10 @@
 
 ## Published reels
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
 ### 01 · Infinite Poolrooms
 
 32 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
@@ -21,11 +25,20 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 
 [Original MP4](reels/01/video.mp4) · [Original prompt](reels/01/prompt.txt)
 
+</td>
+<td width="50%" valign="top">
+
 ### 02 · Blackglass Sound
 
 37 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
 
+https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
+
 [Original MP4](reels/02/video.mp4) · [Original prompt](reels/02/prompt.txt)
+
+</td>
+</tr>
+</table>
 
 ## The one-shot challenge
 
