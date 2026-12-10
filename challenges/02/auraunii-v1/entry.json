@@ -1,0 +1,67 @@
+{
+  "author": {
+    "name": "auraunii",
+    "credit": "auraunii",
+    "avatar": "",
+    "profiles": {
+      "github": "https://github.com/auraunii"
+    }
+  },
+  "metadata": {
+    "lens": "25–33mm",
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU 实时渲染",
+    "model": "Claude Opus 5.5",
+    "harness": "Claude Code"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": { "en": "IMPACT", "zh": "浪尖" },
+      "text": {
+        "en": "Low on the swell, looking up at the tower. Lightning strikes beside it and the thunder arrives a second later.",
+        "zh": "贴着浪尖仰拍灯塔。闪电劈在塔旁，一秒后雷声到。"
+      }
+    },
+    {
+      "t": 2,
+      "slug": { "en": "ASCENT", "zh": "上升" },
+      "text": {
+        "en": "The camera circles up the shaft, past the lit windows, the red and white bands and the keeper's cottage.",
+        "zh": "镜头绕着塔身盘旋上升，经过亮灯的窗、红白色带和守灯人的小屋。"
+      }
+    },
+    {
+      "t": 9,
+      "slug": { "en": "LANTERN", "zh": "灯室" },
+      "text": {
+        "en": "Around the lantern room. The Fresnel lens turns, and its beam swings straight into the camera.",
+        "zh": "绕灯室转半圈，菲涅耳透镜转过来，光束正打进镜头。"
+      }
+    },
+    {
+      "t": 13,
+      "slug": { "en": "ABOVE", "zh": "高空" },
+      "text": {
+        "en": "Pulling up and away. Spray wraps the whole rock, and sheet lightning lights the sea.",
+        "zh": "拉到高空，浪花把整块礁石包住，天边一闪照亮整片海。"
+      }
+    },
+    {
+      "t": 17,
+      "slug": { "en": "RETURN", "zh": "回落" },
+      "text": {
+        "en": "A dive back to the lighthouse. The last strike, the beam hits the camera, and the title lands on the thunder.",
+        "zh": "俯冲回灯塔。最后一道闪电，光束直射镜头，片名落在雷声里。"
+      }
+    }
+  ],
+  "displayName": {
+    "en": "Storm Lighthouse · One Take",
+    "zh": "风暴灯塔 · 一镜到底"
+  },
+  "model": "Claude Opus 5.5"
+}
