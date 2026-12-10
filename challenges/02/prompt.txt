@@ -1,0 +1,247 @@
+# TASK — PROCEDURAL STORM LIGHTHOUSE
+
+Build and deliver an interactive, real-time 3D scene as ONE complete, self-contained `index.html`: an original, weathered stone lighthouse on a jagged basalt islet in a raging ocean storm.
+
+Aim for the highest visual and audio quality achievable within the constraints below. The ocean, sky, atmosphere, and soundscape must receive the same care as the lighthouse. The viewer must be able to enjoy the crashing swells and distant horizon independently of the architecture, and inspect the lantern room and buildings at close range.
+
+Implement the complete experience. Make reasonable decisions where details are unspecified. Do not stop at a plan, scaffold, static mockup, or partial demonstration. Every listed feature is required; priorities determine implementation and tuning order, not permission to omit features.
+
+## 1. NON-NEGOTIABLE CONSTRAINTS
+
+- Deliver exactly one HTML file containing all CSS, JavaScript, and WGSL inline.
+- No external libraries, frameworks, engines, CDN resources, web fonts, images, models, audio files, or runtime network requests. Do not conceal pre-existing assets or third-party libraries inside Base64 strings or bundled code.
+- Generate all geometry, materials, textures, noise, initial heightfields, and audio buffers procedurally in code. Initialize resources at load time; update dynamic ocean and particle state at runtime.
+- Use raw WebGPU through `navigator.gpu`, with working WGSL compute and render pipelines. Do not substitute WebGL, Canvas 2D, or a prerecorded scene.
+- Use the raw Web Audio API. All ambience and sound effects must be synthesized from generated signals and noise.
+- The delivered file must be usable offline by double-clicking it, without a build step, installation, or required local server. Test the actual `file://` route where available. If browser policy blocks WebGPU for a local file, show a precise, helpful explanation; an error page does not count as successful scene execution.
+- Target current WebGPU-enabled Chrome, Edge, Firefox, and Safari on desktop and phone. Detect actual capabilities and limits instead of assuming them from the browser name. Handle unavailable WebGPU, a null adapter, device creation failure, and `device.lost` gracefully.
+- All visible UI, loading messages, tooltips, accessibility labels, and error messages must be in English.
+- Preserve `rgba16float` HDR rendering, 4x MSAA, compute bloom, ACES filmic tone mapping, PCF shadows, and the raymarched volumetric lighthouse beam at every quality tier. Lower tiers may reduce resolution and sampling budgets, not remove these systems.
+- Development may use temporary modules and tools, but the final HTML must contain everything it needs and have no dependency on development files.
+
+## 2. ART DIRECTION AND VISUAL PRIORITIES
+
+Create a maritime scene with convincing scale, turbulent water, weighty architecture, and restrained cinematic lighting. Avoid a miniature toy appearance, uniformly glossy materials, uniformly black shadows, and excessive bloom.
+
+Use cold slate-blue storm illumination, bright white-blue lightning, wet charcoal basalt, weathered red-and-white paint, verdigris copper, and warm amber interiors. Keep the tower silhouette legible against the sky. Preserve readable detail in the rocks and waves while allowing deep shadows.
+
+Compose the default Hero shot as a three-quarter view with substantial foreground water, a visible horizon, and enough sky to feel the storm overhead. Position the tower so it does not hide the cottage or the main wave-impact area. Use foreground swells, the island, and distant atmosphere to establish depth. The lantern is a stable focal point; lightning may briefly dominate it.
+
+Maintain cinematic lighting and material quality throughout the allowed camera range and at every Storm setting. Deliberately compose all eight camera presets. Free navigation must expose a complete, coherent 3D scene.
+
+Implementation and tuning order:
+
+1. Reliable rendering, correct scale, spatial layout, and working interaction.
+2. Ocean shape and shading, sky and horizon, lighthouse silhouette, and primary lighting.
+3. Complete architecture, coherent weather, volumetric beam, and synchronized audio.
+4. Close-up ornament, fine weathering, and final polish.
+
+All four stages must be completed. Do not spend the entire budget on tiny architectural details while the sea or sky remains unfinished.
+
+## 3. WORLD SCALE, LAYOUT, AND CLEARANCES
+
+- Use one world unit as one meter, Y-up, and mean sea level at Y = 0.
+- The main basalt islet is approximately 45 m across. Establish a plausible summit terrace roughly 10–14 m above mean sea level, with irregular lower ledges and exposed tidal rocks.
+- The lighthouse is approximately 38 m tall from its foundation to the top of the lightning rod. Give it believable taper, base diameter, gallery width, and lantern proportions.
+- Before generating details, define a shared layout with footprints, elevations, path widths, door positions, and bounding volumes for the tower, cottage, walkway, stairs, and pier. Derive related geometry from these shared values.
+- Connect the landing pier to the summit with usable cliffside stairs, then connect the cottage and tower entrances with a sheltered stone walkway. Allow believable walking width, headroom, landing space, and handrail clearance.
+- Keep the cottage roof clear of the tower, gallery, and walkway. Seat foundations on or deliberately within rock. Do not leave floating steps, unsupported walls, buried doors, or railings crossing walking surfaces.
+- No unintended visible intersections, clipping, z-fighting, or floating parts. Intentional structural joins and foundation embedding are allowed. Water must meet rocks and pier surfaces convincingly without appearing as a visible plane cutting through the architecture.
+- Inspect clearances from the stairs, cottage, lantern, pier, and aerial presets, not only from the Hero shot.
+
+## 4. REQUIRED LIGHTHOUSE AND ISLET CONTENT
+
+Include every item below with coherent scale and placement. The design must be original, not a copy of a specific real-world lighthouse.
+
+### Basalt islet
+
+- Jagged layered basalt with irregular strata, fractured faces, wet dark ledges, tide-washed boulders, and windswept coastal grass near the summit.
+- Distinguish broad rock masses, medium fractures, and fine surface texture. Weathering and wetness should respond to exposure and height, rather than use identical noise everywhere.
+
+### Tower
+
+- Tapered cylindrical masonry with procedural stone courses, mortar seams, salt deposits, erosion, and bold weathered red-and-white horizontal bands.
+- A genuinely recessed arched oak doorway with visible depth, heavy iron hinges, and a usable approach.
+- Deep-set window embrasures, glowing warm interior glass, and iron storm shutters.
+- A stone gallery deck supported by carved corbels and surrounded by an ornate wrought-iron balustrade.
+
+### Lantern and roof
+
+- A glazed lantern room with diagonal iron mullions and correctly layered transparency.
+- A detailed brass-and-glass Fresnel lens assembly with visible concentric optical structure, support hardware, and continuous mechanical rotation.
+- Use the same rotation state for the optical assembly and its emitted beam. Turning Beam off must not stop the mechanical rotation.
+- A domed oxidized-copper cupola with varied verdigris patina, finial, lightning rod, and a visibly rotating, wind-responsive weathervane.
+
+### Keeper's cottage and access
+
+- An adjacent stone cottage with a pitched slate roof, warm windows, a brick chimney, and faint smoke bending with the wind.
+- A sheltered stone walkway with iron handrails connecting the cottage and tower.
+- Cliffside stairs with usable landings, readable treads, and railings that follow the route without crossing the walls or roof.
+
+### Landing and buoy
+
+- A rugged stone landing pier extending into the surf, with mooring bollards, an iron crane davit, and a weathered wooden lifeboat visibly lashed down.
+- A nearby red-and-white navigation buoy with a blinking beacon.
+- Drive the buoy's heave, pitch, and roll from the actual local ocean state, with gentle response damping. Do not animate it with an unrelated bobbing sine wave.
+
+## 5. SHARED WEATHER STATE AND GPU SIMULATION
+
+Use a coherent simulation clock, deterministic initialization seed, shared wind direction and gust state, and shared weather parameters. Changing camera or quality must not regenerate the island or randomly rearrange assets.
+
+### Ocean — compute-driven
+
+- Implement either a JONSWAP-based spectral ocean evaluated with inverse FFT, or a multi-cascade layered Gerstner-wave ocean. Choose and complete one route.
+- WGSL compute shaders must update displacement, normals, and a Jacobian-derived foam-generation mask in storage textures actually consumed by rendering.
+- Combine deep rolling swells, medium wind waves, and fine surface ripples with distinct scales and directions. Produce sharp wind-whipped crests, broad troughs, moving whitecaps, and stretched foam streaks. Preserve wave phase continuity during Storm changes.
+- Make the ocean appear endless using camera-relative coverage or an appropriate distance/LOD strategy. Keep transitions continuous and prevent visible boundaries, tiling patterns, or repeating wave grids near the horizon.
+- Include a shoreline/obstacle distance field or equivalent collision mask for the island and pier. Use local wave height, motion, and contact with these boundaries to drive impact intensity.
+- Generate violent spray bursts and foam collars at real wave-impact locations. Foam must accumulate, move, and decay. Avoid a permanently white shoreline ring or a continuously spraying fountain unrelated to approaching waves.
+- Include coastline masking and plausible near-shore behavior without requiring a full volumetric fluid solver. The visual result must still communicate wave contact, impact, spray, and recession.
+
+### Sky and horizon
+
+- Render layered procedural cumulonimbus clouds with large coherent forms, smaller turbulent detail, drifting layers, and depth.
+- At lower Storm settings, allow cloud breaks, a pale moon or dusk glow, and a restrained horizon gradient. At high Storm, create a dense midnight tempest while preserving cloud and island readability.
+- Blend distant water into a misty, rain-blurred horizon. Avoid a hard seam, a flat colored backdrop, and independent sky/water lighting that makes reflections look disconnected.
+
+### Particles — GPU state only
+
+- Update rain, sea spray, low drifting sea mist, and chimney smoke in WGSL compute shaders using storage buffers.
+- Support thousands of slanting rain streaks, dense impact spray, low mist, and faint smoke. Quality settings may adjust active particle counts.
+- Keep particle positions, velocities, ages, and lifetimes on the GPU. No per-frame CPU upload of particle arrays. Small per-frame uniforms or event parameters for time, camera, wind, Storm, and interaction are allowed.
+- Use distinct motion and appearance for rain, ballistic spray, slowly drifting mist, and buoyant smoke. Apply depth-aware compositing so particles do not simply overlay every surface.
+- Keep rain, spray, smoke, grass motion, and weathervane motion consistent with the shared wind field.
+
+### Lightning and shared events
+
+- Generate occasional branching bolts in distant clouds and sheet-lightning flashes illuminating cloud undersides, the sea, and the entire island.
+- Give flashes a brief natural envelope with variation and occasional secondary pulses. Avoid a full-screen flat-white overlay.
+- A lightning event must supply the same position, timing, and intensity to bolt rendering, environment illumination, and delayed thunder.
+- A wave-impact event must coherently drive visible impact foam, spray, and surf-crash intensity. Use shared deterministic event parameters or a shared analytic model; avoid synchronous GPU readback in the render loop.
+
+### Storm control
+
+- Treat Storm as an artistic atmosphere parameter from 0 to 1, coordinating the transition from a moody twilight breeze to a full midnight tempest.
+- Map it through separate smooth curves for wave energy, wind, rain, cloud cover, fog, lightning frequency, exposure, and each audio layer. Do not simply multiply everything by the same value.
+- Preserve continuity: no wave resets, particle bursts caused only by resizing a budget, sudden sky color switches, hard audio gain steps, or world regeneration.
+- Start around Storm = 0.7 with Beam on, Hero shot selected, and Auto-rotate off.
+
+## 6. LIGHTING AND WGSL RENDER PIPELINE
+
+Use the following valid resource flow:
+
+1. Run ocean and particle compute updates.
+2. Render PCF-filtered shadow depth passes as needed.
+3. Render the scene into `rgba16float` HDR with 4x MSAA and appropriate depth attachments.
+4. Resolve HDR color to a single-sample texture. Provide shader-readable scene depth through a valid depth sampling or prepass strategy.
+5. Integrate atmospheric/beam contributions and transparent effects in a depth-correct order.
+6. Run separable compute bloom or a compute downsample/upsample bloom chain using separate compatible intermediate textures.
+7. Composite, apply ACES filmic tone mapping, then subtle blue-noise or interleaved-gradient dithering for final display.
+
+Keep all atmospheric and transparent compositing in HDR before bloom and tone mapping. Render suitable transparent geometry in the multisampled scene pass; use a valid depth-aware HDR path for effects composited after color resolve.
+
+Do not bind a multisampled render target as a writable storage texture, assume color resolve also resolves depth, or read and write the same incompatible texture subresource in one pass. Validate texture usages, bind-group layouts, buffer alignment, and device limits.
+
+### Materials and reflections
+
+- Implement physically based WGSL shading for wet basalt, rough masonry, oxidized copper, painted iron, oak, slate, brass, glass, and ocean water.
+- Vary roughness, base color, normals, wetness, and weathering according to material and exposure. Keep small detail subordinate to readable larger forms.
+- Use view-angle-correct Fresnel behavior for the ocean and glass. Ocean reflections must respond to the procedural sky and major lights. Add subsurface-scattering tint in thin wave crests and a visibly different, rougher foam response.
+- Preserve believable glass transmission/reflection and the visibility of the rotating lens. Avoid drawing opaque black panes or stacking additive transparency into white blobs.
+
+### Direct light, shadows, and warm interiors
+
+- Use a coherent moon/dusk key light, storm ambient, and event-driven lightning illumination.
+- The tower, gallery, cottage, and cliffs must cast PCF-filtered shadows with useful contact definition and controlled bias. Keep shadow direction consistent with the dominant light; clouds and sheet lightning may add broader fill.
+- Warm tower and cottage windows must visibly illuminate nearby reveals, wet stone, and the walkway. Emissive window color alone is insufficient.
+- Preserve highlight detail in wet rock, glass, lantern glare, foam, and lightning. Do not use bloom to hide an overexposed or unfinished scene.
+
+### Lighthouse beam
+
+- Raymarch a genuinely volumetric rotating beam through fog, rain, and spray with jittered sampling, smooth angular falloff, distance attenuation, and depth-aware termination.
+- Keep the beam edge soft, its density spatially varied, and its movement synchronized with the rotating Fresnel assembly.
+- Show a bright but controlled lantern glare and visible lighting response on nearby spray, wave crests, and clouds along the beam.
+- Prevent obvious light leakage through the tower or terrain, hard cone edges, and unstable speckling. Lower tiers may reduce step count while retaining the raymarched beam.
+
+## 7. PROCEDURAL WEB AUDIO
+
+Synthesize the complete soundscape using generated white, pink, and brown noise buffers, oscillators where useful, biquad filters, LFOs, and smooth gain envelopes. No downloaded, embedded prerecorded, or external audio assets.
+
+- Ocean and surf: low-pass brown/pink noise with slow modulation synchronized to swell rhythm, plus heavier surging crashes tied to cliff impacts.
+- Wind: resonant band-pass noise with slowly moving center frequencies, overlapping gust envelopes, and occasional tower-whistle character.
+- Rain: crisp high-pass/band-pass texture with subtle high-frequency patter that changes smoothly with rain density.
+- Thunder: for every lightning event, schedule a brief filtered crack followed by deep rolling rumble. Derive a delay of 0.8–3.5 seconds from the event's distance using an approximately 343 m/s sound-speed model; choose event distances consistent with that range.
+- Mix by camera position: near sea level emphasize surf impacts; near the lantern emphasize wind. Smooth spatial changes instead of switching tracks.
+- All layers must respond to Storm through their own curves. Keep wind, rain, and surf distinguishable and leave transient headroom for thunder and major wave impacts.
+- Respect autoplay policy: arm audio initially, then create/resume the AudioContext and fade in on the first eligible user interaction or when Audio is enabled. A deliberate Audio off action must persist until the user turns it back on.
+- Use smooth fades, bounded concurrent transient voices, a master limiter or compressor with adequate headroom, and clean node lifecycle management. Avoid clicks, clipping, runaway loudness, and noise-buffer loop seams.
+- Keep visual event time and audio scheduling consistent through tab suspension and resume. Do not play a backlog of old thunder events after a long pause.
+
+## 8. INTERACTION AND CAMERA PRESETS
+
+### Navigation
+
+- Mouse drag: orbit. Wheel: zoom. Right-drag or Shift+drag: pan. Double-click: reset the view.
+- Touch: one finger orbits; two-finger pinch zooms. Support touch panning where practical without disrupting pinch behavior.
+- Use smooth damping and frame-rate-independent motion. Clamp camera distances and angles to prevent entering solid buildings or getting trapped beneath the sea.
+- Preset transitions must be smooth and avoid cutting through architecture. User input interrupts an active camera transition naturally.
+
+### Required controls and shortcuts
+
+- Audio on/off: A.
+- Beam on/off: B.
+- Trigger Lightning: L.
+- Auto-rotate: R.
+- Quality, cycling Low / Medium / High / Ultra: Q.
+- Fullscreen toggle: F.
+- Hide/show UI: H.
+- Camera presets: keys 1–8 in the order below.
+- Reset view: 0.
+
+Expose the Storm slider with a readable value. Keep the UI compact, legible, responsive, and unobtrusive. Show current control states. Ignore scene shortcuts while editing an applicable input. Handle unsupported or rejected fullscreen requests without breaking the scene.
+
+Hide UI must leave an unobtrusive touch-accessible way to restore controls. Do not make a hidden mobile UI depend on a keyboard.
+
+### Eight required presets
+
+1. Hero shot — complete lighthouse and island, substantial foreground swells, readable cottage, and dramatic sky.
+2. Wave impact — low near sea level, looking up at cliffs, spray, and tower, without repeatedly submerging the camera.
+3. Lantern room — close enough to inspect glass, brass, diagonal mullions, and the continuously rotating Fresnel lens.
+4. Cliffside stairs — readable stair route, handrails, rock strata, and elevation change.
+5. Keeper's cottage — cottage architecture, warm window spill, slate roof, chimney smoke, and connecting walkway.
+6. Storm aerial — the entire island, tower, cottage, pier, and surrounding sea with convincing scale.
+7. Pier & buoy — bollards, crane davit, lashed lifeboat, local surf, and the buoy's wave-following motion and beacon.
+8. Distant horizon — a sea-and-sky-led composition with a readable horizon and distant lighthouse presence.
+
+## 9. PERFORMANCE, LOADING, AND RECOVERY
+
+- Implement genuine Low, Medium, High, and Ultra budgets for internal resolution/DPR cap, ocean mesh and simulation resolution, particle count, shadow-map resolution/filtering budget, volumetric steps, and bloom resolution.
+- Preserve every required scene object and core effect at every tier. Lower geometric/detail resolution is allowed; removing the cottage, replacing the ocean with a flat plane, or disabling required rendering systems is not.
+- Start with a conservative tier based on capability and viewport, then use measured frame times. Aim for 60 FPS on a capable desktop and 30 FPS on a supported phone; report actual results only for tested hardware and resolution.
+- Automatically reduce internal resolution, active particles, and volumetric samples when sustained performance is below the relevant target. Use a multi-second measurement window, hysteresis, and a cooldown to avoid oscillation or reacting to shader-compilation spikes.
+- Treat the user-selected quality as the requested ceiling; show the effective tier or adaptive status if automatic reduction is active. Quality changes must preserve simulation continuity and scene identity.
+- Resize correctly for viewport changes and mobile orientation. Reuse resources; avoid per-frame allocation, unnecessary pipeline recreation, GPU stalls, and unbounded GPU/audio memory growth.
+- Pause or throttle appropriately when hidden; resume with a clamped timestep and smooth audio behavior.
+- Show truthful loading stages such as capability checks, procedural geometry generation, compute compilation, render compilation, audio readiness, and first frame. Do not fake compilation completion.
+- Capture shader compilation diagnostics and WebGPU validation errors. On device loss, stop the old render loop, release/rebuild resources safely when possible, and offer a clear retry/reload action without creating duplicate render loops or audio graphs.
+
+## 10. BUILD, VALIDATE, FIX, AND DELIVER
+
+Actual runtime validation is part of the task. Use an available browser with a working WebGPU adapter, render the result, inspect the console and shader diagnostics, inspect multiple viewpoints, and fix observed problems before finishing.
+
+Complete this acceptance pass:
+
+- Confirm that the final HTML is self-contained and makes zero runtime network requests. Test offline local-file launch where the environment permits it.
+- Check `getCompilationInfo()`, asynchronous pipeline creation failures, uncaptured WebGPU errors, and ordinary JavaScript errors. Resolve all errors observed in supported test conditions.
+- Visit all eight camera presets at Storm = 0, 0.5, and 1. Also inspect free orbit, zoom, pan, reset, and preset interruption.
+- Verify that the ocean has real displacement, multiple scales, coherent normals, moving foam, and synchronized cliff impacts. Check for flat water, visible boundaries, repetitive tiling, and a disconnected horizon.
+- Inspect stairs, railings, roof, gallery, windows, pier, lifeboat, and rock ledges for clearance, support, and unintended intersections.
+- Inspect lens rotation, beam synchronization, soft beam edges, transparency, warm window spill, shadows, dark-detail readability, and highlight retention. Fix harsh cones, light leaks, blown-out lanterns, and muddy blacks.
+- Exercise every button and shortcut, resize/orientation behavior, touch controls, Hide UI restoration, and quality changes. Trigger lightning manually and verify illumination plus delayed thunder.
+- Listen to low, medium, and maximum Storm, audio enable/disable, camera-height changes, and overlapping thunder/impact events. Fix clipping, clicks, harsh high frequencies, and indistinguishable noise layers.
+- Observe a sustained run and verify automatic quality reduction, stable resource use, and graceful missing-WebGPU/device-loss behavior where testable.
+- Record the actual browser, OS/device if known, viewport/internal resolution, tested quality, observed performance, and any genuinely untested platforms. Never present an untested browser or device as verified, or a fallback error screen as a successful render.
+
+Deliver the complete `index.html`, not fragments or instructions to assemble it. Include a concise implementation/test note in an HTML comment so the deliverable remains one file. If an environment prevents a particular test, record that limitation accurately while completing every test that is possible.
+
+Do not leave TODOs, placeholder systems, decorative controls, or features represented only by comments. The final result must preserve the complete lighthouse, islet, storm ocean, sky, procedural soundscape, interaction, and rendering requirements above.
