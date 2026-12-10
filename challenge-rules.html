@@ -36,19 +36,18 @@
           <li>必须是<strong>单文件 <code>.html</code></strong>（CSS / JS 全部内联），浏览器打开就能直接运行，无需本地构建或 <code>npm install</code>；</li>
           <li>允许引入主流公共 CDN（如 Three.js、GSAP 等），<strong>禁止外链本地图片、失效图床，严禁任何恶意脚本或隐私追踪代码</strong>；</li>
           <li>尽量保证主流桌面端浏览器流畅运行、无明显报错。</li>
-          <li>实时 3D 作品须支持 <strong>WebGL 2</strong>。使用 WebGPU 的作品须在启动失败时自动切换到 WebGL 2，保留同一版本的场景、交互和主要视觉效果。请在 PR 附上禁用 WebGPU 后的截图或录屏。</li>
+          <li>实时 3D 作品可以直接使用 <strong>WebGL 2</strong>，提交时附实测截图或录屏。使用 WebGPU 的作品须在启动失败时自动切换到 WebGL 2，保留同一版本的场景、交互和主要视觉效果，并附禁用 WebGPU 后的实测。</li>
         </ul>
         <h3>提交步骤</h3>
         <ol>
-          <li><strong>社媒晒作品</strong>：在 X / B站 / 小红书 / 抖音发一段演示录屏并 <code>@</code> 我，注明挑战的是几号磁带（例如：<code>踢馆 01 号《无尽泳池》</code>）；</li>
           <li>
-            <strong>GitHub 提 PR</strong>：Fork 仓库 <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a>，提交 Pull Request，放入你的单文件 <code>.html</code> 和对应提示词文档。
-            按<a href="https://github.com/EVEDensity/Density-List/blob/main/challenges/README.md">投稿目录示例</a>保存到 <code>challenges/磁带编号/版本名/</code>。
+            <strong>GitHub 提 PR</strong>。Fork <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a>，按<a href="https://github.com/EVEDensity/Density-List/blob/main/challenges/README.md">投稿目录示例</a>把 <code>experience.html</code>、<code>prompt.txt</code> 和 <code>entry.json</code> 放到 <code>challenges/磁带编号/版本名/</code>。
             <ul>
               <li><strong>PR 标题格式</strong>：<code>[踢馆] 01-无尽泳池 - 你的ID</code></li>
-              <li><strong>PR 正文附带</strong>：所用模型、完整提示词、社媒帖子链接（或效果截图/录屏）、你的主页链接（用于署名）。</li>
+              <li>在 PR 填写投稿目录，附单轮生成凭证、演示及适用的 WebGL 2 实测。署名、模型和提示词从投稿文件读取。</li>
             </ul>
           </li>
+          <li><strong>附作品演示</strong>。在 PR 直接放截图或录屏即可。也欢迎在 X、B 站、小红书或抖音发布并 <code>@</code> 我，注明磁带编号，再把帖子链接附到 PR。社区反响可作为加分项。</li>
         </ol>
       </section>
 
@@ -67,7 +66,8 @@
       <section aria-labelledby="credit">
         <h2 id="credit">4. 入选后怎么合并与署名？</h2>
         <ul>
-          <li><strong>合并上线</strong>：评审通过后直接 Merge 进主分支，同步更新到在线 3D 磁带档案库；<strong>新版本成为该号磁带的展示擂主</strong>（原版记录保留在仓库中可随时回溯）。</li>
+          <li><strong>收录上线</strong>。评审通过的投稿合并后，会作为该号磁带的一个可选版本收录，原版和已收录作品都可查看。</li>
+          <li><strong>默认展示</strong>。票数领先者超过维护者设置的版本时优先展示。无票或同票时沿用设置，未设置则以原版为基准。</li>
           <li>
             <strong>永久署名</strong>：
             <ul>

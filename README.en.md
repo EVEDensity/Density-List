@@ -11,6 +11,23 @@
 
 **Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
 
+## Submit a challenge entry
+
+Copy this example into an AI agent that can edit your fork. Replace `octocat`, the credit, and the model name with your own details. For another reel, update both the title and the reel number.
+
+```text
+I’m challenging reel 02, Blackglass Sound. Use reels/02/prompt.txt as a reference and make an original interactive scene in this single turn.
+My GitHub ID is octocat, my display name and credit are Octocat, and my model is “Actual model name”.
+Create these three files under challenges/02/octocat-v1/.
+- experience.html — A standalone scene with inline CSS and JavaScript that opens directly in a browser.
+- prompt.txt — The complete text of this prompt as I sent it.
+- entry.json — Use {"author":{"name":"Octocat","credit":"Octocat","profiles":{"github":"https://github.com/octocat"}},"model":"Actual model name"}.
+For real-time 3D, WebGL 2 is sufficient. If you use WebGPU, fall back to WebGL 2 when startup fails, preserving the same scene, key effects, and controls.
+Keep all changes inside this new version folder. Report the files you created.
+```
+
+Open a pull request with your single-turn proof and a demo. For real-time 3D, include a WebGL 2 test as well. Merging adds the entry to the archive. Votes and the maintainer’s selection determine the default version. [Full submission guide](challenges/README.md) · [Example pull request](https://github.com/EVEDensity/Density-List/pull/5)
+
 ## Published reels
 
 <table>
@@ -39,12 +56,6 @@ https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
 </td>
 </tr>
 </table>
-
-## The one-shot challenge
-
-[Submission folders, author metadata, and how to switch the featured version](challenges/README.md)
-
-Think you can make a better HTML experience for a reel? Use the original prompt or rewrite it, choose any model, and generate your single-file HTML entry in one shot. Post a demo, then open a pull request with your entry, prompt, model, proof of the single turn, and profile link. Accepted entries become the featured experience for that reel and retain author credit. [Read the full challenge rules](https://evedensity.github.io/Density-List/challenge-rules.en.html)
 
 ## Run locally
 

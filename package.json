@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "challenge:check": "node scripts/check-challenge-pr.js",
     "reel:switch": "node scripts/switch-reel.js",
     "dev": "vite",
     "build": "vite build",

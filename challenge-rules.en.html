@@ -36,19 +36,18 @@
           <li>It must be <strong>one <code>.html</code> file</strong>, with CSS and JavaScript inline. Opening it in a browser runs it. No local build and no <code>npm install</code>.</li>
           <li>Public CDNs such as Three.js or GSAP are allowed. <strong>Do not link local images or dead image hosts. No malicious scripts and no tracking.</strong></li>
           <li>It should run smoothly in current desktop browsers, without obvious errors.</li>
-          <li>Real-time 3D entries must run in <strong>WebGL 2</strong>. If a WebGPU renderer fails to start, switch automatically to WebGL 2 while preserving the same entry’s scene, controls, and key visual effects. Include a screenshot or recording with WebGPU disabled in the pull request.</li>
+          <li>Real-time 3D entries can use <strong>WebGL 2</strong> directly. Include a screenshot or recording of it running. Entries that use WebGPU must fall back to WebGL 2 on startup failure, keeping the same scene, controls, and key visual effects. Show a test with WebGPU disabled.</li>
         </ul>
         <h3>How to submit</h3>
         <ol>
-          <li><strong>Post a demo</strong>: publish a screen recording on X, Bilibili, Xiaohongshu, or Douyin, <code>@</code> the author, and name the reel you are challenging (for example: <code>Challenge reel 01, Infinite Poolrooms</code>).</li>
           <li>
-            <strong>Open a pull request</strong>: fork <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a> and submit your single-file <code>.html</code> together with the prompt.
-            Save the files in <code>challenges/reel-number/version/</code>. See the <a href="https://github.com/EVEDensity/Density-List/blob/main/challenges/README.md">submission folder example</a>.
+            <strong>Open a pull request</strong>. Fork <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a> and put <code>experience.html</code>, <code>prompt.txt</code>, and <code>entry.json</code> in <code>challenges/reel-number/version/</code>. See the <a href="https://github.com/EVEDensity/Density-List/blob/main/challenges/README.md">submission folder example</a>.
             <ul>
               <li><strong>PR title</strong>: <code>[Challenge] 01-Infinite Poolrooms - your ID</code></li>
-              <li><strong>PR body</strong>: the model, the full prompt, a link to the social post (or a screenshot or recording), and your profile link for the credit.</li>
+              <li>Include the submission folder, single-turn proof, demo, and any applicable WebGL 2 test. The submission files supply the prompt, model, and author credit.</li>
             </ul>
           </li>
+          <li><strong>Include a demo</strong>. A screenshot or recording attached to the PR is enough. You can also link a post on X, Bilibili, Xiaohongshu, or Douyin with the reel number and an <code>@</code> mention of the author. Community response can count toward judging.</li>
         </ol>
       </section>
 
@@ -67,7 +66,8 @@
       <section aria-labelledby="credit">
         <h2 id="credit">4. What happens if an entry is accepted</h2>
         <ul>
-          <li><strong>It goes live</strong>: an accepted entry is merged to the main branch and shown in the archive. <strong>It becomes the featured experience for that reel.</strong> The previous version stays in the repository.</li>
+          <li><strong>It joins the archive</strong>. Merging adds the accepted entry as a selectable version of its reel. Visitors can still open the original and previously accepted entries.</li>
+          <li><strong>The default version follows votes</strong>. A version with more votes than the maintainer’s selection becomes the default. With no votes or a tie against that selection, the archive follows the maintainer’s setting, which defaults to the original.</li>
           <li>
             <strong>The credit stays</strong>:
             <ul>

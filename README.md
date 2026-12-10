@@ -11,6 +11,23 @@
 
 **Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
+## 踢馆投稿
+
+把下面的示例复制给能读写你 Fork 仓库的 AI。发送前，把 `octocat`、署名和模型替换成你的资料。挑战其他磁带时，把作品名和编号一起换掉。
+
+```text
+我要挑战 02 号《黑玻璃湾》。参考 reels/02/prompt.txt，用这一轮完成一个原创的交互场景。
+GitHub ID 是 octocat，展示名和署名都是 Octocat，所用模型填「实际模型名称」。
+请在 challenges/02/octocat-v1/ 创建以下三个文件。
+- experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。
+- prompt.txt · 完整保存我刚发给你的这条提示词。
+- entry.json · 使用 {"author":{"name":"Octocat","credit":"Octocat","profiles":{"github":"https://github.com/octocat"}},"model":"实际模型名称"}。
+实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
+本次改动限定在这个新版本目录内。完成后告诉我生成了哪些文件。
+```
+
+提交后，PR 里附上单轮生成凭证和演示。实时 3D 作品再附 WebGL 2 实测。合并后作品会被收录，默认展示由投票和维护者设置决定。 [完整投稿指南](challenges/README.md) · [真实投稿示例](https://github.com/EVEDensity/Density-List/pull/5)
+
 ## 已发布作品
 
 <table>
@@ -39,12 +56,6 @@ https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
 </td>
 </tr>
 </table>
-
-## 提示词擂台赛
-
-[投稿文件放哪里？查看目录示例与版本切换命令](challenges/README.md)
-
-觉得能为某一号磁带做出更好的 HTML 场景？可以沿用或魔改原提示词，任选模型，用一条提示词生成单文件 HTML。先按规则发布演示，再通过 Pull Request 提交作品、提示词、模型、单轮直出的凭证和个人主页。入选作品会成为该号磁带的展示擂主，并保留作者署名。[查看完整踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html)
 
 ## 本地运行
 
