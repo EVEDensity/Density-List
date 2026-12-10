@@ -1,64 +1,64 @@
-![A CRT scan sweeps across a monitor beside a stack of tapes](docs/images/archive-cover.gif)
+![录像带旁的 CRT 监视器掠过一道扫描光](docs/images/archive-cover.gif)
 
 <h1 align="center"><a href="https://github.com/EVEDensity/Density-List">Density-List</a></h1>
 
 <p align="center">
-  <a href="https://evedensity.github.io/Density-List/">Open the archive</a> ·
-  <a href="https://evedensity.github.io/Density-List/challenge-rules.html">Challenge rules (踢馆规则)</a> ·
-  <a href="#published-reels">Video demos</a> ·
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="https://evedensity.github.io/Density-List/">打开网页档案</a> ·
+  <a href="https://evedensity.github.io/Density-List/challenge-rules.html">踢馆规则</a> ·
+  <a href="#已发布作品">作品演示</a> ·
+  <a href="README.en.md">English</a>
 </p>
 
-**Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
+**Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
-## Published reels
+## 已发布作品
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 01 · Infinite Poolrooms
+### 01 · 无尽泳池
 
-32 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+32 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
 
 https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 
-[Original MP4](reels/01/video.mp4) · [Original prompt](reels/01/prompt.txt)
+[原片 MP4](reels/01/video.mp4) · [原始提示词](reels/01/prompt.txt)
 
 </td>
 <td width="50%" valign="top">
 
-### 02 · Blackglass Sound
+### 02 · 黑玻璃湾
 
-37 seconds · 1080p at 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+37 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
 
 https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
 
-[Original MP4](reels/02/video.mp4) · [Original prompt](reels/02/prompt.txt)
+[原片 MP4](reels/02/video.mp4) · [原始提示词](reels/02/prompt.txt)
 
 </td>
 </tr>
 </table>
 
-## The one-shot challenge
+## 提示词擂台赛
 
-Think you can make a better HTML experience for a reel? Use the original prompt or rewrite it, choose any model, and generate your single-file HTML entry in one shot. Post a demo, then open a pull request with your entry, prompt, model, proof of the single turn, and profile link. Accepted entries become the featured experience for that reel and retain author credit. [Read the full challenge rules](https://evedensity.github.io/Density-List/challenge-rules.html)
+觉得能为某一号磁带做出更好的 HTML 场景？可以沿用或魔改原提示词，任选模型，用一条提示词生成单文件 HTML。先按规则发布演示，再通过 Pull Request 提交作品、提示词、模型、单轮直出的凭证和个人主页。入选作品会成为该号磁带的展示擂主，并保留作者署名。[查看完整踢馆规则](https://evedensity.github.io/Density-List/challenge-rules.html)
 
-## Run locally
+## 本地运行
 
 ```sh
 npm install
 npm run dev
 ```
 
-Vite prints the local URL when it starts, usually `http://localhost:5173/`. Run `npm run build` to build the site and `npm run preview` to check the production output. GitHub Pages serves the site from `main`.
+Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运行 `npm run build` 构建网站，运行 `npm run preview` 检查构建结果。线上站点由 `main` 分支部署到 GitHub Pages。
 
-## Reel files
+## 作品目录
 
-Each numbered directory under `reels/` holds a work. Its `reel.json` controls publication, title, author, model, and timeline notes. `video.mp4` or `video.webm` supplies the film, `prompt.txt` holds the original prompt, and `experience.html` adds an interactive scene when available. [See reel 01](reels/01/)
+`reels/` 下每个编号目录对应一部作品。`reel.json` 管理发布状态、标题、作者、模型和分段注记，`video.mp4` 或 `video.webm` 是片源，`prompt.txt` 保存原始提示词，可选的 `experience.html` 提供互动场景。[查看 01 号作品目录](reels/01/)
 
-## Credits and license
+## 建模、署名与许可
 
-Hi3D modeled the archive's monitor and tapes. Works can be reposted with the credit listed for the reel and an @mention of the author on the platform where you repost. The repost credit for reel 01 and reel 02 is **Density | AI魔法师**.
+档案的监视器和磁带模型由 Hi3D 制作。作品可转载，转载时须注明对应磁带的署名，并在转载平台 @ 作者的账号。01 号和 02 号作品的转载署名为 **Density | AI魔法师**。
 
-The source code is licensed under the [Apache License 2.0](LICENSE).
+源代码采用 [Apache License 2.0](LICENSE)。

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One-shot challenge · Rules</title>
+    <link rel="stylesheet" href="/src/styles/challengeRules.css" />
+  </head>
+  <body>
+    <main class="rules">
+      <header class="rules-header">
+        <a class="rules-back" href="./">Back to the archive</a>
+        <a href="./challenge-rules.html">简体中文</a>
+        <h1><span>One-shot challenge</span><span class="rules-title-divider"> · </span><span>Rules</span></h1>
+      </header>
+
+      <section aria-labelledby="one-shot">
+        <h2 id="one-shot">1. What counts as a valid one-shot?</h2>
+        <ul>
+          <li><strong>One turn, straight through</strong>: you may rewrite the original prompt, and you may use any model or tool, but you send <strong>one prompt and the model must generate the complete file in that single turn</strong>. No follow-up turns to fix bugs, no iterative tuning, and no hand-written feature code.</li>
+          <li>
+            <strong>Allowed</strong>:
+            <ul>
+              <li>Running the same prompt more than once and submitting the best result;</li>
+              <li>The smallest cleanup needed to run the file, such as removing a Markdown code fence or closing a tag that was cut off.</li>
+            </ul>
+          </li>
+          <li><strong>Proof</strong>: include the <strong>full prompt, the model or tool name, and a screenshot or share link of the generation</strong> that shows it came from a single turn.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="submission">
+        <h2 id="submission">2. The HTML entry and how to submit</h2>
+        <h3>The file</h3>
+        <ul>
+          <li>It must be <strong>one <code>.html</code> file</strong>, with CSS and JavaScript inline. Opening it in a browser runs it. No local build and no <code>npm install</code>.</li>
+          <li>Public CDNs such as Three.js or GSAP are allowed. <strong>Do not link local images or dead image hosts. No malicious scripts and no tracking.</strong></li>
+          <li>It should run smoothly in current desktop browsers, without obvious errors.</li>
+        </ul>
+        <h3>How to submit</h3>
+        <ol>
+          <li><strong>Post a demo</strong>: publish a screen recording on X, Bilibili, Xiaohongshu, or Douyin, <code>@</code> the author, and name the reel you are challenging (for example: <code>Challenge reel 01, Infinite Poolrooms</code>).</li>
+          <li>
+            <strong>Open a pull request</strong>: fork <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a> and submit your single-file <code>.html</code> together with the prompt.
+            <ul>
+              <li><strong>PR title</strong>: <code>[Challenge] 01-Infinite Poolrooms - your ID</code></li>
+              <li><strong>PR body</strong>: the model, the full prompt, a link to the social post (or a screenshot or recording), and your profile link for the credit.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="judging">
+        <h2 id="judging">3. How entries are judged</h2>
+        <p>Four things decide it. The archive author makes the call. A close result can go to a vote in the comments.</p>
+        <ol>
+          <li><strong>Picture</strong>: whether light, material, framing, and atmosphere clearly surpass the current version;</li>
+          <li><strong>Interaction</strong>: whether it feels direct, holds a steady frame rate, and has a detail worth staying for;</li>
+          <li><strong>The prompt</strong>: whether someone else can follow it and reach the same standard;</li>
+          <li><strong>Response</strong>: real comments and engagement on the demo post count.</li>
+        </ol>
+        <p>The decision is posted on the pull request. Nothing is decided off to the side.</p>
+      </section>
+
+      <section aria-labelledby="credit">
+        <h2 id="credit">4. What happens if an entry is accepted</h2>
+        <ul>
+          <li><strong>It goes live</strong>: an accepted entry is merged to the main branch and shown in the archive. <strong>It becomes the featured experience for that reel.</strong> The previous version stays in the repository.</li>
+          <li>
+            <strong>The credit stays</strong>:
+            <ul>
+              <li><strong>On the site</strong>: the reel page keeps your <strong>name</strong>, the <strong>model</strong>, and the <strong>X, GitHub, or homepage link</strong> you choose;</li>
+              <li><strong>In the repository</strong>: your commit remains in the contributor history, and you are listed in the challenge roll on <code>README.md</code>;</li>
+              <li><strong>The license</strong>: accepted work stays under the same free open-source license as the repository. The credit stays with it.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

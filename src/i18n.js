@@ -22,7 +22,7 @@ const dict = {
     copyDialogDescription: 'Enjoying the archive? Give the project a star on GitHub.',
     copyDialogStar: '[ STAR ON GITHUB ]',
     copyDialogChallengeTeaser: 'Can one prompt beat the champ?',
-    copyDialogRules: 'Challenge rules (中文)',
+    copyDialogRules: 'Challenge rules',
     copyDialogAttribution: 'When reposting, you must credit {author} and @mention the author’s account on the platform where you repost.',
     copyDialogSocials: 'Author profiles',
     copyDialogBilibili: 'Bilibili',

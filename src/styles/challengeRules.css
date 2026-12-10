@@ -38,6 +38,10 @@ body {
   font-size: 13px;
 }
 
+.rules-header a + a {
+  margin-left: 16px;
+}
+
 .rules h1 {
   margin: 20px 0 32px;
   font: 600 clamp(30px, 6vw, 54px) / 1.15 var(--serif);

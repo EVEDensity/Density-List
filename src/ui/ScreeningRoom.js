@@ -33,6 +33,10 @@ export class ScreeningRoom {
     this.copyDialog.querySelectorAll('[data-copy-text]').forEach((node) => {
       node.textContent = i18n.t(node.dataset.copyText);
     });
+    const rulesLink = this.copyDialog.querySelector('.copy-dialog-rules a');
+    if (rulesLink) {
+      rulesLink.href = i18n.lang === 'en' ? './challenge-rules.en.html' : './challenge-rules.html';
+    }
     const socialLinks = this.copyDialog.querySelector('[data-copy-label]');
     socialLinks.setAttribute('aria-label', i18n.t(socialLinks.dataset.copyLabel));
     if (this.foldBtn) this.foldBtn.textContent = i18n.t('fold');

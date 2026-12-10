@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         index: fileURLToPath(new URL('./index.html', import.meta.url)),
         challengeRules: fileURLToPath(new URL('./challenge-rules.html', import.meta.url)),
+        challengeRulesEn: fileURLToPath(new URL('./challenge-rules.en.html', import.meta.url)),
       },
     },
   },
