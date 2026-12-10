@@ -17,18 +17,24 @@ The board on the archive updates with each vote. This card shows the champions o
 
 ## Submit a challenge entry
 
-Copy this example into an AI agent that can edit your fork. Replace `octocat`, the credit, and the model name with your own details. For another reel, update both the title and the reel number.
+Copy the whole block to an AI that can edit your fork and open a pull request. Send your page and video with it, and name the work you are challenging. You do not fill in the folder or the JSON.
 
 ```text
-I’m challenging reel 02, Blackglass Sound. Use reels/02/prompt.txt as a reference and make an original interactive scene in this single turn.
-My GitHub ID is octocat, my display name and credit are Octocat, and my model is “Actual model name”.
-Create these three files under challenges/02/octocat-v1/.
-- experience.html — A standalone scene with inline CSS and JavaScript that opens directly in a browser.
-- prompt.txt — The complete text of this prompt as I sent it.
-- entry.json — Use {"author":{"name":"Octocat","credit":"Octocat","profiles":{"github":"https://github.com/octocat"}},"model":"Actual model name"}.
+Submit a challenge to Density-List for me. Edit my fork and open the pull request yourself. Do not stop at instructions.
+
+Look at the HTML and video I gave you, and at the work I want to challenge. Match it to a tape under reels/, then put this version in challenges/<reel>/<my GitHub ID>-v1/. If that folder already exists, use the next version number.
+
+Write these yourself. Do not leave a template for me to fill in:
+- experience.html — one file, CSS and JS inline, opened directly in a browser.
+- prompt.txt — the full prompt that generated this work.
+- entry.json — my name, credit, model, and GitHub profile.
 If you include video.mp4 or video.webm, entry.json must include notes. Each note has t in seconds, plus slug and text in both Chinese and English, timed to the actual cuts. Without notes, that version’s screening panel shows no timeline.
-For real-time 3D, WebGL 2 is sufficient. If you use WebGPU, fall back to WebGL 2 when startup fails, preserving the same scene, key effects, and controls.
-Keep all changes inside this new version folder. Report the files you created.
+For real-time 3D, WebGL 2 is enough. If you use WebGPU, fall back to WebGL 2 for the same scene when startup fails.
+Keep every change inside this new version folder.
+
+Before writing entry.json, ask me whether to add X, Bilibili, Douyin, or Xiaohongshu besides GitHub. If I say no, keep only the GitHub URL.
+
+Then open the pull request and tell me the link and the folder you used.
 ```
 
 Open a pull request with your single-turn proof and a demo. For real-time 3D, include a WebGL 2 test as well. Merging adds the entry to the archive. Votes and the maintainer’s selection determine the default version. [Full submission guide](challenges/README.md) · [Example pull request](https://github.com/EVEDensity/Density-List/pull/5)

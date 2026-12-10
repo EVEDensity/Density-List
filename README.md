@@ -17,18 +17,24 @@
 
 ## 踢馆投稿
 
-把下面的示例复制给能读写你 Fork 仓库的 AI。发送前，把 `octocat`、署名和模型替换成你的资料。挑战其他磁带时，把作品名和编号一起换掉。
+把下面整段复制给能改你的 Fork、并能打开 Pull Request 的 AI。连同你的网页和视频一起发，并说明要挑战哪一卷。文件夹和 JSON 不用自己填。
 
 ```text
-我要挑战 02 号《黑玻璃湾》。参考 reels/02/prompt.txt，用这一轮完成一个原创的交互场景。
-GitHub ID 是 octocat，展示名和署名都是 Octocat，所用模型填「实际模型名称」。
-请在 challenges/02/octocat-v1/ 创建以下三个文件。
+请帮我向 Density-List 提交踢馆，并直接在我的 Fork 上改文件、打开 Pull Request。不要只给我步骤。
+
+先看我给你的 HTML、视频，以及我要挑战的作品。对照仓库 reels/ 里的磁带，选定编号，把这一版放到 challenges/<编号>/<我的 GitHub ID>-v1/。这个目录已经有投稿时，版本号往后加。
+
+下面这些由你写好，不要把模板留给我填：
 - experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。
-- prompt.txt · 完整保存我刚发给你的这条提示词。
-- entry.json · 使用 {"author":{"name":"Octocat","credit":"Octocat","profiles":{"github":"https://github.com/octocat"}},"model":"实际模型名称"}。
+- prompt.txt · 完整保存我用来生成这个作品的提示词。
+- entry.json · 按我的名字、署名、模型和 GitHub 主页填写。
 如果附带 video.mp4 或 video.webm，entry.json 必须写 notes。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文，时间对着成片切点。没有 notes，这一版的放映面板不会显示分段注记。
 实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
-本次改动限定在这个新版本目录内。完成后告诉我生成了哪些文件。
+本次改动限定在这个新版本目录内。
+
+写 entry.json 之前先问我：除了 GitHub，要不要加上 X、哔哩哔哩、抖音或小红书。我说没有，就只保留 GitHub 地址。
+
+完成后打开 PR，告诉我链接，以及文件放在了哪个文件夹。
 ```
 
 提交后，PR 里附上单轮生成凭证和演示。实时 3D 作品再附 WebGL 2 实测。合并后作品会被收录，默认展示由投票和维护者设置决定。 [完整投稿指南](challenges/README.md) · [真实投稿示例](https://github.com/EVEDensity/Density-List/pull/5)
