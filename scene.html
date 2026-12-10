@@ -44,7 +44,11 @@
       text-transform: none;
     }
     #scene-compat-dialog::backdrop { background: rgb(8 9 9 / .64); }
-    #scene-compat-dialog form { padding: 20px 22px 22px; }
+    #scene-compat-dialog form {
+      max-height: min(72dvh, 680px);
+      padding: 20px 22px 22px;
+      overflow: auto;
+    }
     #scene-compat-dialog header {
       display: flex;
       align-items: flex-start;
@@ -125,8 +129,13 @@
         <li data-scene-text="sceneCompatStep1"></li>
         <li data-scene-text="sceneCompatStep2"></li>
         <li data-scene-text="sceneCompatStep3"></li>
-        <li data-scene-text="sceneCompatStep4"></li>
       </ol>
+      <h3 data-scene-text="sceneCompatFirefoxTitle"></h3>
+      <p data-scene-text="sceneCompatFirefox"></p>
+      <h3 data-scene-text="sceneCompatSafariTitle"></h3>
+      <p data-scene-text="sceneCompatSafari"></p>
+      <h3 data-scene-text="sceneCompatContextTitle"></h3>
+      <p data-scene-text="sceneCompatContext"></p>
       <h3 data-scene-text="sceneCompatBuild"></h3>
       <p data-scene-text="sceneCompatBuildText"></p>
       <p class="scene-compat-links">
