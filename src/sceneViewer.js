@@ -46,9 +46,26 @@ if (reel?.experienceUrl) {
     frame.hidden = false;
     url.searchParams.set('version', entry.version);
     history.replaceState(null, '', url);
-    renderVersions(document.querySelector('header'), sceneReel, entry.version, show, returnStatus);
+    renderVersions(document.querySelector('.work-versions'), sceneReel, entry.version, show, returnStatus);
   }
+  const compat = document.getElementById('scene-compat');
+  const compatDialog = document.getElementById('scene-compat-dialog');
+  function applySceneHelp() {
+    document.querySelectorAll('[data-scene-text]').forEach((node) => {
+      node.textContent = i18n.t(node.dataset.sceneText);
+    });
+    compat.setAttribute('aria-label', i18n.t('sceneCompatTitle'));
+  }
+  applySceneHelp();
+  i18n.on(applySceneHelp);
+  compat.addEventListener('click', () => compatDialog.showModal());
+  compatDialog.addEventListener('click', (event) => {
+    if (event.target === compatDialog) compatDialog.close();
+  });
+
   const requested = versions.find(item => item.version === url.searchParams.get('version'));
   if (requested) show(requested, returnVote?.status);
   else winningVersion(sceneReel).then(show);
+} else {
+  document.getElementById('scene-compat').hidden = true;
 }

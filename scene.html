@@ -6,7 +6,89 @@
   <title>Density-List</title>
   <style>
     body { height: 100dvh; display: flex; flex-direction: column; }
-    header.work-versions { padding: .5rem 1rem; margin: 0; max-height: 30vh; overflow: auto; }
+    header.scene-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0;
+      padding: .5rem 1rem;
+      max-height: 30vh;
+    }
+    header.scene-bar .work-versions { flex: 1; min-width: 0; margin: 0; max-height: 30vh; overflow: auto; }
+    .scene-compat {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ivory);
+      background: transparent;
+      font: 600 16px/1 var(--serif);
+      cursor: pointer;
+    }
+    .scene-compat:hover { background: rgb(234 232 227 / .07); }
+    #scene-compat-dialog {
+      width: min(36rem, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      border: 1px solid var(--line);
+      background: rgb(11 11 12 / .96);
+      color: var(--ivory);
+      letter-spacing: normal;
+      text-transform: none;
+      user-select: text;
+    }
+    #scene-compat-dialog :is(h2, h3, p, li, a, button) {
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    #scene-compat-dialog::backdrop { background: rgb(8 9 9 / .64); }
+    #scene-compat-dialog form { padding: 20px 22px 22px; }
+    #scene-compat-dialog header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #scene-compat-dialog h2 {
+      margin: 0;
+      font: 600 28px/1.2 var(--serif);
+    }
+    #scene-compat-dialog h3 {
+      margin: 18px 0 8px;
+      color: #aaa69e;
+      font: 400 12px/1.4 var(--mono);
+      letter-spacing: .08em;
+    }
+    #scene-compat-dialog header + p { margin-top: 12px; }
+    #scene-compat-dialog p,
+    #scene-compat-dialog li {
+      margin: 0;
+      color: #c2beb7;
+      font: 15px/1.6 system-ui, sans-serif;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    #scene-compat-dialog ol { margin: 0; padding-left: 1.2rem; }
+    #scene-compat-dialog li + li { margin-top: 6px; }
+    #scene-compat-dialog .scene-compat-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    #scene-compat-dialog .scene-compat-links a {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    #scene-compat-dialog .scene-compat-links a:hover { background: rgb(234 232 227 / .07); }
+    #scene-compat-dialog .scene-compat-close {
+      flex: none;
+      border: 0;
+      background: transparent;
+      color: #aaa69e;
+      font: 12px/1 var(--mono);
+      cursor: pointer;
+    }
+    #scene-compat-dialog .scene-compat-close:hover { color: var(--ivory); }
     iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
     .scene-home { align-self: start; padding: 1rem; }
     .scene-recovery {
@@ -27,7 +109,32 @@
   </style>
 </head>
 <body>
-  <header class="work-versions"></header>
+  <header class="scene-bar">
+    <div class="work-versions"></div>
+    <button type="button" class="scene-compat" id="scene-compat" aria-haspopup="dialog" aria-controls="scene-compat-dialog">?</button>
+  </header>
+  <dialog id="scene-compat-dialog" aria-labelledby="scene-compat-title">
+    <form method="dialog">
+      <header>
+        <h2 id="scene-compat-title" data-scene-text="sceneCompatTitle"></h2>
+        <button type="submit" class="scene-compat-close" data-scene-text="close"></button>
+      </header>
+      <p data-scene-text="sceneCompatLead"></p>
+      <h3 data-scene-text="sceneCompatView"></h3>
+      <ol>
+        <li data-scene-text="sceneCompatStep1"></li>
+        <li data-scene-text="sceneCompatStep2"></li>
+        <li data-scene-text="sceneCompatStep3"></li>
+        <li data-scene-text="sceneCompatStep4"></li>
+      </ol>
+      <h3 data-scene-text="sceneCompatBuild"></h3>
+      <p data-scene-text="sceneCompatBuildText"></p>
+      <p class="scene-compat-links">
+        <a data-scene-text="sceneCompatGuide" href="https://github.com/EVEDensity/Density-List/blob/main/challenges/README.md#%E5%AE%9E%E6%97%B6-3d-%E5%9C%BA%E6%99%AF%E7%9A%84%E5%85%BC%E5%AE%B9%E7%94%BB%E8%B4%A8" target="_blank" rel="noopener noreferrer"></a>
+        <a data-scene-text="sceneCompatReference" href="https://github.com/EVEDensity/Density-List/blob/main/reels/02/experience.html" target="_blank" rel="noopener noreferrer"></a>
+      </p>
+    </form>
+  </dialog>
   <iframe allowfullscreen sandbox="allow-scripts allow-pointer-lock" hidden></iframe>
   <main class="scene-recovery" aria-labelledby="scene-recovery-title" hidden>
     <div>
