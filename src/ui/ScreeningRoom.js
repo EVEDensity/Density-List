@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { renderVersions } from './versionPicker.js';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 import { i18n, titleOf, localized, metaLabel } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
@@ -76,6 +77,7 @@ export class ScreeningRoom {
       </div>
       <div class="script-body">
         <h1 class="script-title" id="slate-title"></h1>
+        <div class="work-versions"></div>
         <dl class="meta-grid" id="slate-meta"></dl>
         <details class="source-prompt" id="source-prompt" hidden>
           <summary></summary>
@@ -154,6 +156,7 @@ export class ScreeningRoom {
   }
 
   open(entry) {
+    this.versions = entry.versions;
     this.entry = entry;
     this.sourceDetails.open = false;
     if (entry.promptUrl) this.loadSource(entry.promptUrl).catch(() => {});
@@ -272,6 +275,12 @@ export class ScreeningRoom {
   }
 
   render(entry) {
+    renderVersions(this.root.querySelector('.work-versions'), this.versions, entry.version, version => {
+      this.entry = version;
+      this.currentPrompt = -1;
+      this.render(version);
+      this.update(this.lastTime || 0);
+    });
     this.idEl.textContent = entry.id;
     this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();
@@ -301,7 +310,9 @@ export class ScreeningRoom {
 
     this.sourceDetails.hidden = !entry.promptUrl;
     this.experienceLink.hidden = !entry.experienceUrl;
-    if (entry.experienceUrl) this.experienceLink.href = entry.experienceUrl;
+    if (entry.experienceUrl) this.experienceLink.href = this.versions.length > 1
+      ? `./scene.html?reel=${entry.id}&version=${encodeURIComponent(entry.version)}`
+      : entry.experienceUrl;
     else this.experienceLink.removeAttribute('href');
     this.timeline.hidden = entry.notes.length === 0;
     this.copyBtn.hidden = !entry.promptUrl && entry.notes.length === 0;

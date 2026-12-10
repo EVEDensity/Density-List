@@ -52,21 +52,34 @@ for (const [path, manifest] of Object.entries(manifests)) {
   if (!match) continue;
   const [, id] = match;
   const folder = path.slice(0, -'reel.json'.length);
-  const version = selections[`${folder}featured.json`]?.version;
-  const submission = `../../challenges/${id}/${version}/`;
-  const featured = version && version !== 'original' ? submissions[`${submission}entry.json`] : null;
-  if (version && version !== 'original' && !featured) throw new Error(`Missing submission: ${id}/${version}`);
-  reels.set(id, {
+  const original = {
+    version: 'original',
     id,
     published: manifest.published === true,
     title: manifest.title,
-    author: featured ? featured.author : manifest.author,
-    metadata: featured ? { ...manifest.metadata, model: featured.model } : manifest.metadata,
+    author: manifest.author,
+    metadata: manifest.metadata,
     notes: [...(manifest.notes ?? [])].sort((a, b) => a.t - b.t),
     videoUrl: videos[`${folder}video.mp4`] ?? videos[`${folder}video.webm`],
-    promptUrl: featured ? submissionFiles[`${submission}prompt.txt`] : sourcePrompts[`${folder}prompt.txt`],
-    experienceUrl: featured ? submissionFiles[`${submission}experience.html`] : experiences[`${folder}experience.html`],
-  });
+    promptUrl: sourcePrompts[`${folder}prompt.txt`],
+    experienceUrl: experiences[`${folder}experience.html`],
+  };
+  const versions = [original];
+  const prefix = `../../challenges/${id}/`;
+  for (const [file, submission] of Object.entries(submissions)) {
+    if (!file.startsWith(prefix)) continue;
+    const directory = file.slice(0, -'entry.json'.length);
+    const version = directory.slice(prefix.length, -1);
+    const promptUrl = submissionFiles[directory + 'prompt.txt'];
+    const experienceUrl = submissionFiles[directory + 'experience.html'];
+    if (version === 'original' || !promptUrl || !experienceUrl) continue;
+    versions.push({ ...original, version, author: submission.author,
+      metadata: { ...original.metadata, model: submission.model }, promptUrl, experienceUrl });
+  }
+  const selected = selections[folder + 'featured.json']?.version ?? 'original';
+  const featured = versions.find(item => item.version === selected);
+  if (!featured) throw new Error(`Missing submission: ${id}/${selected}`);
+  reels.set(id, { ...featured, versions });
 }
 
 const ids = new Set(Array.from({ length: RESERVED_SLOTS }, (_, index) => pad(index + 1)));

@@ -1,5 +1,7 @@
 const dict = {
   en: {
+    workVersion: 'Version',
+    originalVersion: 'Original',
     stamp: 'BROADCAST_ARCHIVE',
     docTitle: 'Broadcast Archive',
     soundOn: '[ SOUND: ON ]',
@@ -61,6 +63,8 @@ const dict = {
     },
   },
   zh: {
+    workVersion: '作品版本',
+    originalVersion: '原版',
     stamp: '广播档案',
     docTitle: '广播档案',
     soundOn: '[ 声音: 开 ]',

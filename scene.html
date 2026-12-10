@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Density-List</title>
+  <style>
+    body { margin: 0; height: 100dvh; background: #101011; color: #eae8e3; display: flex; flex-direction: column; }
+    header.work-versions { padding: .5rem 1rem; margin: 0; max-height: 30vh; overflow: auto; }
+    iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
+    a { color: inherit; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="work-versions"></header>
+  <iframe allowfullscreen hidden></iframe>
+  <a href="./">Density-List</a>
+  <script type="module" src="./src/sceneViewer.js"></script>
+</body>
+</html>
