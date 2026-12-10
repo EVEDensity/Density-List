@@ -1,0 +1,14 @@
+{
+  "name": "density-list-voting",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ARCHIVE_ORIGIN": "https://evedensity.github.io",
+    "ARCHIVE_PATH": "/Density-List/"
+  },
+  "durable_objects": {
+    "bindings": [{"name":"VOTES","class_name":"VoteStore"}]
+  },
+  "migrations": [{"tag":"v1","new_sqlite_classes":["VoteStore"]}]
+}

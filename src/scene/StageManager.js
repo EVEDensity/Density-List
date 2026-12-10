@@ -692,8 +692,14 @@ export class StageManager {
     this.mode = 'screening';
     document.body.dataset.mode = 'screening';
     this.setSlateFolded(this.viewport.compact);
-    this.onScreening?.(this.activeEntry);
+    this.activeEntry = this.onScreening?.(this.activeEntry) ?? this.activeEntry;
     this.display.start(this.activeEntry);
+  }
+
+  setScreeningVersion(entry) {
+    if (this.mode !== 'screening' || this.activeEntry.id !== entry.id) return;
+    this.activeEntry = entry;
+    this.display.showVersion(entry);
   }
 
   eject() {

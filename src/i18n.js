@@ -63,7 +63,7 @@ const dict = {
     },
   },
   zh: {
-    workVersion: '作品版本',
+    workVersion: '场景版本',
     originalVersion: '原版',
     stamp: '广播档案',
     docTitle: '广播档案',

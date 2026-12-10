@@ -3,7 +3,7 @@ const RESERVED_SLOTS = 30;
 const manifests = import.meta.glob('../../reels/*/reel.json', { eager: true, import: 'default' });
 const selections = import.meta.glob('../../reels/*/featured.json', { eager: true, import: 'default' });
 const submissions = import.meta.glob('../../challenges/*/*/entry.json', { eager: true, import: 'default' });
-const submissionFiles = import.meta.glob('../../challenges/*/*/{experience.html,prompt.txt}', {
+const submissionFiles = import.meta.glob('../../challenges/*/*/{experience.html,prompt.txt,video.mp4,video.webm}', {
   eager: true, import: 'default', query: '?url&no-inline',
 });
 const videos = import.meta.glob('../../reels/*/video.{mp4,webm}', {
@@ -73,8 +73,18 @@ for (const [path, manifest] of Object.entries(manifests)) {
     const promptUrl = submissionFiles[directory + 'prompt.txt'];
     const experienceUrl = submissionFiles[directory + 'experience.html'];
     if (version === 'original' || !promptUrl || !experienceUrl) continue;
-    versions.push({ ...original, version, author: submission.author,
-      metadata: { ...original.metadata, model: submission.model }, promptUrl, experienceUrl });
+    const videoUrl = submissionFiles[directory + 'video.mp4'] ?? submissionFiles[directory + 'video.webm'];
+    versions.push({
+      ...original,
+      version,
+      displayName: submission.displayName,
+      author: submission.author,
+      metadata: { ...(videoUrl ? {} : original.metadata), ...submission.metadata, model: submission.model },
+      notes: videoUrl ? (submission.notes ?? []) : original.notes,
+      videoUrl: videoUrl ?? original.videoUrl,
+      promptUrl,
+      experienceUrl,
+    });
   }
   const selected = selections[folder + 'featured.json']?.version ?? 'original';
   const featured = versions.find(item => item.version === selected);

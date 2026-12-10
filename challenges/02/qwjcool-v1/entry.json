@@ -1,9 +1,4 @@
 {
-  "published": true,
-  "title": {
-    "en": "Storm Lighthouse",
-    "zh": "风暴灯塔"
-  },
   "author": {
     "name": "qwjcool",
     "credit": "qwjcool",
@@ -22,6 +17,10 @@
     "model": "Gemini Neo",
     "harness": "pi"
   },
-  "notes": [
-  ]
+  "notes": [],
+  "displayName": {
+    "en": "Storm Lighthouse",
+    "zh": "风暴灯塔"
+  },
+  "model": "Gemini Neo"
 }

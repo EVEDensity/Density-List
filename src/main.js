@@ -3,10 +3,12 @@ import { StageManager } from './scene/StageManager.js';
 import { ArchiveIndex } from './ui/ArchiveIndex.js';
 import { bindLeaderboard } from './ui/ChallengeLeaderboard.js';
 import { ScreeningRoom } from './ui/ScreeningRoom.js';
+import { takeVoteReturn } from './ui/versionPicker.js';
 import { bindLocalPreview } from './ui/localPreview.js';
 import { i18n, titleOf } from './i18n.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let returnVote = takeVoteReturn();
 const totalLabel = archive.every((entry) => entry.published) ? pad(archive.length) : UNKNOWN_REEL;
 const stampReel = document.getElementById('stamp-reel');
 const focusCurrent = document.getElementById('focus-current');
@@ -39,6 +41,7 @@ const room = new ScreeningRoom({
   },
   onSeek: (time) => stage.seek(time),
   onPlaybackToggle: () => stage.togglePlayback(),
+  onVersion: entry => stage.setScreeningVersion(entry),
   onFold: (folded) => stage.setSlateFolded(folded),
 });
 
@@ -52,7 +55,10 @@ const stage = new StageManager({
   reduced,
   onScreening(entry) {
     index.close();
-    room.open(entry);
+    const resume = returnVote?.reel === entry.id ? returnVote : undefined;
+    if (resume) returnVote = undefined;
+    room.open(entry, resume);
+    return room.entry;
   },
   onEjected: () => room.close(),
   onFrame(state) {
@@ -113,7 +119,7 @@ langSwitch.addEventListener('click', (event) => {
 introPlay.addEventListener('click', () => stage.insert(stage.getFocus()));
 
 window.addEventListener('keydown', (event) => {
-  if (room.copyDialog.open || leaderboard.isOpen) return;
+  if (document.querySelector('dialog[open]') || leaderboard.isOpen) return;
   if (event.key === 'Escape') {
     if (index.isOpen) index.close();
     else stage.eject();
@@ -129,4 +135,7 @@ document.getElementById('focus-total').textContent = totalLabel;
 stampReel.textContent = `${reelNumber(archive[0])}/${totalLabel}`;
 i18n.on(applyLanguage);
 applyLanguage();
-stage.start();
+stage.start().then(() => {
+  const index = archive.findIndex(entry => entry.published && entry.id === returnVote?.reel);
+  if (index !== -1) stage.insert(index);
+});

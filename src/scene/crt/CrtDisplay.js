@@ -64,6 +64,12 @@ export class CrtDisplay {
     this.replaceMedia();
   }
 
+  showVersion(entry) {
+    const changed = !this.localUrl && this.entry?.videoUrl !== entry.videoUrl;
+    this.entry = entry;
+    if (changed) this.reload();
+  }
+
   stop() {
     this.stopMedia();
     this.powerOff();

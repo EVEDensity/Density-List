@@ -1,16 +1,17 @@
 import gsap from 'gsap';
-import { renderVersions } from './versionPicker.js';
+import { renderVersions, winningVersion } from './versionPicker.js';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 import { i18n, titleOf, localized, metaLabel } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
 
 export class ScreeningRoom {
-  constructor({ reduced = false, onEject, onSeek, onFold, onPlaybackToggle } = {}) {
+  constructor({ reduced = false, onEject, onSeek, onFold, onPlaybackToggle, onVersion } = {}) {
     this.reduced = reduced;
     this.onEject = onEject;
     this.onSeek = onSeek;
     this.onFold = onFold;
     this.onPlaybackToggle = onPlaybackToggle;
+    this.onVersion = onVersion;
     this.folded = false;
     this.entry = null;
     this.openState = false;
@@ -77,8 +78,10 @@ export class ScreeningRoom {
       </div>
       <div class="script-body">
         <h1 class="script-title" id="slate-title"></h1>
-        <div class="work-versions"></div>
-        <dl class="meta-grid" id="slate-meta"></dl>
+        <div class="reel-details">
+          <div class="work-versions"></div>
+          <dl class="meta-grid" id="slate-meta"></dl>
+        </div>
         <details class="source-prompt" id="source-prompt" hidden>
           <summary></summary>
           <pre></pre>
@@ -155,16 +158,26 @@ export class ScreeningRoom {
     return root;
   }
 
-  open(entry) {
+  open(entry, returnVote) {
     this.versions = entry.versions;
-    this.entry = entry;
+    this.entry = this.versions.find(version => version.version === returnVote?.version) ?? entry;
+    this.returnStatus = returnVote?.status;
+    const opening = this.opening = Symbol();
+    if (!returnVote) winningVersion(entry).then(winner => {
+      if (!this.openState || this.opening !== opening || this.entry !== entry || winner === entry) return;
+      this.entry = winner;
+      this.onVersion?.(winner);
+      this.currentPrompt = -1;
+      this.render(winner);
+      this.update(this.lastTime || 0);
+    });
     this.sourceDetails.open = false;
-    if (entry.promptUrl) this.loadSource(entry.promptUrl).catch(() => {});
+    if (this.entry.promptUrl) this.loadSource(this.entry.promptUrl).catch(() => {});
     this.currentPrompt = -1;
     const compact = this.compactQuery.matches;
     this.folded = compact;
     this.dock.hidden = !compact;
-    this.render(entry);
+    this.render(this.entry);
     this.openState = true;
     gsap.killTweensOf(this.root);
     this.setSlateShown(!compact);
@@ -275,12 +288,15 @@ export class ScreeningRoom {
   }
 
   render(entry) {
+    const returnStatus = this.returnStatus;
+    this.returnStatus = undefined;
     renderVersions(this.root.querySelector('.work-versions'), this.versions, entry.version, version => {
       this.entry = version;
+      this.onVersion?.(version);
       this.currentPrompt = -1;
       this.render(version);
       this.update(this.lastTime || 0);
-    });
+    }, returnStatus);
     this.idEl.textContent = entry.id;
     this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();
