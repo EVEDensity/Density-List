@@ -39,14 +39,15 @@ export function createVoteOAuth(env, { save, take }, request = requestProvider) 
     ? Boolean(apps.github.clientId && apps.github.secret)
     : provider === 'x' && Boolean(apps.x.clientId);
 
-  function start(provider, url) {
+  function start(provider, url, handoff) {
     const reel = url.searchParams.get('reel') || '';
     const version = url.searchParams.get('version') || '';
     if (!enabled(provider) || !/^(0[1-9]|[1-9]\d+)$/.test(reel) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(version)) return;
     const state = randomBytes(24).toString('hex');
     const verifier = randomBytes(32).toString('base64url');
     const scene = url.searchParams.get('scene') === '1';
-    const returnTo = new URL(scene ? 'scene.html' : './', new URL(env.ARCHIVE_PATH, url.origin));
+    const returnOrigin = handoff ? env.ARCHIVE_ORIGIN : url.origin;
+    const returnTo = new URL(scene ? 'scene.html' : './', new URL(env.ARCHIVE_PATH, returnOrigin));
     if (scene) {
       returnTo.searchParams.set('reel', reel);
       returnTo.searchParams.set('version', version);
@@ -54,7 +55,7 @@ export function createVoteOAuth(env, { save, take }, request = requestProvider) 
     returnTo.searchParams.set('voteReel', reel);
     returnTo.searchParams.set('voteVersion', version);
     const redirectUri = url.origin + '/api/votes/callback/' + provider;
-    save(state, { provider, verifier, returnTo: returnTo.href, redirectUri, expires: Date.now() + 600000 });
+    save(state, { provider, verifier, handoff, returnTo: returnTo.href, redirectUri, expires: Date.now() + 600000 });
     const authorization = new URL(endpoints[provider].authorization);
     authorization.search = new URLSearchParams({
       response_type: 'code', client_id: apps[provider].clientId, redirect_uri: redirectUri,
@@ -92,7 +93,7 @@ export function createVoteOAuth(env, { save, take }, request = requestProvider) 
         throw new Error('Missing account ID');
       }
       returnTo.searchParams.set('voteAuth', 'ok');
-      return { account: (provider === 'github' ? 'gh:' : 'x:') + id, returnTo };
+      return { account: (provider === 'github' ? 'gh:' : 'x:') + id, returnTo, handoff: attempt.handoff };
     } catch {
       returnTo.searchParams.set('voteAuth', 'error');
       return { returnTo };

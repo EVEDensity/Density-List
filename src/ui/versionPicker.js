@@ -1,7 +1,9 @@
 import { i18n, localized } from '../i18n.js';
 import { publicUrl } from '../publicUrl.js';
+import { voteApi, openAuthorization, votingAvailable } from './voteApi.js';
 import '../styles/versions.css';
 
+export { takeVoteReturn } from './voteApi.js';
 const tr = (zh,en) => i18n.lang === 'zh' ? zh : en;
 const nameOf = entry => entry.version === 'original' ? i18n.t('originalVersion') : localized(entry.displayName) || entry.version;
 function el(tag, cls, text) {
@@ -10,38 +12,16 @@ function el(tag, cls, text) {
   if (text) node.textContent=text;
   return node;
 }
-async function api(path, method='GET'){
-  const r=await fetch('/api/votes'+path,{method,cache:'no-store',signal:AbortSignal.timeout(17000)});
-  if (!r.headers.get('Content-Type')?.includes('application/json')) throw Error(tr('当前站点未开启投票','Voting is unavailable'));
-  const state=await r.json();
-  if (!r.ok) throw Error(state.error);
-  return state;
-}
 function ranked(versions,counts) {
   return [...versions].sort((a,b)=>(counts[b.version]||0)-(counts[a.version]||0));
 }
 export async function winningVersion(reel) {
-  if (reel.versions.length<2 || !onVotingHost()) return reel;
+  if (reel.versions.length<2 || !votingAvailable) return reel;
   try {
-    const {counts}=await api('/?reel='+reel.id);
+    const {counts}=await voteApi('?reel='+reel.id);
     const [top]=ranked(reel.versions,counts);
     return (counts[top.version]||0)>(counts[reel.version]||0) ? top : reel;
   } catch { return reel; }
-}
-function onVotingHost() {
-  return location.hostname !== 'evedensity.github.io';
-}
-export function takeVoteReturn() {
-  const url = new URL(location.href);
-  if (!url.searchParams.has('voteAuth')) return;
-  const vote = {
-    reel: url.searchParams.get('voteReel'),
-    version: url.searchParams.get('voteVersion'),
-    status: url.searchParams.get('voteAuth'),
-  };
-  for (const key of ['voteReel','voteVersion','voteAuth']) url.searchParams.delete(key);
-  history.replaceState(history.state, '', url);
-  return vote;
 }
 export function renderVersions(container, versions, current, select, returnStatus) {
   const label = el('span','version-label',i18n.t('workVersion'));
@@ -60,7 +40,7 @@ export function renderVersions(container, versions, current, select, returnStatu
   if(returnStatus)openSlip(trigger,versions,current,select,returnStatus);
 }
 function openSlip(trigger,versions,current,select,returnStatus) {
-  const id=versions[0].id, endpoint='/?reel='+id;
+  const id=versions[0].id, endpoint='?reel='+id;
   const dialog=el('dialog','vote-slip');
   const machine=el('div','slip-machine');
   machine.append(el('span','','DENSITY  /  REEL '+id));
@@ -114,11 +94,11 @@ function openSlip(trigger,versions,current,select,returnStatus) {
       if(v.version===current) choose.append(el('small','',tr('当前','Viewing')));
       details.append(el('span','',author.name+' · '+(v.metadata?.model||'—')));
       const votes=el('div','slip-count');
-      votes.append(el('b','',String(state.counts[v.version]??0)),el('span','',tr(' 票',' votes')));
+      votes.append(el('b','',String(state.counts[v.version]??'—')),el('span','',tr(' 票',' votes')));
       if(state.authenticated){
         const voted=state.mine===v.version;
         action(votes,voted?tr('已投','Voted'):state.mine?tr('改投','Change vote'):tr('投票','Vote'),async()=>{
-          state=await api(endpoint+'&version='+encodeURIComponent(v.version),'POST');draw();
+          state=await voteApi(endpoint+'&version='+encodeURIComponent(v.version),'POST');draw();
         }).disabled=voted;
       }
       row.append(avatar,details,votes);list.append(row);
@@ -141,13 +121,8 @@ function openSlip(trigger,versions,current,select,returnStatus) {
     if(busy)return;
     busy=true;
     status.textContent=tr('正在打开授权页面…','Opening authorization…');
-    const params = new URLSearchParams({
-      reel:id, version:current,
-      scene:location.pathname.endsWith('/scene.html') ? '1' : '0',
-    });
     try {
-      const target=await api('/authorize/'+provider+'?'+params,'POST');
-      location.assign(target.url);
+      await openAuthorization(provider,id,current);
     } catch(error) {
       busy=false;
       draw();
@@ -155,22 +130,11 @@ function openSlip(trigger,versions,current,select,returnStatus) {
     }
   }
   draw();
-  if (!onVotingHost()) {
-    const votingUrl = import.meta.env.VITE_VOTING_URL;
-    if (votingUrl) {
-      const target = new URL(votingUrl);
-      if (target.protocol !== 'https:') return;
-      target.search = new URLSearchParams({voteReel:id,voteVersion:current,voteAuth:'open'});
-      const link = el('a','slip-sign-in',tr('前往投票','Open voting'));
-      link.href = target.href;
-      auth.append(link);
-    }
-    return;
-  }
-  api(endpoint).then(data=>{
+  if (!votingAvailable) return;
+  voteApi(endpoint).then(data=>{
     state=data;draw();
     if(returnStatus==='ok' && state.authenticated)status.textContent=tr('已登录，可以投票','Signed in. You can vote now.');
     if(returnStatus==='cancel')status.textContent=tr('授权已取消','Authorization canceled');
-    if(returnStatus==='error')status.textContent=tr('授权未完成，请重试登录','Authorization failed. Please sign in again.');
+    if(returnStatus==='error' || data.exchangeFailed)status.textContent=tr('授权未完成，请重试登录','Authorization failed. Please sign in again.');
   }).catch(e=>{status.textContent=e.message;});
 }
