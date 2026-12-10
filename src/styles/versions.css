@@ -24,30 +24,39 @@
   text-align: left;
   text-transform: none;
   cursor: pointer;
-  transition: none;
+  transition: background-color .45s ease, color .45s ease;
 }
 .slip-trigger::before {
   content: '';
   width: 7px;
   align-self: stretch;
   background: #c45c45;
+  transition: background-color .45s ease;
 }
 .slip-trigger.is-static { cursor: default; }
 .slip-trigger:not(.is-static):hover,
 .slip-trigger:not(.is-static):focus-visible {
-  color: #9c341f;
-  background: #fffaf3;
+  color: #f6efe6;
+  background: #c45c45;
   outline: none;
-  transition: none;
+}
+.slip-trigger:not(.is-static):hover::before,
+.slip-trigger:not(.is-static):focus-visible::before {
+  background: #f6efe6;
 }
 .version-reel {
   color: #9c341f;
   font-weight: 650;
   letter-spacing: 0.04em;
+  transition: color .45s ease;
+}
+.slip-trigger:not(.is-static):hover .version-reel,
+.slip-trigger:not(.is-static):focus-visible .version-reel {
+  color: #f6efe6;
 }
 .slip-trigger .version-name {
   overflow-wrap: anywhere;
-  transition: none;
+  transition: color .45s ease;
 }
 .vote-slip {
   width: min(420px, calc(100vw - 36px)); padding: 0; border: 0;
@@ -104,5 +113,8 @@
 .slip-auth .slip-sign-in { color: #f6f0e1; background: #363630; border-color: #363630; text-decoration:none; }
 .slip-auth .slip-sign-in:hover { background: #49453a; }
 .slip-code { color:#272721; font-size: 14px; letter-spacing: .06em; white-space: nowrap; }
-@media (prefers-reduced-motion:reduce) { .vote-slip,.vote-slip::backdrop { animation:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .vote-slip,.vote-slip::backdrop { animation:none; }
+  .slip-trigger,.slip-trigger::before,.version-reel,.slip-trigger .version-name { transition: none; }
+}
 .reel-details .meta-grid dd { min-width: 0; overflow-wrap: anywhere; }
