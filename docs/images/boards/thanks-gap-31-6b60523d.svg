@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 124" width="10" height="124" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 310 124" width="310" height="124" role="img">
 <style>
 @keyframes sweep{0%,12%{transform:scaleX(0)}34%,76%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 .sweep{transform-box:fill-box;transform-origin:left center;animation:sweep 7s cubic-bezier(.6,0,.2,1) infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 </style>
-<defs><clipPath id="slice"><rect width="10" height="124"/></clipPath></defs>
+<defs><clipPath id="slice"><rect width="310" height="124"/></clipPath></defs>
 <g clip-path="url(#slice)">
-<rect width="10" height="124" fill="#F6EFE6"/>
+<rect width="310" height="124" fill="#F6EFE6"/>
 
 </g>
 </svg>

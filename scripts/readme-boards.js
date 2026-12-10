@@ -144,7 +144,7 @@ const iconDir = new URL('./board-icons/', import.meta.url);
 const iconMarks = new Map();
 const rowHeight = 124;
 const identityPct = 40;
-const iconPct = 8;
+const iconPct = 5;
 const countPct = 18;
 
 async function iconMark(name) {
@@ -218,7 +218,9 @@ async function paintThanks(lang, title, aside, people, countOf) {
     for (const [profile, label] of filled) {
       if (!iconFiles.has(profile)) {
         const mark = await iconMark(profile);
-        const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${iconPct * 10} ${rowHeight}" width="${iconPct * 10}" height="${rowHeight}" role="img"><rect width="${iconPct * 10}" height="${rowHeight}" fill="#F6EFE6"/><svg x="12" y="34" width="56" height="56" viewBox="${mark.viewBox}">${mark.inner}</svg></svg>`;
+        const tileWidth = iconPct * 10;
+        const glyph = 22;
+        const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tileWidth} ${rowHeight}" width="${tileWidth}" height="${rowHeight}" role="img"><rect width="${tileWidth}" height="${rowHeight}" fill="#F6EFE6"/><svg x="${(tileWidth - glyph) / 2}" y="${(rowHeight - glyph) / 2}" width="${glyph}" height="${glyph}" viewBox="${mark.viewBox}">${mark.inner}</svg></svg>`;
         iconFiles.set(profile, stored(files, `thanks-icon-${profile}`, tile));
       }
       parts.push(boardImage(iconFiles.get(profile), iconPct, label[lang], person.profiles[profile]));
