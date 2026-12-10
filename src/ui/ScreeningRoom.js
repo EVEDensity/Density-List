@@ -78,9 +78,11 @@ export class ScreeningRoom {
         <span class="slate-id" id="slate-id">01</span>
       </div>
       <div class="script-body">
-        <h1 class="script-title" id="slate-title"></h1>
-        <div class="reel-details">
+        <div class="script-head">
+          <h1 class="script-title" id="slate-title"></h1>
           <div class="work-versions"></div>
+        </div>
+        <div class="reel-details">
           <dl class="meta-grid" id="slate-meta"></dl>
         </div>
         <details class="source-prompt" id="source-prompt" hidden>

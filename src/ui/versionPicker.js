@@ -21,9 +21,8 @@ export function renderVersions(container, reel, current, select, returnStatus) {
   if (versions.length===1) { container.replaceChildren(label,el('span','',currentName)); return; }
   const trigger=el('button','slip-trigger');
   const name=el('span','version-name',currentName);
-  const lamp=el('span','version-lamp');
-  lamp.setAttribute('aria-hidden','true');
-  trigger.append(lamp,label,name);
+  const reelNo=el('span','version-reel',reel.id);
+  trigger.append(reelNo,name);
   trigger.type='button';
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-label',i18n.t('workVersion')+' · '+currentName);
