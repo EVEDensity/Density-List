@@ -44,7 +44,7 @@
       }
     },
     {
-      "t": 13,
+      "t": 15,
       "slug": { "en": "ABOVE", "zh": "高空" },
       "text": {
         "en": "Pulling up and away. Spray wraps the whole rock, and sheet lightning lights the sea.",
@@ -52,7 +52,7 @@
       }
     },
     {
-      "t": 17,
+      "t": 18,
       "slug": { "en": "RETURN", "zh": "回落" },
       "text": {
         "en": "A dive back to the lighthouse. The last strike, the beam hits the camera, and the title lands on the thunder.",
