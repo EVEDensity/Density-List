@@ -36,6 +36,7 @@
           <li>It must be <strong>one <code>.html</code> file</strong>, with CSS and JavaScript inline. Opening it in a browser runs it. No local build and no <code>npm install</code>.</li>
           <li>Public CDNs such as Three.js or GSAP are allowed. <strong>Do not link local images or dead image hosts. No malicious scripts and no tracking.</strong></li>
           <li>It should run smoothly in current desktop browsers, without obvious errors.</li>
+          <li>Real-time 3D entries must run in <strong>WebGL 2</strong>. If a WebGPU renderer fails to start, switch automatically to WebGL 2 while preserving the same entry’s scene, controls, and key visual effects. Include a screenshot or recording with WebGPU disabled in the pull request.</li>
         </ul>
         <h3>How to submit</h3>
         <ol>
