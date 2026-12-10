@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 
 const people = [
   {
@@ -9,8 +9,7 @@ const people = [
     en: '01 · Infinite Poolrooms · 02 · Blackglass Sound',
     countZh: '2 份',
     countEn: '2 works',
-    image: 'public/density-avatar.jpg',
-    mime: 'image/jpeg',
+    github: 'EVEDensity',
     last: false,
   },
   {
@@ -21,8 +20,7 @@ const people = [
     en: '02 · Storm Lighthouse · One Take',
     countZh: '1 份',
     countEn: '1 work',
-    image: 'challenges/02/auraunii-v1/avatar.png',
-    mime: 'image/png',
+    github: 'auraunii',
     last: false,
   },
   {
@@ -33,8 +31,7 @@ const people = [
     en: '02 · Storm Lighthouse',
     countZh: '1 份',
     countEn: '1 work',
-    image: 'challenges/02/qwjcool-v1/avatar.png',
-    mime: 'image/png',
+    github: 'rqwj',
     last: true,
   },
 ];
@@ -67,7 +64,7 @@ text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 }
 
 function row(person, lang) {
-  const data = (awaitImage.get(person.image));
+  const data = awaitImage.get(person.github);
   const clip = person.last
     ? '<path d="M0 0H1300V102Q1300 124 1278 124H22Q0 124 0 102Z"/>'
     : '<rect width="1300" height="124"/>';
@@ -83,7 +80,7 @@ ${style}
 <rect width="1300" height="124" fill="#F6EFE6"/>
 <rect width="8" height="124" fill="#C46A45"/>
 <text x="48" y="76" fill="#C46A45" font-size="42" font-weight="700">${person.rank}</text>
-<image href="data:${person.mime};base64,${data}" x="132" y="30" width="64" height="64" clip-path="url(#thanks-face)" preserveAspectRatio="xMidYMid slice"/>
+<image href="data:image/png;base64,${data}" x="132" y="30" width="64" height="64" clip-path="url(#thanks-face)" preserveAspectRatio="xMidYMid slice"/>
 <circle cx="164" cy="62" r="32" fill="none" stroke="#E4D9CC" stroke-width="2"/>
 <text x="220" y="56" fill="#2A2420" font-size="32" font-weight="650">${person.name}</text>
 <text x="220" y="88" fill="#8A8178" font-size="18">${subtitle}</text>
@@ -96,7 +93,9 @@ ${style}
 
 const awaitImage = new Map();
 for (const person of people) {
-  awaitImage.set(person.image, (await readFile(person.image)).toString('base64'));
+  const response = await fetch(`https://github.com/${person.github}.png?size=128`);
+  if (!response.ok) throw new Error(`Could not load GitHub avatar for ${person.github}`);
+  awaitImage.set(person.github, Buffer.from(await response.arrayBuffer()).toString('base64'));
 }
 
 await writeFile('docs/images/thanks-head.svg', head('感谢作者', '按提交作品'));
