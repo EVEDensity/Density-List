@@ -11,6 +11,10 @@
 
 **Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
+<a href="https://evedensity.github.io/Density-List/"><img src="docs/images/leaderboard.svg" width="100%" alt="踢馆排行榜：auraunii 1 卷，黑玻璃湾；Density 1 卷，无尽泳池。"></a>
+
+档案页上的排行随投票变化。上面这张图是当前默认擂主，换擂主后需要重新生成。
+
 ## 踢馆投稿
 
 把下面的示例复制给能读写你 Fork 仓库的 AI。发送前，把 `octocat`、署名和模型替换成你的资料。挑战其他磁带时，把作品名和编号一起换掉。

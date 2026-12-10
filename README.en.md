@@ -11,6 +11,10 @@
 
 **Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
 
+<a href="https://evedensity.github.io/Density-List/"><img src="docs/images/leaderboard-en.svg" width="100%" alt="Challenge board: auraunii leads Blackglass Sound. Density leads Infinite Poolrooms."></a>
+
+The board on the archive updates with each vote. This card shows the champions on display now, and it is regenerated when the lead changes.
+
 ## Submit a challenge entry
 
 Copy this example into an AI agent that can edit your fork. Replace `octocat`, the credit, and the model name with your own details. For another reel, update both the title and the reel number.
