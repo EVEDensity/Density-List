@@ -145,7 +145,9 @@ const iconMarks = new Map();
 const rowHeight = 124;
 const identityPct = 30;
 const iconPct = 5;
-const countPct = 18;
+const countPct = 22;
+const rowUnits = 990;
+const asideRight = (1180 / 1300) * rowUnits;
 
 async function iconMark(name) {
   if (iconMarks.has(name)) return iconMarks.get(name);
@@ -227,9 +229,13 @@ async function paintThanks(lang, title, aside, people, countOf) {
     }
     const gapPct = 99 - identityPct - countPct - iconPct * filled.length;
     if (gapPct > 0) {
-      parts.push(boardImage(stored(files, `thanks-gap-${gapPct}`, sliceSvg(gapPct * 10, '', false)), gapPct, ''));
+      const gapWidth = gapPct * 10;
+      const bar = Math.max(48, gapWidth - 56);
+      const sweep = `<rect class="sweep" x="${(gapWidth - bar) / 2}" y="60" width="${bar}" height="3" fill="#E2B15A" style="animation-delay:${index * 0.9}s"/>`;
+      parts.push(boardImage(stored(files, `thanks-gap-${gapPct}`, sliceSvg(gapWidth, sweep, false)), gapPct, ''));
     }
-    const countSvg = sliceSvg(countPct * 10, `<text x="${countPct * 10 - 16}" y="74" fill="#2A2420" font-size="24" font-weight="650" text-anchor="end">${escapeXml(count)}</text>`, last, 'right');
+    const countX = asideRight - (rowUnits - countPct * 10);
+    const countSvg = sliceSvg(countPct * 10, `<text x="${countX}" y="74" fill="#2A2420" font-size="24" font-weight="650" text-anchor="end">${escapeXml(count)}</text>`, last, 'right');
     parts.push(boardImage(stored(files, `thanks-${lang}-${person.login.toLowerCase()}-count`, countSvg), countPct, count));
   }
   return { files, markup: `<p>${parts.join('')}</p>` };
