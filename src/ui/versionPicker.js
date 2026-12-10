@@ -135,6 +135,18 @@ function openSlip(trigger,versions,current,select,returnStatus) {
     state=data;draw();
     if(returnStatus==='ok' && state.authenticated)status.textContent=tr('已登录，可以投票','Signed in. You can vote now.');
     if(returnStatus==='cancel')status.textContent=tr('授权已取消','Authorization canceled');
-    if(returnStatus==='error' || data.exchangeFailed)status.textContent=tr('授权未完成，请重试登录','Authorization failed. Please sign in again.');
+    if(returnStatus==='error')status.textContent=tr('授权未完成，请重试登录','Authorization failed. Please sign in again.');
+    if(data.exchangeFailed)status.textContent=tr('登录会话未建立，请重新授权','Could not start the voting session. Please sign in again.');
+    const failure = /^error-(github|x)-(authorize|token|profile)(?:-([45][0-9]{2}))?$/.exec(returnStatus);
+    if (failure) {
+      const [, provider, stage, http] = failure;
+      const name = provider === 'github' ? 'GitHub' : 'X';
+      const action = {
+        authorize: tr('授权', 'authorization'),
+        token: tr('令牌交换', 'token exchange'),
+        profile: tr('读取账号', 'account lookup'),
+      }[stage];
+      status.textContent = tr(`${name} ${action}失败`, `${name} ${action} failed`) + (http ? ` (HTTP ${http})` : '');
+    }
   }).catch(e=>{status.textContent=e.message;});
 }

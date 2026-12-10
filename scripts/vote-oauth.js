@@ -5,7 +5,7 @@ async function requestProvider(url, { body, token, basic } = {}) {
   if (basic) headers.Authorization = 'Basic ' + basic;
   if (token) headers.Authorization = 'Bearer ' + token;
   const form = body instanceof URLSearchParams;
-  if (body && !form) headers['Content-Type'] = 'application/json';
+  if (body) headers['Content-Type'] = form ? 'application/x-www-form-urlencoded' : 'application/json';
   const response = await fetch(url, {
     method: body ? 'POST' : 'GET',
     body: form ? body : body && JSON.stringify(body),
@@ -13,7 +13,7 @@ async function requestProvider(url, { body, token, basic } = {}) {
     signal: AbortSignal.timeout(12000),
     redirect: 'error',
   });
-  if (!response.ok) throw new Error('OAuth provider returned ' + response.status);
+  if (!response.ok) throw Object.assign(new Error('OAuth provider request failed'), { status: response.status });
   return response.json();
 }
 
@@ -75,9 +75,11 @@ export function createVoteOAuth(env, { save, take }, request = requestProvider) 
     const returnTo = new URL(attempt.returnTo);
     const code = url.searchParams.get('code');
     if (!code) {
-      returnTo.searchParams.set('voteAuth', 'cancel');
+      const canceled = url.searchParams.get('error') === 'access_denied';
+      returnTo.searchParams.set('voteAuth', canceled ? 'cancel' : `error-${provider}-authorize`);
       return { returnTo };
     }
+    let stage = 'token';
     try {
       const { clientId, secret } = apps[provider];
       const target = endpoints[provider];
@@ -87,6 +89,7 @@ export function createVoteOAuth(env, { save, take }, request = requestProvider) 
         : { body: new URLSearchParams(fields), basic: secret && Buffer.from(clientId + ':' + secret).toString('base64') };
       const token = await request(target.token, options);
       if (!token.access_token) throw new Error('Missing OAuth access token');
+      stage = 'profile';
       const user = await request(target.profile, { token: token.access_token });
       const id = provider === 'github' ? user.id : user.data?.id;
       if (provider === 'github' ? !Number.isSafeInteger(id) : typeof id !== 'string' || !/^\d+$/.test(id)) {
@@ -94,8 +97,9 @@ export function createVoteOAuth(env, { save, take }, request = requestProvider) 
       }
       returnTo.searchParams.set('voteAuth', 'ok');
       return { account: (provider === 'github' ? 'gh:' : 'x:') + id, returnTo, handoff: attempt.handoff };
-    } catch {
-      returnTo.searchParams.set('voteAuth', 'error');
+    } catch (error) {
+      const http = /^[45][0-9]{2}$/.test(String(error?.status)) ? '-' + error.status : '';
+      returnTo.searchParams.set('voteAuth', `error-${provider}-${stage}${http}`);
       return { returnTo };
     }
   }
