@@ -86,6 +86,12 @@ Each numbered directory under `reels/` holds a work. Its `reel.json` controls pu
 
 ## Credits and license
 
-Hi3D modeled the archive's monitor and tapes. Works can be reposted with the credit listed for the reel and an @mention of the author on the platform where you repost. The repost credit for reel 01 and reel 02 is **Density | AI魔法师**.
+Hi3D modeled the archive's monitor and tapes. Works can be reposted with the credit listed for the reel and an @mention of the author on the platform where you repost.
 
 The source code is licensed under the [Apache License 2.0](LICENSE).
+
+## Thanks
+
+Thank you to the authors who put their work in this archive.
+
+<p><img src="docs/images/thanks-head-en.svg" width="100%" alt="Thank you, by works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/thanks-row-density-en.svg" width="100%" alt="Density, 2 works, 01 Infinite Poolrooms, 02 Blackglass Sound" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/thanks-row-auraunii-en.svg" width="100%" alt="auraunii, 1 work, 02 Storm Lighthouse · One Take" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/thanks-row-qwjcool-en.svg" width="100%" alt="qwjcool, 1 work, 02 Storm Lighthouse" align="top"></a></p>

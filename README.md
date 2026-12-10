@@ -88,6 +88,12 @@ Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运�
 
 ## 建模、署名与许可
 
-档案的监视器和磁带模型由 Hi3D 制作。作品可转载，转载时须注明对应磁带的署名，并在转载平台 @ 作者的账号。01 号和 02 号作品的转载署名为 **Density | AI魔法师**。
+档案的监视器和磁带模型由 Hi3D 制作。作品可转载，转载时须注明对应磁带的署名，并在转载平台 @ 作者的账号。
 
 源代码采用 [Apache License 2.0](LICENSE)。
+
+## 感谢
+
+谢谢把作品放进这卷档案的作者。
+
+<p><img src="docs/images/thanks-head.svg" width="100%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/thanks-row-density.svg" width="100%" alt="Density，2 份，01 无尽泳池，02 黑玻璃湾" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/thanks-row-auraunii.svg" width="100%" alt="auraunii，1 份，02 风暴灯塔 · 一镜到底" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/thanks-row-qwjcool.svg" width="100%" alt="qwjcool，1 份，02 风暴灯塔" align="top"></a></p>
