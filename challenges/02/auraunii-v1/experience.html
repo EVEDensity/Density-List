@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Storm Lighthouse · WebGPU</title>
+<title>Storm Lighthouse</title>
 <style>
 :root{--fg:#e9eff3;--dim:#9db0bc;--faint:#6c7f8b;--glass:rgba(11,17,23,.62);--line:rgba(196,220,238,.14);--hot:#ffc57a;--on:rgba(255,197,122,.16)}
 *{box-sizing:border-box}
@@ -73,7 +73,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <div id="loading" class="overlay">
   <div class="card">
-    <h2>Procedural WebGPU scene</h2>
+    <h2>Procedural 3D scene</h2>
     <h1>Storm Lighthouse</h1>
     <div class="bar"><i id="loadBar"></i></div>
     <div id="loadStatus">Starting…</div>
@@ -84,15 +84,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <div id="fallback" class="overlay" hidden>
   <div class="card">
     <h2>Cannot start the renderer</h2>
-    <h1 id="fbTitle">WebGPU is not available</h1>
-    <p id="fbMsg">This scene renders with WebGPU and could not get access to it in this browser.</p>
-    <ul>
-      <li><b>Chrome / Edge 113+</b> (Windows, macOS, ChromeOS, Android 12+): WebGPU is on by default. Check that hardware acceleration is enabled in settings and look at <code>chrome://gpu</code>.</li>
-      <li><b>Safari 26+</b> on macOS, iOS and iPadOS: WebGPU is on by default. On older versions enable it under Settings › Safari › Advanced › Feature Flags.</li>
-      <li><b>Firefox 141+</b> on Windows has WebGPU on by default; on other platforms use Firefox Nightly or set <code>dom.webgpu.enabled</code> in <code>about:config</code>.</li>
-      <li>Linux Chrome may need <code>--enable-unsafe-webgpu --enable-features=Vulkan</code>. Remote desktops and some virtual machines block GPU access.</li>
-    </ul>
+    <h1 id="fbTitle">Interactive scene unavailable</h1>
+    <p id="fbMsg">The browser could not start WebGPU or WebGL 2.</p>
     <p id="fbDetail" style="color:var(--faint);font-size:12px"></p>
+    <button class="btn big" id="fbRetry">Reload scene</button>
   </div>
 </div>
 
@@ -3505,6 +3500,11 @@ async function createRenderer(device, canvas, scene, progress) {
 
 // (re)create everything that depends on canvas size or quality
 function setQuality(G, q) {
+  if (G.compat) {
+    G.q = q;
+    resizeTargets(G);
+    return;
+  }
   const device = G.device, Q = QUALITY[q];
   G.q = q;
   if (!G.oceanGridFor || G.oceanGridFor !== q) {
@@ -3530,6 +3530,17 @@ function setQuality(G, q) {
 }
 
 function resizeTargets(G) {
+  if (G.compat) {
+    const scale = Math.min(QUALITY[G.q].scale, G.renderScale);
+    const density = Math.min(devicePixelRatio || 1, 1.5);
+    const w = Math.max(1, Math.floor(G.canvas.clientWidth * density * scale));
+    const h = Math.max(1, Math.floor(G.canvas.clientHeight * density * scale));
+    if (G.W === w && G.H === h) return false;
+    G.W = w;
+    G.H = h;
+    G.compat.resize(w, h);
+    return true;
+  }
   const device = G.device, Q = QUALITY[G.q], canvas = G.canvas;
   const dpr = Math.min(window.devicePixelRatio || 1, G.mobile ? 2 : 2);
   const cw = Math.max(1, Math.floor(canvas.clientWidth * dpr)), ch = Math.max(1, Math.floor(canvas.clientHeight * dpr));
@@ -4117,7 +4128,14 @@ function triggerLightning(manual = false, o = {}) {
   const bolt = makeLightningBolt(mulberry32(o.seed != null ? o.seed * 7 + 1 : (Math.random() * 1e9) | 0), top, bottom);
   if (!sheet) {
     const n = Math.min(bolt.count, 4096);
-    App.G.device.queue.writeBuffer(App.G.boltBuf, 0, bolt.data.buffer, 0, n * 32);
+    if (App.G.compat) {
+      const lines = new Float32Array(n * 6);
+      for (let i = 0; i < n; i++) {
+        lines.set(bolt.data.subarray(i * 8, i * 8 + 3), i * 6);
+        lines.set(bolt.data.subarray(i * 8 + 4, i * 8 + 7), i * 6 + 3);
+      }
+      App.G.boltLines = lines;
+    } else App.G.device.queue.writeBuffer(App.G.boltBuf, 0, bolt.data.buffer, 0, n * 32);
     App.G.boltCount = n;
   } else App.G.boltCount = 0;
   const t0 = App.time, strokes = [];
@@ -4323,10 +4341,10 @@ function showFallback(title, msg, detail = '') {
 }
 
 // ── main loop
-let lastT = 0;
+let lastT = 0, auraFrameId = 0;
 function frame(now) {
   if (!App.G || App.lost) return;
-  requestAnimationFrame(frame);
+  auraFrameId = requestAnimationFrame(frame);
   if (App.paused) { lastT = 0; return; }
   const tNow = now / 1000;
   let dt = lastT ? tNow - lastT : 1 / 60; lastT = tNow;
@@ -4350,8 +4368,13 @@ function stepAndRender(dt) {
   const S = buildState(dt, eye);
   S.spectrumDirty = Math.abs(App.storm - App.lastStormSpectrum) > 0.0015;
   if (S.spectrumDirty) App.lastStormSpectrum = App.storm;
-  writeFrameUniforms(G, S);
-  encodeFrame(G, S);
+  if (G.compat) {
+    G.compat.draw(S, G);
+    G.frame++;
+  } else {
+    writeFrameUniforms(G, S);
+    encodeFrame(G, S);
+  }
   // audio mix follows the storm and the camera
   const lan = v3.len(v3.sub(eye, [L.tower.x, 47, L.tower.z]));
   const ast = { storm: App.storm, rain: sp.rain, gust: S.gust, camY: eye[1], nearTop: 1 - smoothstep(10, 40, lan), swellT: TAU / sp.swellOmega * 0.55 + 4 };
@@ -4401,78 +4424,852 @@ function onProbe(r) {
   }
 }
 
-async function initGPU(isRestart = false) {
+// BEGIN SHARED STORM WEBGL 2
+/* Shared source for the self-contained WebGL 2 blocks in the two Storm Lighthouse submissions. */
+const stormScreenVertex = `#version 300 es
+out vec2 ndc;
+void main() {
+  ndc = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0;
+  gl_Position = vec4(ndc, 0.0, 1.0);
+}`;
+
+const stormAtmosphere = `
+uniform vec3 eye, cameraForward, cameraRight, cameraUp, moon, horizon, zenith, flashPos, shore;
+uniform vec2 cameraTan, wind;
+uniform float time, storm, flash, fog, dusk, profile;
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float noise2(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 s = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1,0)), s.x), mix(hash(i + vec2(0,1)), hash(i + 1.0), s.x), s.y);
+}
+float clouds(vec2 p) {
+  float n = 0.0;
+  float amp = 0.53;
+  for (int i = 0; i < 4; i++) {
+    n += amp * noise2(p);
+    p = mat2(1.8, 1.08, -1.08, 1.8) * p + 13.0;
+    amp *= .49;
+  }
+  return n;
+}
+vec3 mist(vec3 ray) {
+  float warm = pow(max(dot(normalize(ray.xz + 0.00001), normalize(moon.xz)), 0.0), 3.0);
+  float glow = pow(max(dot(ray, normalize(flashPos - eye)), 0.0), 5.0);
+  return horizon + vec3(.17,.075,.032) * warm * dusk + vec3(.15,.22,.33) * flash * (.18 + .82 * glow);
+}
+vec3 skyColor(vec3 ray) {
+  float elev = max(ray.y, 0.0);
+  vec3 fogColor = mist(ray);
+  vec3 base = mix(fogColor, zenith, pow(elev, .48));
+  float moonAlignment = max(dot(ray, moon), 0.0);
+  vec3 moonLight = vec3(.58,.68,.9) *
+    (pow(moonAlignment, 22.0) * .3 + smoothstep(.99931,.99965,moonAlignment) * .72);
+  base += moonLight * (1.0 - storm * .74);
+  vec2 p = ray.xz / (elev + .16) * mix(.93, .62, profile) - time * wind * .008;
+  float shape = clouds(p);
+  float detail = clouds(p * 1.9 + vec2(shape * .7, -shape * .8));
+  float cover = smoothstep(mix(.57,.28,storm), mix(.79,.58,storm), shape * .65 + detail * .35);
+  float silver = max(clouds(p + moon.xz * .24) - shape, 0.0);
+  float billow = .21 + silver * 1.8 + detail * .24;
+  vec3 cloud = mix(zenith * .66, fogColor * 1.45, billow);
+  cloud += vec3(.23,.31,.47) * flash * (.15 + .85 * pow(max(dot(ray,normalize(flashPos-eye)),0.0),6.0));
+  return mix(fogColor, mix(base, cloud, cover), smoothstep(-.035,.13,ray.y));
+}
+vec3 aerial(vec3 color, vec3 position) {
+  vec3 ray = position - eye;
+  float haze = 1.0 - exp(-length(ray) * fog * (0.68 + 0.6 * exp(-max(position.y,0.0)*.07)));
+  return mix(color, mist(normalize(ray)), min(haze,.99));
+}
+`;
+
+const stormWave = `
+const int MAX_WAVES = 24;
+uniform vec4 waveA[MAX_WAVES], waveB[MAX_WAVES];
+uniform int waveCount;
+uniform float dampCove, time;
+vec3 waveSurface(vec2 p, out vec2 slope) {
+  vec3 d = vec3(0.0);
+  slope = vec2(0.0);
+  vec2 cove = max(abs(p - vec2(12.0,18.0)) - vec2(3.5,7.5),0.0);
+  float scale = 1.0 - dampCove * (1.0-smoothstep(0.0,9.0,length(cove)));
+  for (int i = 0; i < MAX_WAVES; i++) {
+    if (i >= waveCount) break;
+    vec4 w = waveA[i], v = waveB[i];
+    float theta = dot(w.xy,p) - w.z * time + v.w;
+    float a = w.w * scale, c = cos(theta);
+    d += vec3(v.x * v.z * c, sin(theta), v.y * v.z * c) * a;
+    slope += w.xy * a * c;
+  }
+  return d;
+}
+`;
+
+const stormMeshVertex = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec2 texCoord;
+layout(location=3) in vec4 meta;
+uniform mat4 viewProjection, model[4];
+uniform float time, storm;
+uniform vec2 wind;
+uniform int layoutMode, grass;
+out vec3 world, surfaceNormal;
+out vec2 tex;
+out float ambient;
+flat out int material, part;
+void main() {
+  int objectId = layoutMode == 1 ? clamp(int(meta.z + .5),0,3) : 0;
+  material = int((layoutMode == 1 ? meta.x : meta.w) + .5);
+  part = layoutMode == 1 ? int(meta.w + .5) : 0;
+  ambient = layoutMode == 1 ? meta.y : meta.x;
+  world = (model[objectId] * vec4(position,1.0)).xyz;
+  if (grass == 1) world.xz += wind * sin(time*3.5 + position.x*1.6+position.z) * .22 * storm * texCoord.y;
+  surfaceNormal = mat3(model[objectId]) * normal;
+  tex = texCoord;
+  vec4 clip = viewProjection * vec4(world,1.0);
+  gl_Position = vec4(clip.xy, 2.0*clip.z-clip.w, clip.w);
+}`;
+
+const stormPrecision = '#version 300 es\nprecision highp float;\nprecision highp int;\n';
+
+const stormMeshFragment = stormPrecision + stormAtmosphere + `
+in vec3 world, surfaceNormal;
+in vec2 tex;
+in float ambient;
+flat in int material, part;
+uniform vec4 materials[24], lightPosition[12], lightColor[12];
+uniform vec4 openings[24];
+uniform vec2 towerAxis;
+uniform int lightCount, openingCount, layoutMode, glass, grass;
+uniform float beamOn, blink;
+out vec4 color;
+void main(){
+  vec4 surface = materials[clamp(material,0,23)];
+  vec3 normal = normalize(surfaceNormal);
+  vec3 viewDir = normalize(eye-world);
+  vec3 base = surface.rgb;
+  if (layoutMode == 1 && material == 1) {
+    vec2 rel = world.xz-towerAxis;
+    float angle = atan(rel.y,rel.x);
+    for (int i=0;i<24;i++) {
+      if (i>=openingCount) break;
+      vec4 o = openings[i];
+      float da = angle-o.x;
+      da -= 6.2831853*round(da/6.2831853);
+      float x = length(rel)*sin(da), y=world.y-o.y;
+      if (abs(da)<.5 && ((abs(x)<o.z && y>=-.001 && y<o.w) ||
+          (y>=o.w && x*x+(y-o.w)*(y-o.w)<o.z*o.z))) discard;
+    }
+    float band = step(21.0,world.y)*(1.0-mod(floor((world.y-21.0)/4.6),2.0));
+    base = mix(base,vec3(.57,.14,.11),band);
+  }
+  if(grass == 1) base = vec3(.19,.23,.11);
+  float chips = hash(floor(world.xz * 8.0) + floor(world.y * 8.0));
+  float flecks = noise2(vec2(world.x+.76*world.z,world.y) * 2.4);
+  base *= .77 + .2*flecks + .11*chips;
+  float diffuse = .47 + .48*max(dot(normal,moon),0.0) + .15*max(normal.y,0.0);
+  vec3 lighting = vec3(.91, .95, 1.10) * (diffuse + .17*flash) * mix(.64,1.0,ambient);
+  for(int i=0;i<12;i++){
+    if(i>=lightCount)break;
+    vec3 delta = lightPosition[i].xyz-world;
+    float radius = lightPosition[i].w;
+    float gain = max(1.0-length(delta)/radius,0.0);
+    lighting += lightColor[i].rgb * gain * gain *
+      (.12+.88*max(dot(normal,normalize(delta+vec3(.001))),0.0));
+  }
+  float rim = pow(1.0-abs(dot(normal,viewDir)),3.0);
+  float emission = surface.a;
+  if (material == (layoutMode == 1 ? 17 : 16)) emission *= blink;
+  if (material == (layoutMode == 1 ? 8 : 15)) emission *= .14+.86*beamOn;
+  vec3 picture = base * lighting + base * emission;
+  if(glass == 1) picture = mix(picture,skyColor(reflect(-viewDir,normal)),.16+.52*rim);
+  color = vec4(aerial(picture,world),glass == 1 ? .12 + .4*rim : 1.0);
+}`;
+
+const stormSeaVertex = stormPrecision + stormWave + `
+layout(location=0) in vec2 position;
+uniform mat4 viewProjection;
+uniform vec2 oceanCenter;
+out vec3 world;
+out vec2 waveSlope;
+void main(){
+  vec2 point = position + oceanCenter;
+  world = vec3(point.x,0.0,point.y) + waveSurface(point,waveSlope);
+  vec4 clip=viewProjection*vec4(world,1.0);
+  gl_Position=vec4(clip.xy,2.0*clip.z-clip.w,clip.w);
+}`;
+
+const stormSeaFragment = stormPrecision + stormAtmosphere + `
+in vec3 world;
+in vec2 waveSlope;
+out vec4 color;
+void main(){
+  vec2 p = world.xz;
+  float ripples = mix(.028,.085,storm);
+  vec2 rip = vec2(cos(dot(p,vec2(1.8,3.1))-time*2.7),sin(dot(p,vec2(3.2,-1.7))+time*2.9))*ripples;
+  vec3 normal = normalize(vec3(-waveSlope.x+rip.x,1.0,-waveSlope.y+rip.y));
+  vec3 viewDir = normalize(eye-world);
+  vec3 reflected = reflect(-viewDir,normal);
+  float fresnel = .06 + .82*pow(1.0-max(dot(normal,viewDir),0.0),3.0);
+  vec3 deep = mix(vec3(.045,.16,.19),vec3(.055,.108,.135),storm) * mix(1.0,.85,profile);
+  vec3 picture = mix(deep, skyColor(reflected), fresnel);
+  picture += vec3(.25,.31,.4) * pow(max(dot(reflected,moon),0.0),18.0) * (.23+.48*dusk);
+  float shoreDistance = abs(length(p-shore.xy) - (shore.z + 5.5*(noise2(p*.083)-.5)));
+  float foamNoise = noise2(p*.73+wind*time*.24);
+  float breaking = smoothstep(.08,1.4,world.y)*smoothstep(.26,.52,length(waveSlope));
+  float wash = 1.0-smoothstep(.8,5.5,shoreDistance);
+  float foam = smoothstep(.47,.82,foamNoise + wash*.32 + breaking*.28) * (.38 + .48*storm);
+  foam *= 1.0-smoothstep(95.0,750.0,length(eye.xz-p));
+  picture = mix(picture,vec3(.54,.64,.66),foam);
+  color = vec4(aerial(picture,world),1.0);
+}`;
+
+const stormSkyFragment = stormPrecision + stormAtmosphere + `
+in vec2 ndc;
+out vec4 color;
+void main(){
+  vec3 ray=normalize(cameraForward+cameraRight*ndc.x*cameraTan.x+cameraUp*ndc.y*cameraTan.y);
+  color=vec4(skyColor(ray),1.0);
+}`;
+
+const stormEffectsVertex = stormPrecision + `
+layout(location=0) in vec3 position;
+uniform mat4 viewProjection;
+uniform vec3 eye, lamp;
+uniform vec2 wind;
+uniform float time, storm, beamAngle;
+uniform int effect;
+out float fade;
+out float beamCross;
+out float beamTravel;
+float hash(float n) { return fract(sin(n*91.788)*43758.5453); }
+void main(){
+  vec3 world = position;
+  fade = 1.0;
+  beamCross = 0.0;
+  beamTravel = 0.0;
+  if(effect == 1){
+    int i = gl_VertexID;
+    int j = i % 3;
+    vec3 ray = normalize(vec3(cos(beamAngle),-.025,sin(beamAngle))) * (i < 6 ? 1.0 : -1.0);
+    vec3 across=cross(ray,eye-lamp);
+    across=normalize(length(across) < .01 ? cross(ray,vec3(0,1,0)) : across);
+    world=lamp+ray*.65;
+    if(j!=0){
+      beamCross=j==1 ? 0.0 : (i % 6 < 3 ? -1.0 : 1.0);
+      beamTravel=1.0;
+      world+=ray*225.0+across*beamCross*17.0;
+    }
+  }
+  if(effect == 2){
+    float id=float(gl_VertexID);
+    vec3 seed = vec3(hash(id+8.0),hash(id+37.0),hash(id+82.0));
+    vec2 man = floor(eye.xz / 38.0) * 38.0;
+    float fall = fract(seed.y - time * (.72 + seed.x*.18));
+    vec2 pos = fract(seed.xz+wind*time*.068+fall*wind*.095);
+    world = vec3(man.x+(pos.x-.5)*114.0,eye.y+(fall-.5)*62.0,man.y+(pos.y-.5)*114.0);
+    fade = smoothstep(.06,.49,storm) * seed.z;
+    gl_PointSize=clamp(16.0/max(length(eye-world)*.2,1.0),3.0,12.0);
+  }
+  vec4 clip=viewProjection*vec4(world,1.0);
+  gl_Position=vec4(clip.xy,2.0*clip.z-clip.w,clip.w);
+}`;
+
+const stormEffectsFragment = stormPrecision + `
+in float fade;
+in float beamCross;
+in float beamTravel;
+uniform int effect;
+uniform float flash, storm;
+out vec4 color;
+void main(){
+  if(effect==0) color=vec4(.75,.88,1.0,min(flash,1.0)*.98);
+  if(effect==1){
+    float radial=abs(beamCross)/max(beamTravel,.0001);
+    float edge=1.0-smoothstep(.23,.98,radial);
+    float reach=(1.0-smoothstep(.62,1.0,beamTravel))/(1.0+beamTravel*3.5);
+    color=vec4(.98,.81,.49,edge*reach*(.046+.052*storm));
+  }
+  if(effect==2) {
+    vec2 s=gl_PointCoord-vec2(.5);
+    float a=(1.0-smoothstep(.07,.27,abs(s.x-s.y*.28)))*(1.0-smoothstep(.28,.5,abs(s.y)));
+    color=vec4(.61,.74,.85,a * fade * .40);
+  }
+}`;
+
+function stormGLProgram(gl, vertex, fragment) {
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const message = gl.getShaderInfoLog(shader);
+      gl.deleteShader(shader);
+      gl.deleteProgram(program);
+      throw new Error(message || 'WebGL 2 shader compilation failed.');
+    }
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    const message = gl.getProgramInfoLog(program);
+    gl.deleteProgram(program);
+    throw new Error(message || 'WebGL 2 program linking failed.');
+  }
+  return program;
+}
+
+class StormWebGL2 {
+  constructor(canvas) {
+    const gl = canvas.getContext('webgl2', {alpha: false, antialias: true});
+    if (!gl) throw new Error('Could not open a WebGL 2 graphics context.');
+    this.gl = gl;
+    this.canvas = canvas;
+    this.resources = [];
+    this.screen = this.keep('VertexArray', gl.createVertexArray());
+    this.lineVao = this.keep('VertexArray', gl.createVertexArray());
+    this.lines = this.keep('Buffer', gl.createBuffer());
+    gl.bindVertexArray(this.lineVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.lines);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  }
+
+  keep(type, object) {
+    this.resources.push([type, object]);
+    return object;
+  }
+
+  init() {
+    const gl = this.gl;
+    this.sky = this.program(stormScreenVertex, stormSkyFragment);
+    this.world = this.program(stormMeshVertex, stormMeshFragment);
+    this.sea = this.program(stormSeaVertex, stormSeaFragment);
+    this.effects = this.program(stormEffectsVertex, stormEffectsFragment);
+    const vertices = [], indices = [], size = 96;
+    function distance(i) {
+      const u = (i / size) * 2 - 1;
+      return Math.sign(u) * (Math.abs(u) * 120 + Math.abs(u) ** 4 * 3500);
+    }
+    for (let y = 0; y <= size; y++) {
+      for (let x = 0; x <= size; x++) {
+        vertices.push(distance(x), distance(y));
+        if (x < size && y < size) {
+          const i = y * (size + 1) + x, below = i + size + 1;
+          indices.push(i, below, i + 1, i + 1, below, below + 1);
+        }
+      }
+    }
+    this.ocean = this.geometry(new Float32Array(vertices), new Uint32Array(indices), [2]);
+    gl.disable(gl.CULL_FACE);
+  }
+
+  program(vertex, fragment) {
+    return { handle: this.keep('Program', stormGLProgram(this.gl, vertex, fragment)), uniforms: new Map() };
+  }
+
+  geometry(vertices, indices, attributes = [3, 3, 2, 4]) {
+    const gl = this.gl;
+    const vao = this.keep('VertexArray', gl.createVertexArray());
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.keep('Buffer', gl.createBuffer()));
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.keep('Buffer', gl.createBuffer()));
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+    const stride = attributes.reduce((sum, n) => sum + n, 0) * 4;
+    let offset = 0;
+    attributes.forEach((components, index) => {
+      gl.enableVertexAttribArray(index);
+      gl.vertexAttribPointer(index, components, gl.FLOAT, false, stride, offset);
+      offset += components * 4;
+    });
+    return { vao, count: indices.length, type: indices instanceof Uint16Array ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT };
+  }
+
+  uniform(program, name, method, ...value) {
+    if (!program.uniforms.has(name)) program.uniforms.set(name, this.gl.getUniformLocation(program.handle, name));
+    this.gl[method](program.uniforms.get(name), ...value);
+  }
+
+  draw(state, meshes) {
+    const gl = this.gl;
+    const common = (program) => {
+      gl.useProgram(program.handle);
+      for (const key of ['eye','cameraForward','cameraRight','cameraUp','moon','horizon','zenith','flashPos','shore','lamp']) {
+        this.uniform(program, key, 'uniform3fv', state[key]);
+      }
+      for (const key of ['cameraTan','wind','oceanCenter']) {
+        this.uniform(program, key, 'uniform2fv', state[key]);
+      }
+      for (const key of ['time','storm','flash','fog','dusk','profile','beamAngle']) {
+        this.uniform(program, key, 'uniform1f', state[key]);
+      }
+      this.uniform(program, 'viewProjection', 'uniformMatrix4fv', false, state.viewProjection);
+    };
+    const drawGeometry = ({ vao, count, type }) => {
+      gl.bindVertexArray(vao);
+      gl.drawElements(gl.TRIANGLES, count, type, 0);
+    };
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.clearDepth(state.reversed ? 0 : 1);
+    gl.depthFunc(state.reversed ? gl.GEQUAL : gl.LEQUAL);
+    gl.depthMask(true);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.disable(gl.BLEND);
+    gl.disable(gl.DEPTH_TEST);
+    common(this.sky);
+    gl.bindVertexArray(this.screen);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST);
+    common(this.sea);
+    this.uniform(this.sea, 'waveA[0]', 'uniform4fv', state.waveA);
+    this.uniform(this.sea, 'waveB[0]', 'uniform4fv', state.waveB);
+    this.uniform(this.sea, 'waveCount', 'uniform1i', state.waveCount);
+    this.uniform(this.sea, 'dampCove', 'uniform1f', state.dampCove);
+    drawGeometry(this.ocean);
+
+    common(this.world);
+    this.uniform(this.world, 'materials[0]', 'uniform4fv', state.materials);
+    this.uniform(this.world, 'lightPosition[0]', 'uniform4fv', state.lightPosition);
+    this.uniform(this.world, 'lightColor[0]', 'uniform4fv', state.lightColor);
+    this.uniform(this.world, 'lightCount', 'uniform1i', state.lightCount);
+    this.uniform(this.world, 'openingCount', 'uniform1i', state.openingCount || 0);
+    if (state.openings) {
+      this.uniform(this.world, 'openings[0]', 'uniform4fv', state.openings);
+      this.uniform(this.world, 'towerAxis', 'uniform2fv', state.towerAxis);
+    }
+    this.uniform(this.world, 'layoutMode', 'uniform1i', state.layoutMode);
+    this.uniform(this.world, 'beamOn', 'uniform1f', Number(state.beamOn));
+    this.uniform(this.world, 'blink', 'uniform1f', state.blink);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    for (const mesh of meshes) {
+      if (mesh.glass) {
+        gl.depthMask(false);
+        gl.enable(gl.BLEND);
+      }
+      this.uniform(this.world, 'model[0]', 'uniformMatrix4fv', false, mesh.model);
+      this.uniform(this.world, 'grass', 'uniform1i', mesh.grass ? 1 : 0);
+      this.uniform(this.world, 'glass', 'uniform1i', mesh.glass ? 1 : 0);
+      drawGeometry(mesh.geometry);
+    }
+
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);
+    common(this.effects);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    if (state.flash > .01 && state.bolt?.length) {
+      this.uniform(this.effects, 'effect', 'uniform1i', 0);
+      gl.bindVertexArray(this.lineVao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.lines);
+      if (this.lastBolt !== state.bolt) {
+        gl.bufferData(gl.ARRAY_BUFFER, state.bolt, gl.DYNAMIC_DRAW);
+        this.lastBolt = state.bolt;
+      }
+      gl.drawArrays(state.ribbon ? gl.TRIANGLES : gl.LINES, 0, state.bolt.length / 3);
+    }
+    gl.bindVertexArray(this.screen);
+    if (state.beamOn) {
+      this.uniform(this.effects, 'effect', 'uniform1i', 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 12);
+    }
+    if (state.storm > .08) {
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      this.uniform(this.effects, 'effect', 'uniform1i', 2);
+      gl.drawArrays(gl.POINTS, 0, state.rainCount);
+    }
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
+  }
+
+  dispose() {
+    for (const [type, object] of this.resources) this.gl['delete' + type](object);
+    this.resources.length = 0;
+  }
+}
+
+function stormLightArrays(lights, positions, colors) {
+  const n = Math.min(lights.length, 12);
+  for (let i = 0; i < n; i++) {
+    const { p, r, c, power } = lights[i], at = i * 4;
+    positions.set(p, at);
+    positions[at + 3] = r;
+    colors[at] = c[0] * power;
+    colors[at + 1] = c[1] * power;
+    colors[at + 2] = c[2] * power;
+  }
+  return n;
+}
+
+function stormModelArray() {
+  const matrices = new Float32Array(64);
+  for (let offset = 0; offset < 64; offset += 16) {
+    for (let i = 0; i < 16; i += 5) matrices[offset + i] = 1;
+  }
+  return matrices;
+}
+
+function stormWaveHeight(point, time, waveA, waveB, count) {
+  let y = 0;
+  for (let i = 0; i < 4 * count; i += 4) {
+    y += waveA[i + 3] * Math.sin(waveA[i] * point[0] + waveA[i + 1] * point[1] - waveA[i + 2] * time + waveB[i + 3]);
+  }
+  return y;
+}
+// END SHARED STORM WEBGL 2
+
+// Use the original signed-distance field and surface-nets mesh on WebGL 2.
+// A packed RGBA8 target avoids requiring the optional floating-point color-buffer extension.
+const AURA_FIELD_GL = stormPrecision + `
+uniform vec4 params[88];
+uniform int rowWidth;
+out vec4 color;
+uvec3 pcg(uvec3 v) {
+  v=v*1664525u+1013904223u;
+  v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;
+  v^=v>>uvec3(16u);
+  v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;
+  return v;
+}
+float gDot(ivec3 i,vec3 f){return dot(vec3(pcg(uvec3(i))&uvec3(1023u))/511.5-1.0,f);}
+float noise3(vec3 p){
+  ivec3 i=ivec3(floor(p));
+  vec3 f=fract(p), u=f*f*f*(f*(f*6.0-15.0)+10.0);
+  vec4 low=vec4(gDot(i,f),gDot(i+ivec3(1,0,0),f-vec3(1,0,0)),gDot(i+ivec3(0,1,0),f-vec3(0,1,0)),gDot(i+ivec3(1,1,0),f-vec3(1,1,0)));
+  vec4 high=vec4(gDot(i+ivec3(0,0,1),f-vec3(0,0,1)),gDot(i+ivec3(1,0,1),f-vec3(1,0,1)),gDot(i+ivec3(0,1,1),f-vec3(0,1,1)),gDot(i+ivec3(1,1,1),f-vec3(1,1,1)));
+  vec4 n=mix(low,high,u.z);
+  return mix(mix(n.x,n.y,u.x),mix(n.z,n.w,u.x),u.y)*1.4;
+}
+float smoothMin(float a,float b,float k){
+  float h=clamp(.5+.5*(b-a)/k,0.0,1.0);
+  return mix(b,a,h)-k*h*(1.0-h);
+}
+float box2(vec2 p,vec2 h){vec2 d=abs(p)-h;return length(max(d,vec2(0)))+min(max(d.x,d.y),0.0);}
+vec2 rot2(vec2 p,vec2 c,float a){
+  vec2 d=p-c;
+  return vec2(d.x*cos(a)+d.y*sin(a),-d.x*sin(a)+d.y*cos(a));
+}
+float plateau(vec2 p){
+  vec4 tower=params[2], cottage=params[3], walk=params[4];
+  float a=length(p-tower.xy)-tower.z;
+  float b=box2(rot2(p,cottage.xy,cottage.z)-vec2(cottage.w*.5+.4,0.0),vec2(cottage.w*.5+1.3,walk.x*.5+.5));
+  float c=box2(rot2(p,walk.yz,cottage.z)-vec2(walk.w*.5,0.0),vec2(walk.w*.5+.2,params[9].w*.5+1.1));
+  float height=16.2+.62*noise3(vec3(p*.085,4.2))+.22*noise3(vec3(p*.31,8.9))-.0035*dot(p,p);
+  return mix(height,tower.w-.02,1.0-smoothstep(.7,3.2,min(a,min(b,c))));
+}
+float stairCut(vec3 p,float angle,float radius){
+  vec4 stair=params[5], flight=params[6], heights=params[7];
+  float fraction=(stair.x-angle)/(stair.x-stair.y);
+  float s=fraction*heights.x;
+  float along=clamp(s,0.0,heights.x);
+  float first=heights.y*flight.z, landing=first+flight.w;
+  float y=heights.w;
+  if(along<first)y=heights.z-flight.y*(along/flight.z)-flight.y;
+  else if(along>=landing)y-=flight.y*((along-landing)/flight.z)+flight.y;
+  y-=.05;
+  float inner=mix(stair.z,stair.w,clamp(fraction,0.0,1.0))-flight.x*.5-.5;
+  return max(max(inner-radius,y-p.y),max(p.y-(y+5.0),max(-s-.5,s-heights.x-.6)));
+}
+float pierCut(vec3 p){
+  vec4 pier=params[8], size=params[9];
+  vec2 q=p.xz-pier.xy;
+  vec2 plan=vec2(dot(q,pier.zw)-size.x*.5-.55,dot(q,vec2(pier.w,-pier.z)));
+  return max(box2(plan,vec2(size.x*.5,size.y*.5+.3)),max(-1.5-p.y,p.y-(size.z+.3)));
+}
+float island(vec3 p){
+  float r=length(p.xz), a=atan(p.z,p.x);
+  vec2 dir=p.xz/max(r,.001);
+  float layer=(p.y+1.25*noise3(vec3(p.x*.05,3.7,p.z*.05)))/2.3;
+  float radius=20.9-.74*(floor(layer)+smoothstep(.8,1.0,fract(layer)));
+  radius+=2.3*noise3(vec3(dir*1.15,.37))+1.1*noise3(vec3(dir*2.9,p.y*.045+1.1));
+  float col=a/6.2831853*104.0+.9*noise3(vec3(dir*3.0,p.y*.06));
+  uint column=uint(mod(floor(col),104.0))+77u;
+  uint h=column*747796405u+2891336453u;
+  h=((h>>((h>>28u)+4u))^h)*277803737u;
+  float brightness=float((h>>22u)^h)/4294967295.0;
+  radius+=(1.0-.65*smoothstep(7.0,13.0,p.y))*(.55*brightness-.3*abs(fract(col)*2.0-1.0));
+  radius+=.5*noise3(p*.21)+.2*noise3(p*.66+3.1)+.42*max(-p.y-.3,0.0);
+  float d=-smoothMin(-(r-radius)*.7,plateau(p.xz)-p.y,1.1);
+  for(int i=0;i<48;i++){
+    if(i>=int(params[1].w))break;
+    vec4 b=params[10+i];
+    float dist=length((p-b.xyz)*vec3(1,1.25,1));
+    if((dist-b.w*1.85)*.75>d+.55)continue;
+    float rock=(dist-b.w*(1.0+.2*noise3(p*.8+b.xyz)))*.75;
+    d=smoothMin(d,rock,.55);
+  }
+  return max(d,max(-stairCut(p,a,r),-pierCut(p)));
+}
+void main(){
+  ivec3 dimensions=ivec3(params[1].xyz);
+  int i=int(gl_FragCoord.x)+int(gl_FragCoord.y)*rowWidth;
+  if(i>=dimensions.x*dimensions.y*dimensions.z){color=vec4(0);return;}
+  ivec3 cell=ivec3(i%dimensions.x,(i/dimensions.x)%dimensions.y,i/(dimensions.x*dimensions.y));
+  float value=island(params[0].xyz+vec3(cell)*params[0].w);
+  uint bits=floatBitsToUint(value);
+  color=vec4(uvec4(bits,bits>>8u,bits>>16u,bits>>24u)&uvec4(255u))/255.0;
+}`;
+
+function buildIslandWebGL(gl, progress) {
+  progress('Sculpting the basalt sea stack in WebGL 2…', 0.13);
+  const grid = { ox: -33.2, oy: -9.6, oz: -33.2, cell: .55, nx: 122, ny: 64, nz: 122 };
+  const boulders = makeBoulders();
+  const count = grid.nx * grid.ny * grid.nz;
+  const width = 1024, height = Math.ceil(count / width);
+  const program = stormGLProgram(gl, stormScreenVertex, AURA_FIELD_GL);
+  const texture = gl.createTexture(), framebuffer = gl.createFramebuffer(), vao = gl.createVertexArray();
+  const bytes = new Uint8Array(width * height * 4);
+  try {
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, width, height);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+      throw new Error('Could not allocate the basalt field render target.');
+    }
+    const params = sdfParams(grid, boulders);
+    params.set([grid.nx, grid.ny, grid.nz, boulders.length], 4);
+    gl.viewport(0, 0, width, height);
+    gl.disable(gl.DITHER);
+    gl.useProgram(program);
+    gl.bindVertexArray(vao);
+    gl.uniform4fv(gl.getUniformLocation(program, 'params[0]'), params);
+    gl.uniform1i(gl.getUniformLocation(program, 'rowWidth'), width);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+    if (gl.getError() !== gl.NO_ERROR) throw new Error('WebGL 2 could not read the basalt field.');
+  } finally {
+    gl.enable(gl.DITHER);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteVertexArray(vao);
+    gl.deleteFramebuffer(framebuffer);
+    gl.deleteTexture(texture);
+    gl.deleteProgram(program);
+  }
+  const field = makeField(new Float32Array(bytes.buffer, 0, count), grid);
+  field.rock = surfaceNets(field);
+  if (field.rock.tris.length === 0) throw new Error('The basalt field was empty.');
+  return field;
+}
+
+const AURA_GL_MATERIALS = new Float32Array([
+  .22,.24,.24,0, .83,.82,.76,0, .42,.42,.39,0, .17,.18,.18,0,
+  .96,.57,.25,.8, .29,.46,.42,0, .68,.49,.21,0, .64,.79,.7,.05,
+  1,.79,.45,1.4, .34,.24,.14,0, .22,.27,.31,0, .42,.20,.14,0,
+  .71,.69,.6,0, .35,.31,.25,0, .45,.31,.17,0, .54,.49,.39,0,
+  .72,.21,.16,0, .78,.87,1,1, .45,.45,.40,0, .3,.32,.31,0,
+  .23,.19,.13,0, .49,.34,.22,0, .31,.43,.45,0, .15,.16,.14,0,
+]);
+
+function buildAuraGrass(field){
+  const grass = makeGrass(field, 3200), mesh = new Mesh();
+  const a = { mat: 0 };
+  for (let i = 0; i < grass.data.length; i += 8) {
+    const [x, y, z, yaw, length, width] = grass.data.subarray(i,i+6);
+    const dx = Math.cos(yaw)*width, dz = Math.sin(yaw)*width;
+    const n = [0,1,0], u = mesh.vert([x-dx,y,z-dz],n,0,0,a);
+    const v = mesh.vert([x+dx,y,z+dz],n,1,0,a);
+    const tip = mesh.vert([x+dx*2,y+length,z+dz*2],n,.5,1,a);
+    mesh.tri(u,v,tip);
+  }
+  return mesh.build();
+}
+
+function createAuraWebGL(canvas, renderer, scene, field) {
+  renderer.init();
+  const models = stormModelArray();
+  const mesh = (data, options = {}) => ({
+    geometry: renderer.geometry(data.vb, data.ib), model: models, ...options,
+  });
+  const meshes = [mesh(scene.mesh), mesh(buildAuraGrass(field), {grass: true}), mesh(scene.glass, {glass: true})];
+  const waveA = new Float32Array(64), waveB = new Float32Array(64);
+  const rand = mulberry32(1447);
+  const waveSeeds = Array.from({length:16}, (_,i) => {
+    const angle = (rand()-.5) * (i === 0 ? .3 : 3.5) - 1.18;
+    const k = TAU / (48 * .80 ** i);
+    return {x: Math.cos(angle), z: Math.sin(angle), k, phase:rand()*TAU};
+  });
+  const openings = new Float32Array(TOWER_OPENINGS.flatMap(o => [o.ang,o.yb,o.w*.5,o.hr]));
+  const lightPosition = new Float32Array(48), lightColor = new Float32Array(48);
+  const state = {
+    layoutMode:1, reversed:true, profile:0, materials:AURA_GL_MATERIALS,
+    waveA, waveB, waveCount:16, dampCove:0, shore:[0,0,19.7],
+    openings, openingCount:TOWER_OPENINGS.length, towerAxis:[L.tower.x,L.tower.z],
+    lightPosition, lightColor,
+  };
+  const impacts = new Array(8).fill(0);
+  function rotate(offset, angle, x, z, y, pivot) {
+    const c=Math.cos(angle), s=Math.sin(angle);
+    models.set([c,0,-s,0, 0,1,0,0, s,0,c,0,
+      pivot ? x-c*x-s*z : x, y, pivot ? z+s*x-c*z : z, 1],offset);
+  }
+  const compat = {
+    resize(width,height) { canvas.width=width;canvas.height=height; },
+    draw(S, G) {
+      waveSeeds.forEach(({x,z,k,phase},i) => {
+        const n=i*4;
+        waveA.set([x*k,z*k,Math.sqrt(9.81*k),i===0 ? S.swellAmp*.82 : S.Hs*.16*.79**(i-1)],n);
+        waveB.set([x,z,.42,phase],n);
+      });
+      const buoyHeight=stormWaveHeight([L.buoy.x,L.buoy.z],S.time,waveA,waveB,16);
+      rotate(16, S.lensAngle, L.tower.x, L.tower.z, 0, true);
+      rotate(32, S.vaneAngle, L.tower.x, L.tower.z, 0, true);
+      rotate(48, S.buoyYaw, L.buoy.x, L.buoy.z, buoyHeight, false);
+      const horizon = [0.15+S.dusk*.16,0.21+S.dusk*.045,.27].map(v=>v*(1-S.storm*.32));
+      Object.assign(state,{
+        viewProjection:S.viewProj, eye:S.eye, cameraForward:S.fwd, cameraRight:S.right, cameraUp:S.up,
+        cameraTan:[S.tanX,S.tanY], wind:S.windDir, time:S.time, storm:S.storm, fog:.0021+S.storm*.006,
+        dusk:S.dusk, moon:S.moonDir, horizon, zenith:[.039,.066,.10], flash:S.flashLight,
+        flashPos:S.flashPos, lamp:S.lens, beamAngle:S.lensAngle, beamOn:S.beamOn, blink:S.buoyLamp,
+        bolt:S.boltVisible ? G.boltLines : null, rainCount:[350,700,1200,1700][G.q],
+        oceanCenter:[S.eye[0],S.eye[2]],
+        lightCount:stormLightArrays(S.lights.map(l=>({p:l.p,r:l.r,c:l.c,power:Math.min(l.i*.26,1.4)})),lightPosition,lightColor),
+      });
+      renderer.draw(state, meshes);
+      for (let i=0;i<8;i++) {
+        const a=(i+.5)*TAU/8-Math.PI;
+        const h=stormWaveHeight([Math.cos(a)*20,Math.sin(a)*20],S.time,waveA,waveB,16);
+        impacts[i]=Math.max(0,h-.3)*S.storm*850;
+      }
+      G.onProbe?.({impacts, buoyH:buoyHeight, camH:stormWaveHeight([S.eye[0],S.eye[2]],S.time,waveA,waveB,16),spawns:0});
+    },
+    dispose(){renderer.dispose();},
+  };
+  return { compat, canvas, q:2, renderScale:1, frame:0, W:0, H:0 };
+}
+async function initGPU() {
+  if (!navigator.gpu) throw new Error('WebGPU is unavailable.');
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null)
     ?? await navigator.gpu.requestAdapter();
-  if (!adapter) { showFallback('No WebGPU adapter', 'The browser supports WebGPU but did not provide a GPU adapter. It may be blocked or disabled for this device.', 'Try enabling hardware acceleration, updating your graphics driver, or using another browser.'); return null; }
+  if (!adapter) throw new Error('No WebGPU adapter is available.');
   const device = await adapter.requestDevice({ label: 'storm-lighthouse' });
   device.lost.then((info) => {
-    if (info.reason === 'destroyed') return;
-    App.lost = true;
-    $('lostMsg').textContent = `Reason: ${info.message || info.reason || 'unknown'}. You can try restarting the renderer.`;
-    $('lost').hidden = false;
+    if (info.reason !== 'destroyed' && App.G?.device === device) restartRenderer(true);
   });
   device.onuncapturederror = (ev) => { console.error('WebGPU error:', ev.error.message); };
   return device;
 }
 
-async function main() {
-  const canvas = $('gpu');
-  App.mobile = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
-  if (!('gpu' in navigator)) { showFallback('WebGPU is not available', 'This browser does not expose navigator.gpu, so the scene cannot start.', `User agent: ${navigator.userAgent}`); return; }
+async function prepareAuraScene(field) {
+  progress('Building the lighthouse, cottage, stair and pier…', 0.28);
+  await sleep0();
+  const { m, glass } = buildScene(field);
+  const grass = makeGrass(field, CAP.grass);
+  progress('Mapping the shoreline for surf and spray…', 0.36);
+  await sleep0();
+  const shore = buildShore(field);
+  App.sceneData = { mesh: m.build(), glass: glass.build(), grass, shore };
+  App.stats = { triangles: m.tris + glass.tris, vertices: m.n, grassBlades: grass.count, emitters: shore.emitters.length };
+  App.field = field;
+}
+
+function newAuraCanvas() {
+  const old = $('gpu');
+  const canvas = old.cloneNode(false);
+  old.replaceWith(canvas);
+  return canvas;
+}
+
+async function startAuraRenderer(preferWebGL = false) {
+  delete document.documentElement.dataset.renderer;
+  if (!preferWebGL) {
+    let device;
+    try {
+      const canvas = newAuraCanvas();
+      progress('Requesting a GPU adapter…', 0.03);
+      device = await initGPU();
+      device.pushErrorScope('validation');
+      if (!App.sceneData) {
+        progress('Sculpting the basalt sea stack (GPU signed distance field)…', 0.08);
+        const { field, mesh } = await buildIsland(device, message => progress(message, 0.2));
+        field.rock = mesh;
+        await prepareAuraScene(field);
+      }
+      const result = await createRenderer(device, canvas, App.sceneData, progress);
+      const setupError = await device.popErrorScope();
+      if (setupError) throw new Error(setupError.message);
+      document.documentElement.dataset.renderer = 'webgpu';
+      return result;
+    } catch (error) {
+      device?.destroy();
+      console.warn('[Storm Lighthouse] WebGPU unavailable, switching to WebGL 2.', error.message);
+    }
+  }
+
+  const canvas = newAuraCanvas();
+  const renderer = new StormWebGL2(canvas);
   try {
-    progress('Requesting a GPU adapter…', 0.03);
-    const device = await initGPU();
-    if (!device) return;
-    progress('Sculpting the basalt sea stack (GPU signed distance field)…', 0.08);
-    const island = await buildIsland(device, (m) => progress(m, 0.2));
-    const F = island.field; F.rock = island.mesh;
-    App.field = F;
-    progress('Building the lighthouse, cottage, stair and pier…', 0.28);
-    await sleep0();
-    const { m, glass } = buildScene(F);
-    const grass = makeGrass(F, CAP.grass);
-    progress('Mapping the shoreline for surf and spray…', 0.36);
-    await sleep0();
-    const shore = buildShore(F);
-    App.sceneData = { mesh: m.build(), glass: glass.build(), grass, shore };
-    App.stats = { triangles: m.tris + glass.tris, vertices: m.n, grassBlades: grass.count, emitters: shore.emitters.length };
-    App.G = await createRenderer(device, canvas, App.sceneData, progress);
+    if (!App.sceneData) {
+      await sleep0();
+      const field = buildIslandWebGL(renderer.gl, progress);
+      await prepareAuraScene(field);
+    }
+    const result = createAuraWebGL(canvas, renderer, App.sceneData, App.field);
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      if (App.G !== result) return;
+      App.lost = true;
+      $('lostMsg').textContent = 'The WebGL 2 context was interrupted. Restart the renderer to continue.';
+      $('lost').hidden = false;
+    }, { once:true });
+    document.documentElement.dataset.renderer = 'webgl2';
+    return result;
+  } catch (error) {
+    renderer.dispose();
+    throw error;
+  }
+}
+
+async function main() {
+  App.mobile = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 600;
+  try {
+    App.G = await startAuraRenderer();
     App.G.onProbe = onProbe;
     App.G.mobile = App.mobile;
-    if (App.mobile) setQuality(App.G, 1);
-    if (QP.has('q')) setQuality(App.G, clamp(+QP.get('q'), 0, 3));
+    setQuality(App.G, QP.has('q') ? clamp(+QP.get('q'), 0, 3) : App.mobile ? 1 : 2);
     App.storm = App.stormTarget = QP.has('storm') ? clamp(+QP.get('storm'), 0, 1) : 0.62;
-    setupUI(); setupInput(canvas);
+    setupUI(); setupInput(App.G.canvas);
     goPreset(QP.has('cam') ? clamp(+QP.get('cam'), 0, 7) : 0, true);
     refreshButtons();
     progress('Starting the storm…', 1);
     $('loading').hidden = true; $('ui').hidden = false;
     window.__lhReady = true;
-    requestAnimationFrame(frame);
+    auraFrameId = requestAnimationFrame(frame);
   } catch (err) {
     console.error(err);
-    showFallback('The renderer failed to start', String(err && err.message ? err.message : err).slice(0, 600), 'If this persists, please try another browser with WebGPU support.');
+    showFallback('The renderer failed to start', String(err && err.message ? err.message : err).slice(0, 600), 'This scene requires WebGPU or WebGL 2.');
   }
 }
 
-async function restartRenderer() {
+async function restartRenderer(preferWebGL = false) {
   $('lost').hidden = true;
   $('loading').hidden = false;
-  App.lost = true; // stop the old frame loop before the canvas is reconfigured
-  try { App.G?.device.destroy(); } catch (e) { /* already gone */ }
+  App.lost = true;
+  cancelAnimationFrame(auraFrameId);
+  const previous = App.G;
+  App.G = null;
+  previous?.compat?.dispose();
+  previous?.device?.destroy();
   try {
-    const device = await initGPU(true);
-    if (!device) return;
-    App.G = await createRenderer(device, $('gpu'), App.sceneData, progress);
+    App.G = await startAuraRenderer(preferWebGL);
     App.G.onProbe = onProbe; App.G.mobile = App.mobile;
+    setQuality(App.G, previous?.q ?? 2);
+    setupInput(App.G.canvas);
     App.lost = false; lastT = 0;
     $('loading').hidden = true;
-    requestAnimationFrame(frame);
+    auraFrameId = requestAnimationFrame(frame);
   } catch (err) { showFallback('Restart failed', String(err.message || err)); }
 }
-$('lostRetry').onclick = restartRenderer;
+$('lostRetry').onclick = () => restartRenderer();
 $('lostReload').onclick = () => location.reload();
+$('fbRetry').onclick = () => location.reload();
 
 // QA / automation hooks
 window.__lh = {
@@ -4491,7 +5288,7 @@ window.__lh = {
     cam(eye, target, fov) { const g = camFromEyeTarget(eye, target, fov); App.camGoal = g; App.cam = JSON.parse(JSON.stringify(g)); },
     lens(a) { App.lensOverride = a; },
     bolt(o) { triggerLightning(true, o); },
-    async frame(dt = 1 / 60) { stepAndRender(dt); await App.G.device.queue.onSubmittedWorkDone(); return App.time; },
+    async frame(dt = 1 / 60) { stepAndRender(dt); await App.G.device?.queue.onSubmittedWorkDone(); return App.time; },
     log() { return App.filmLog; },
     resetLog() { App.filmLog = []; },
     audio: (log, sec) => renderFilmAudio(log, sec),
