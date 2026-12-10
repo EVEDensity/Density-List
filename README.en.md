@@ -36,6 +36,7 @@ Open a pull request with your single-turn proof and a demo. For real-time 3D, in
 
 ## Published reels
 
+<!-- champions -->
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -51,7 +52,6 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 </td>
 <td width="50%" valign="top">
 
-<!-- champion:02 -->
 ### 02 · Storm Lighthouse · One Take
 
 20 seconds · 1080p at 60 fps · Claude Opus 5.5 · [auraunii](https://github.com/auraunii)
@@ -59,11 +59,11 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
 [Demo MP4](challenges/02/auraunii-v1/video.mp4) · [Prompt](challenges/02/auraunii-v1/prompt.txt)
-<!-- /champion:02 -->
 
 </td>
 </tr>
 </table>
+<!-- /champions -->
 
 ## Run locally
 

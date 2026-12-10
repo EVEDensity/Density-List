@@ -143,21 +143,30 @@ function render(lang, id, champion, asset) {
   ].join('\n');
 }
 
-function replaceBlock(text, id, body) {
-  const start = `<!-- champion:${id} -->`;
-  const end = `<!-- /champion:${id} -->`;
+function table(cells) {
+  const rows = [];
+  for (let index = 0; index < cells.length; index += 2) {
+    const pair = cells.slice(index, index + 2).map(cell => `<td width="50%" valign="top">\n\n${cell.trim()}\n\n</td>`);
+    rows.push(`<tr>\n${pair.join('\n')}\n</tr>`);
+  }
+  return `<table>\n${rows.join('\n')}\n</table>`;
+}
+
+function replaceBoard(text, body) {
+  const start = '<!-- champions -->';
+  const end = '<!-- /champions -->';
   const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
   if (!pattern.test(text)) throw new Error(`Missing ${start}`);
   return text.replace(pattern, `${start}\n${body.trim()}\n${end}`);
 }
 
 const previous = await readJson(statePath).catch(() => ({}));
-const readme = await readFile(pages[0].file, 'utf8');
-const marked = [...readme.matchAll(/<!-- champion:(\d\d) -->/g)].map(match => match[1]);
-const next = { ...previous };
+const next = {};
+const rendered = { zh: [], en: [] };
 let changed = false;
+const reels = (await readdir(new URL('../reels/', import.meta.url))).filter(name => idPattern.test(name)).sort();
 
-for (const reel of marked) {
+for (const reel of reels) {
   const loaded = await loadReel(reel);
   if (!loaded) continue;
   const counts = loaded.versions.length > 1 ? await voteCounts(reel, loaded.versions) : {};
@@ -174,11 +183,12 @@ for (const reel of marked) {
     : await upload(reel, champion.version, fileURLToPath(new URL(`../${champion.videoPath}`, import.meta.url)));
   if (saved?.version !== champion.version || saved?.asset !== asset) changed = true;
   next[reel] = { version: champion.version, asset };
-  for (const page of pages) {
-    const source = await readFile(page.file, 'utf8');
-    if (!source.includes(`<!-- champion:${reel} -->`)) continue;
-    await writeFile(page.file, replaceBlock(source, reel, render(page.lang, reel, champion, asset)));
-  }
+  for (const page of pages) rendered[page.lang].push(render(page.lang, reel, champion, asset));
+}
+
+for (const page of pages) {
+  const source = await readFile(page.file, 'utf8');
+  await writeFile(page.file, replaceBoard(source, table(rendered[page.lang])));
 }
 
 if (changed) await writeFile(statePath, `${JSON.stringify(next, null, 2)}\n`);

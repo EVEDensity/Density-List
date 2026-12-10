@@ -36,6 +36,7 @@ GitHub ID 是 octocat，展示名和署名都是 Octocat，所用模型填「实
 
 ## 已发布作品
 
+<!-- champions -->
 <table>
 <tr>
 <td width="50%" valign="top">
@@ -51,7 +52,6 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 </td>
 <td width="50%" valign="top">
 
-<!-- champion:02 -->
 ### 02 · 风暴灯塔 · 一镜到底
 
 20 秒 · 1080p / 60 fps · Claude Opus 5.5 · [auraunii](https://github.com/auraunii)
@@ -59,11 +59,11 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
 [演示 MP4](challenges/02/auraunii-v1/video.mp4) · [提示词](challenges/02/auraunii-v1/prompt.txt)
-<!-- /champion:02 -->
 
 </td>
 </tr>
 </table>
+<!-- /champions -->
 
 ## 本地运行
 
