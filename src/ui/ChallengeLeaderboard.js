@@ -1,5 +1,4 @@
 import { i18n } from '../i18n.js';
-import { publicUrl } from '../publicUrl.js';
 import { votingAvailable } from './voteApi.js';
 import { championFor, loadReelVotes, voteChanges, voteReady } from './reelVotes.js';
 
@@ -21,7 +20,6 @@ function rankChampions(archive) {
       champions.set(handle, {
         name: author.name,
         url: `https://github.com/${profile[1]}`,
-        avatar: author.avatar,
         count: 1,
       });
     }
@@ -30,7 +28,7 @@ function rankChampions(archive) {
   return [...champions.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-function championRow({ name, url, avatar, count }) {
+function championRow({ name, url, count }) {
   const item = document.createElement('li');
   const link = document.createElement('a');
   link.className = 'leaderboard-row';
@@ -47,7 +45,7 @@ function championRow({ name, url, avatar, count }) {
   image.width = 36;
   image.height = 36;
   image.addEventListener('error', () => image.remove(), { once: true });
-  image.src = avatar ? publicUrl(avatar) : `${url}.png?size=80`;
+  image.src = `${url}.png?size=80`;
   portrait.append(image);
 
   const label = document.createElement('span');
