@@ -1,0 +1,27 @@
+{
+  "published": true,
+  "title": {
+    "en": "Storm Lighthouse",
+    "zh": "风暴灯塔"
+  },
+  "author": {
+    "name": "qwjcool",
+    "credit": "qwjcool",
+    "avatar": "",
+    "profiles": {
+      "github": "https://github.com/rqwj",
+      "x": "https://x.com/qwjcool"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "HI 3D 模型制作",
+    "model": "Gemini Neo",
+    "harness": "pi"
+  },
+  "notes": [
+  ]
+}
