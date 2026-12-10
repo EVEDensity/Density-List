@@ -11,7 +11,7 @@ async function requestProvider(url, { body, token, basic } = {}) {
     body: form ? body : body && JSON.stringify(body),
     headers,
     signal: AbortSignal.timeout(12000),
-    redirect: 'error',
+    redirect: 'manual',
   });
   if (!response.ok) throw Object.assign(new Error('OAuth provider request failed'), { status: response.status });
   return response.json();
