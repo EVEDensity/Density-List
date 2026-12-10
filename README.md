@@ -51,13 +51,15 @@ https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97
 </td>
 <td width="50%" valign="top">
 
-### 02 · 黑玻璃湾
+<!-- champion:02 -->
+### 02 · 风暴灯塔 · 一镜到底
 
-37 秒 · 1080p / 30 fps · GPT 6.2 Astra · [Density](https://github.com/EVEDensity)
+20 秒 · 1080p / 60 fps · Claude Opus 5.5 · [auraunii](https://github.com/auraunii)
 
-https://github.com/user-attachments/assets/260f1a04-5d6e-45e8-8ab6-959e3144811a
+https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
-[原片 MP4](reels/02/video.mp4) · [原始提示词](reels/02/prompt.txt)
+[演示 MP4](challenges/02/auraunii-v1/video.mp4) · [提示词](challenges/02/auraunii-v1/prompt.txt)
+<!-- /champion:02 -->
 
 </td>
 </tr>
