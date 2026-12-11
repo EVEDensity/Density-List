@@ -12,7 +12,7 @@
 **Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
 
 <!-- leaderboard -->
-<p><img src="docs/images/boards/leaderboard-head-en.svg" width="100%" alt="CHALLENGE BOARD, From current votes" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-en-auraunii-eab764ae.svg" width="100%" alt="auraunii, 1 reel, 02 · Blackglass Sound" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-en-evedensity-5f9194f0.svg" width="100%" alt="Density, 1 reel, 01 · Infinite Poolrooms" align="top"></a></p>
+<p><img src="docs/images/boards/leaderboard-head-en.svg" width="100%" alt="CHALLENGE BOARD, From current votes" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-en-evedensity-0d3de6c0.svg" width="100%" alt="Density, 2 reels, 01 · Infinite Poolrooms, 03 · Sea-Mirror Station" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-en-auraunii-61ef06be.svg" width="100%" alt="auraunii, 1 reel, 02 · Blackglass Sound" align="top"></a></p>
 <!-- /leaderboard -->
 
 ## Submit a challenge entry
@@ -22,17 +22,20 @@ Copy the whole block to an AI that can edit a repository and open a pull request
 ```text
 Submit a challenge to Density-List for me. Once the materials are complete, edit my fork and open the pull request yourself. Do not stop at instructions.
 
-First check that this message includes all four: the work’s HTML, a demo video, the full prompt that generated the work, and the tape to challenge (title or number). Ask for anything missing in one question. Do not edit the repo, open a pull request, or invent a scene until they are present. prompt.txt must store the prompt that generated the work, not this submission text.
+First check that this message includes the work’s HTML, a demo video, and the full prompt that generated the work. Ask for anything missing in one question. Do not edit the repo, open a pull request, or invent a scene until they are present. prompt.txt must store the prompt that generated the work, not this submission text.
+
+If the message names an existing tape to challenge, submit a challenge. If it is a new tape, do not ask which tape to challenge. Use the next number under reels/.
 
 When those are present, ask once for my GitHub ID, display name, credit, and model, and whether to add X, Bilibili, Douyin, or Xiaohongshu besides GitHub. If I say no, keep only the GitHub URL. Then write the files.
 
-Match the tape under reels/ and put this version in challenges/<reel>/<my GitHub ID in lowercase>-v1/. If that folder already exists, use the next version number. If you are not already in a fork of EVEDensity/Density-List, fork it, clone it, and work on a new branch. Keep every change inside the new folder.
+If you are not already in a fork of EVEDensity/Density-List, fork it, clone it, and work on a new branch.
 
-Write these yourself:
-- experience.html — one file, CSS and JS inline, opened directly in a browser, using the HTML I gave you.
-- prompt.txt — the prompt that generated the work.
-- entry.json — the name, credit, model, and profiles I just gave you.
-If you include video.mp4 or video.webm, watch the video and set note times from the real cuts. Do not invent them. entry.json must include notes. Each note has t in seconds, plus slug and text in both Chinese and English. Without notes, that version’s screening panel shows no timeline.
+Challenge: match a published tape under reels/ and put this version in challenges/<reel>/<my GitHub ID in lowercase>-v1/. If that folder already exists, use the next version number. Keep every change inside the new folder. Write experience.html, prompt.txt, and entry.json. entry.json uses the name, credit, model, and profiles I just gave you.
+
+New tape: use reels/<next number>/. Write experience.html, prompt.txt, video.mp4, and reel.json. Set published to true, give the title in Chinese and English, and use the author details I just gave you. Do not put it under challenges/.
+
+experience.html is one file, CSS and JS inline, using the HTML I gave you. prompt.txt is the prompt that generated the work.
+If there is a video, watch it and set note times from the real cuts. Do not invent them. Put notes in entry.json or reel.json. Each note has t in seconds, plus slug and text in both Chinese and English. Without notes, the screening panel shows no timeline.
 For real-time 3D, WebGL 2 is enough. If you use WebGPU, fall back to WebGL 2 for the same scene when startup fails.
 
 Before opening the pull request, run npm run challenge:check -- origin/main from the repo root. Fix failures first. Put the version folder in the pull request body, then tell me the link and the folder you used.
@@ -68,6 +71,19 @@ https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 03 · Sea-Mirror Station
+
+36 seconds · 1080p at 30 fps · [Density](https://github.com/EVEDensity)
+
+https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
+
+[Original MP4](reels/03/video.mp4) · [Original prompt](reels/03/prompt.txt)
+
+</td>
+</tr>
 </table>
 <!-- /champions -->
 
@@ -95,5 +111,5 @@ The source code is licensed under the [Apache License 2.0](LICENSE).
 Thank you to the authors who put their work in this archive.
 
 <!-- thanks -->
-<p><img src="docs/images/boards/thanks-head-en-9a068792.svg" width="99%" alt="THANK YOU, By works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-en-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-6ae8e573.svg" width="5%" alt="Bilibili" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-d13494b8.svg" width="5%" alt="Douyin" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="Xiaohongshu" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-en-evedensity-count-f9d71eb6.svg" width="22%" alt="2 works" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-en-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-auraunii-count-c6868962.svg" width="22%" alt="1 work" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-en-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-rqwj-count-cd422300.svg" width="22%" alt="1 work" align="top"></p>
+<p><img src="docs/images/boards/thanks-head-en-9a068792.svg" width="99%" alt="THANK YOU, By works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-en-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-6ae8e573.svg" width="5%" alt="Bilibili" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-d13494b8.svg" width="5%" alt="Douyin" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="Xiaohongshu" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-en-evedensity-count-640ff2b3.svg" width="22%" alt="3 works" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-en-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-auraunii-count-c6868962.svg" width="22%" alt="1 work" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-en-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-rqwj-count-cd422300.svg" width="22%" alt="1 work" align="top"></p>
 <!-- /thanks -->

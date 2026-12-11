@@ -12,7 +12,7 @@
 **Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
 <!-- leaderboard -->
-<p><img src="docs/images/boards/leaderboard-head-zh.svg" width="100%" alt="踢馆排行榜，按当前票数" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-zh-auraunii-624663a9.svg" width="100%" alt="auraunii，1 卷，02 · 黑玻璃湾" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-zh-evedensity-b1bae591.svg" width="100%" alt="Density，1 卷，01 · 无尽泳池" align="top"></a></p>
+<p><img src="docs/images/boards/leaderboard-head-zh.svg" width="100%" alt="踢馆排行榜，按当前票数" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-zh-evedensity-ef4b1581.svg" width="100%" alt="Density，2 卷，01 · 无尽泳池，03 · 海镜车站" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-zh-auraunii-8ed00d17.svg" width="100%" alt="auraunii，1 卷，02 · 黑玻璃湾" align="top"></a></p>
 <!-- /leaderboard -->
 
 ## 踢馆投稿
@@ -22,19 +22,22 @@
 ```text
 请帮我向 Density-List 提交踢馆。材料齐了之后，直接在我的 Fork 上改文件并打开 Pull Request。不要只给我步骤。
 
-先检查这条消息里有没有这四样：作品 HTML、演示视频、生成该作品的完整提示词、要挑战的磁带（名称或编号）。缺哪样就一次问齐。材料没齐时不要改仓库，不要开 PR，也不要编造场景。prompt.txt 只能保存生成作品的那条提示词，不能保存这段投稿说明。
+先检查这条消息里有没有这三样：作品 HTML、演示视频、生成该作品的完整提示词。缺哪样就一次问齐。材料没齐时不要改仓库，不要开 PR，也不要编造场景。prompt.txt 只能保存生成作品的那条提示词，不能保存这段投稿说明。
+
+如果消息写明要挑战已有磁带，就走踢馆。如果这是新的一卷，而不是挑战已有作品，不要追问“挑战哪一卷”，用 reels/ 里的下一个编号新建目录。
 
 材料齐了以后，一次问完这些，再开始写文件：
 - GitHub ID、展示名、署名、所用模型
 - 除了 GitHub，要不要加上 X、哔哩哔哩、抖音或小红书。我说没有，就只保留 GitHub 地址。
 
-然后对照仓库 reels/ 选定磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID 小写>-v1/。这个目录已经有投稿时，版本号往后加。当前不在 EVEDensity/Density-List 的 Fork 里时，先 Fork、克隆到新分支再改。改动只放在这个新目录里。
+当前不在 EVEDensity/Density-List 的 Fork 里时，先 Fork、克隆到新分支再改。
 
-下面由你写好：
-- experience.html · 单文件作品，CSS 和 JS 内联，浏览器直接打开即可运行。内容来自我给你的 HTML。
-- prompt.txt · 完整保存生成该作品的提示词。
-- entry.json · 用我刚回答的名字、署名、模型和主页。
-如果附带 video.mp4 或 video.webm，先看视频里的真实切点再写 notes，不要编时间。entry.json 必须写 notes。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文。没有 notes，这一版的放映面板不会显示分段注记。
+踢馆：对照仓库 reels/ 选定已发布的磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID 小写>-v1/。这个目录已经有投稿时，版本号往后加。改动只放在这个新目录里。写 experience.html、prompt.txt 和 entry.json。entry.json 用我刚回答的名字、署名、模型和主页。
+
+新的一卷：目录是 reels/<下一个编号>/。写 experience.html、prompt.txt、video.mp4 和 reel.json。reel.json 里 published 为 true，标题写中英文，作者信息用我刚回答的内容。不要放进 challenges/。
+
+experience.html 是单文件作品，CSS 和 JS 内联，内容来自我给你的 HTML。prompt.txt 完整保存生成该作品的提示词。
+有视频时，先看视频里的真实切点再写 notes，不要编时间。notes 写在 entry.json 或 reel.json 里。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文。没有 notes，放映面板不会显示分段注记。
 实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
 
 提交前在仓库根目录运行 npm run challenge:check -- origin/main。检查失败就先改，通过后再打开 PR。PR 正文写上版本目录。完成后告诉我链接，以及文件放在了哪个文件夹。
@@ -70,6 +73,19 @@ https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 03 · 海镜车站
+
+36 秒 · 1080p / 30 fps · [Density](https://github.com/EVEDensity)
+
+https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
+
+[原片 MP4](reels/03/video.mp4) · [原始提示词](reels/03/prompt.txt)
+
+</td>
+</tr>
 </table>
 <!-- /champions -->
 
@@ -97,5 +113,5 @@ Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运�
 谢谢把作品放进这卷档案的作者。
 
 <!-- thanks -->
-<p><img src="docs/images/boards/thanks-head-zh-ab41131a.svg" width="99%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-zh-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-6ae8e573.svg" width="5%" alt="哔哩哔哩" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-d13494b8.svg" width="5%" alt="抖音" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="小红书" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-zh-evedensity-count-8d2404cf.svg" width="22%" alt="2 份" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-zh-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-auraunii-count-76826cd8.svg" width="22%" alt="1 份" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-zh-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-rqwj-count-a9714de2.svg" width="22%" alt="1 份" align="top"></p>
+<p><img src="docs/images/boards/thanks-head-zh-ab41131a.svg" width="99%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-zh-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-6ae8e573.svg" width="5%" alt="哔哩哔哩" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-d13494b8.svg" width="5%" alt="抖音" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="小红书" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-zh-evedensity-count-fde3cba5.svg" width="22%" alt="3 份" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-zh-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-auraunii-count-76826cd8.svg" width="22%" alt="1 份" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-zh-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-c71d9ff3.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-rqwj-count-a9714de2.svg" width="22%" alt="1 份" align="top"></p>
 <!-- /thanks -->

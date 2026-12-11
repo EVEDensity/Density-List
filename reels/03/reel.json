@@ -1,0 +1,76 @@
+{
+  "published": true,
+  "title": {
+    "en": "Sea-Mirror Station",
+    "zh": "海镜车站"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "WebGPU 实时渲染"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": { "zh": "镜面", "en": "Mirror" },
+      "text": {
+        "zh": "暮色里的浅海像镜子。站台和红白电车停在水面上，字幕写出 Sea-Mirror Station。",
+        "en": "The shallow sea is a mirror at dusk. The platform and the red-and-cream train sit on the water under the title Sea-Mirror Station."
+      }
+    },
+    {
+      "t": 8,
+      "slug": { "zh": "近轨", "en": "Rails" },
+      "text": {
+        "zh": "镜头贴到半没在水里的钢轨。电车占满画面，车窗和车头灯倒映在水上。",
+        "en": "The camera comes down onto the half-submerged rails. The train fills the frame, windows and headlights reflected in the water."
+      }
+    },
+    {
+      "t": 12,
+      "slug": { "zh": "站牌", "en": "Nameplate" },
+      "text": {
+        "zh": "候车棚、木椅、红色邮筒，和写着 SEA-MIRROR STATION 的站牌。",
+        "en": "The shelter, wooden bench, red postbox, and the nameplate that reads SEA-MIRROR STATION."
+      }
+    },
+    {
+      "t": 16,
+      "slug": { "zh": "航拍", "en": "Overhead" },
+      "text": {
+        "zh": "升到高处。电车离开站台，在水面上拖出两道尾迹。",
+        "en": "From above, the train leaves the platform and draws two wakes across the water."
+      }
+    },
+    {
+      "t": 24,
+      "slug": { "zh": "入夜", "en": "Nightfall" },
+      "text": {
+        "zh": "回到站台侧面。月亮出来，站台灯和车厢窗灯亮着，倒影还在。",
+        "en": "Back beside the platform. The moon is up, the lamps and carriage windows are lit, and the reflection holds."
+      }
+    },
+    {
+      "t": 28,
+      "slug": { "zh": "星河", "en": "Starfield" },
+      "text": {
+        "zh": "夜空出现银河。车灯和站台灯成为海面上的光源。",
+        "en": "The Milky Way comes out. The headlights and station lamps are the lights on the sea."
+      }
+    }
+  ]
+}
