@@ -1,0 +1,153 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: the
+Sea-Mirror Station—an endless, glass-calm shallow ocean reflecting the sky
+like a mirror, crossed by half-submerged railway tracks, a solitary vintage
+waiting platform with warm glowing lamps, and a retro electric train gliding
+quietly through the water. I want the highest visual quality you can achieve,
+and the sky, mirror reflections, and nostalgic twilight atmosphere must be as
+breathtaking as the train and station itself.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no CDN, no image, model, or audio files, no network
+  requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All geometry, textures, clouds, stars, and noise are generated procedurally
+  in code at load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English.
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE STATION, TRACKS & TRAIN (original nostalgic design, not a copy of any
+specific real-world station)
+- Endless half-submerged railway tracks stretching to the horizon in both
+  directions: twin steel rails just breaking the shallow water surface,
+  weathered wooden sleepers visible just beneath the clear water, and
+  receding steel catenary poles carrying sagging overhead power lines.
+- A solitary island station platform rising slightly above the waterline:
+  weathered stone and concrete curbing, a dark-timber waiting shelter with a
+  pitched corrugated roof, a wooden bench, a vintage enameled station
+  nameplate, two warm glowing globe streetlamps, a small red postbox, and a
+  railway signal lamp.
+- A 3-car vintage electric commuter train (cream and muted crimson livery)
+  gliding smoothly along the submerged rails: detailed bogies, roof-mounted
+  pantograph touching the overhead wire, bright warm twin headlights, red
+  tail lamps, and illuminated warm-amber passenger windows showing subtle
+  interior silhouettes of seats and hanging straps.
+- Seamless train motion: the train approaches from the distant horizon, slows
+  gently as it passes or briefly pauses at the station, and glides away into
+  the opposite horizon on a smooth loop.
+- No part may intersect another part. Check clearances between train cars,
+  platform edge, pantograph, and overhead wires.
+
+THE ENVIRONMENT (WEBGPU COMPUTE-DRIVEN)
+- An endless, ankle-deep mirror-calm sea stretching seamlessly to the horizon
+  over a softly rippled submerged sandbed.
+- A WGSL compute-shader 2D wave/wake heightfield covering a bounded domain
+  (about 120 m x 60 m) centered around the station and tracks: undisturbed
+  water stays glassy and mirror-like, while the train's wheels carve a crisp,
+  expanding V-shaped bow wake and gentle trailing ripples that radiate
+  outward and lap against the platform stone. Apply smooth absorbing edge
+  damping around the simulation perimeter (and smoothly fade wake normals to
+  flat outside the domain) so waves never bounce off grid edges or show
+  rectangular seams.
+- GPU-driven water spray particles updated via WGSL compute shaders and
+  storage buffers (zero per-frame CPU uploads): fine sunlit/lit mist and
+  droplet arcs kicked up softly from beneath the train's wheels as it slices
+  through the shallow water.
+- A vast procedural sky dome with sculpted, glowing cumulus clouds along the
+  horizon, Rayleigh + Mie sunset scattering, and a crisp starfield, Milky Way
+  band, and pale crescent moon emerging as dusk deepens into night.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, compute-shader
+  separable bloom (tuned for soft, nostalgic halation around the train
+  headlights, cabin windows, and station lamps), ACES filmic tone mapping,
+  and blue-noise / interleaved-gradient dithering against banding.
+- Strict multi-pass rendering order to guarantee artifact-free mirror
+  reflections and zero WebGPU MSAA read/write validation errors:
+  1. Planar Reflection Pass: render the sky, clouds, station, poles, and
+     train from a vertically mirrored camera into a dedicated single-sampled
+     HDR reflection texture. Do NOT use the optional `@builtin(clip_distances)`
+     extension; instead, clip geometry below the waterline via `if (worldPos.y < 0.0) { discard; }`
+     in the fragment shader. Flip `frontFace` (or disable backface culling)
+     in the reflection pipeline so the Y-mirrored winding order never turns
+     reflected geometry inside-out or invisible.
+  2. Shadow Map Pass: render a PCF-filtered depth map with an orthographic
+     frustum tightly fitted to an ~80 m region around the station and
+     passing train (fading shadows smoothly near the frustum edges) so
+     station and train shadows stay crisp without horizon texel aliasing.
+  3. Opaque Main Pass: render the station, train, tracks, submerged sleepers,
+     and shallow seabed into the 4x MSAA HDR color and depth targets.
+  4. Resolve opaque color and single-sampled depth into readable textures.
+  5. Water Surface Pass: sample the planar reflection texture (perturbed by
+     the compute wake normals) blended via accurate Fresnel with the
+     refracted submerged seabed/sleepers and subtle shallow-water tint.
+- Anti-aliased distant geometry in WGSL: use screen-space derivatives
+  (`fwidth`) and distance-based width clamping on the receding rails,
+  sleepers, and overhead catenary wires so distant lines never shimmer or
+  break into moire noise.
+- Physically based materials in WGSL: painted train enamel, brushed steel
+  rails, weathered wet concrete, warm timber, glowing emissive glass, and
+  mirror-smooth water.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize the entire atmospheric soundscape in real time using generated
+  noise buffers, biquad filters, resonant oscillators, and a Web Audio
+  `ConvolverNode` loaded with a procedurally generated, soft open-air
+  horizon impulse response (free of feedback howling):
+  - Mirror-sea ambience: ultra-gentle, low-pass filtered shallow water
+    lapping against the platform steps and a soft, warm evening breeze.
+  - Passing train: rhythmic filtered rail clacks ("da-dum, da-dum"), a soft
+    electric motor hum, and a watery wake swoosh—all dynamically attenuated
+    and panned based on the train's live distance to the camera.
+  - Nostalgic station chime: an occasional, soft, distant metallic crossing
+    bell or warm two-tone station chime fading gently into the horizon
+    reverb when the train approaches.
+- All audio layers respond subtly to the "Twilight" slider (warmer breeze at
+  sunset; deeper stillness at starry night).
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting to prevent clipping or clicks.
+
+INTERACTION
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth damping.
+- Camera height clamping: keep the camera strictly above the water surface
+  (minimum ~0.25 m above waterline) so orbiting never clips under the sea.
+- A "Twilight" slider that smoothly transitions from pastel late-afternoon
+  clouds (bright sky-blue mirror) through vivid pink-and-gold sunset
+  (glowing clouds, warm station lamps turning on) to deep starry midnight
+  (Milky Way reflected perfectly in the dark sea, illuminated solely by the
+  train's warm windows, headlights, and station globe lamps), updating sky,
+  reflections, lighting, and audio live. Default to ~60% Twilight on load
+  (luminous pink-violet sunset dusk with glowing warm lamps and train
+  windows reflecting vividly in the water) so the opening frame has immediate
+  emotional impact while leaving headroom in both directions.
+- Buttons: Audio on/off, Summon/Pause Train, Auto-rotate, Quality
+  (Low/Medium/High/Ultra), Fullscreen, Hide UI. Keyboard shortcuts for each.
+- Eight camera presets with smooth transitions: Hero platform, Waterline
+  mirror (ultra-low angle skimming the sea), Train close-up, Endless tracks
+  (looking straight down the submerged rails), Waiting shelter, Overhead
+  aerial, Distant horizon, Starry silhouette.
+- Automatic quality reduction (scaling resolution, reflection texture size,
+  and spray particle count) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation status),
+  and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- It should look and sound like a frame from a high-end animated film or
+  dreamcore art piece, from every camera angle and at every Twilight slider
+  position, with razor-sharp sky reflections and hypnotic train wakes.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result from several
+  angles, and fix what looks wrong (broken or inside-out mirror reflections,
+  wake bouncing at grid borders, blocky shadows, shimmering distant rails,
+  camera dipping underwater, intersections, blown-out bloom, static water,
+  or harsh/clipping audio).
+
+Deliver the complete file.

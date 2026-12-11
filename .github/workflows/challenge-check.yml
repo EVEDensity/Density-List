@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'challenges/**'
+      - 'reels/**'
       - '.github/workflows/challenge-check.yml'
       - 'scripts/check-challenge-pr.js'
       - 'scripts/challenge-submission.js'

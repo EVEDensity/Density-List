@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { reelIdPattern, submissionFiles, validateChallengeSubmission, versionPattern } from './challenge-submission.js';
+import { isAllowedReelFile, reelIdPattern, submissionFiles, validateChallengeSubmission, validatePublishedReel, versionPattern } from './challenge-submission.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
@@ -41,6 +41,38 @@ async function check(base) {
       problems.push(...issues.map(issue => `${folder}：${issue}`));
     } catch (error) {
       problems.push(`${folder}：无法读取投稿目录（${error.code ?? error.message}）`);
+    }
+  }
+
+  const existed = file => {
+    try {
+      git('cat-file', '-e', `${baseCommit}:${file}`);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const reelChanges = git('diff', '--name-status', '--no-renames', '-z', baseCommit, 'HEAD', '--', 'reels/').split('\0');
+  const newReels = new Set();
+  for (let i = 0; i + 1 < reelChanges.length; i += 2) {
+    const [status, file] = reelChanges.slice(i, i + 2);
+    const [, reel, name, ...extra] = file.split('/');
+    const validPath = file.startsWith('reels/') && reelIdPattern.test(reel ?? '') && extra.length === 0 && isAllowedReelFile(name);
+    if (!validPath) {
+      if (status !== 'D' && file) problems.push(`${file}：新磁带只接受 reel.json、prompt.txt、experience.html 和视频`);
+      continue;
+    }
+    if (!existed(`reels/${reel}/reel.json`)) newReels.add(reel);
+  }
+  for (const reel of newReels) {
+    const folder = path.join(root, 'reels', reel);
+    if (!existsSync(folder)) continue;
+    count++;
+    try {
+      const issues = await validatePublishedReel(folder);
+      problems.push(...issues.map(issue => `reels/${reel}：${issue}`));
+    } catch (error) {
+      problems.push(`reels/${reel}：无法读取磁带目录（${error.code ?? error.message}）`);
     }
   }
 
