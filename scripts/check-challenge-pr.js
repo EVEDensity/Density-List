@@ -46,7 +46,7 @@ async function check(base) {
 
   const existed = file => {
     try {
-      git('cat-file', '-e', `${baseCommit}:${file}`);
+      execFileSync('git', ['cat-file', '-e', `${baseCommit}:${file}`], { cwd: root, stdio: 'ignore' });
       return true;
     } catch {
       return false;
@@ -54,6 +54,7 @@ async function check(base) {
   };
   const reelChanges = git('diff', '--name-status', '--no-renames', '-z', baseCommit, 'HEAD', '--', 'reels/').split('\0');
   const newReels = new Set();
+  const seenReels = new Set();
   for (let i = 0; i + 1 < reelChanges.length; i += 2) {
     const [status, file] = reelChanges.slice(i, i + 2);
     const [, reel, name, ...extra] = file.split('/');
@@ -62,6 +63,8 @@ async function check(base) {
       if (status !== 'D' && file) problems.push(`${file}：新磁带只接受 reel.json、prompt.txt、experience.html 和视频`);
       continue;
     }
+    if (seenReels.has(reel)) continue;
+    seenReels.add(reel);
     if (!existed(`reels/${reel}/reel.json`)) newReels.add(reel);
   }
   for (const reel of newReels) {
