@@ -145,8 +145,7 @@ function render(lang, id, champion, asset) {
     picture,
     '',
     ...(idea ? [zh ? `提示词思路由 ${ideaLink} 老师提供。` : `Prompt idea by ${ideaLink}.`, ''] : []),
-    asset,
-    '',
+    ...(asset ? [asset, ''] : []),
     `[${videoLabel}](${champion.videoPath}) · [${promptLabel}](${champion.promptPath})`,
     '',
   ].join('\n');
@@ -197,9 +196,17 @@ for (const reel of reels) {
     fps: champion.fps || media.fps,
     gate: media.gate || champion.gate,
   });
-  const asset = saved?.version === champion.version && saved.asset
-    ? saved.asset
-    : await upload(reel, champion.version, fileURLToPath(new URL(`../${champion.videoPath}`, import.meta.url)));
+  // The attachment service may reject workflow tokens. The repository film
+  // and prompt links should remain available even when embedding fails.
+  let asset = saved?.version === champion.version ? saved.asset : undefined;
+  if (asset === undefined) {
+    try {
+      asset = await upload(reel, champion.version, fileURLToPath(new URL(`../${champion.videoPath}`, import.meta.url)));
+    } catch {
+      asset = null;
+      console.warn('::warning::No inline attachment for reel ' + reel + '. Using the repository video link.');
+    }
+  }
   if (saved?.version !== champion.version || saved?.asset !== asset) changed = true;
   next[reel] = { version: champion.version, asset };
   for (const page of pages) rendered[page.lang].push(render(page.lang, reel, champion, asset));

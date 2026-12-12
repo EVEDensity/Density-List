@@ -131,15 +131,10 @@ input[type=range]:focus-visible{outline:1px dashed var(--dim);outline-offset:4px
 
 <div class="overlay" id="fallback" role="alertdialog" aria-labelledby="fbTitle">
   <div class="card">
-    <h2 id="fbTitle">WebGPU is not available</h2>
-    <p id="fbMsg">This scene renders with raw WebGPU, which this browser does not currently expose.</p>
-    <ul>
-      <li><b>Chrome / Edge 113+</b> on Windows, macOS, ChromeOS and Android: make sure hardware acceleration is on (<code>chrome://settings/system</code>) and check <code>chrome://gpu</code>.</li>
-      <li><b>Safari 26+</b> on macOS, iOS and iPadOS: WebGPU is on by default. On older versions enable it under <i>Settings → Safari → Advanced → Feature Flags</i>.</li>
-      <li><b>Firefox 141+</b> on Windows (and newer on macOS): WebGPU is on by default; elsewhere set <code>dom.webgpu.enabled</code> in <code>about:config</code>.</li>
-      <li>On Linux Chrome you may need <code>--enable-unsafe-webgpu --enable-features=Vulkan</code>.</li>
-      <li>Some corporate policies, remote desktops and blocklisted GPU drivers disable WebGPU. Updating the graphics driver often helps.</li>
-    </ul>
+    <h2 id="fbTitle">Unable to start the 3D scene</h2>
+    <p id="fbMsg">This scene needs WebGPU or WebGL 2. Enable graphics acceleration and try again.</p>
+    <button class="btn" id="retryGraphics">Retry</button>
+    <button class="btn" id="backGraphics">Go back</button>
     <div class="detail" id="fbDetail"></div>
   </div>
 </div>
@@ -2888,12 +2883,14 @@ async function initGPU(scene, progress, camPos0) {
   let device;
   try { device = await adapter.requestDevice({ label: 'senbon-torii' }); }
   catch (e) { throw new FallbackError('The GPU adapter refused to create a device: ' + (e && e.message)); }
+  pendingDevice = device;
   const G = { adapter, device, lost: false, running: false, p: {} };
   device.lost.then((info) => onDeviceLost(G, info));
   device.addEventListener('uncapturederror', (ev) => {
     const m = (ev.error && ev.error.message) || String(ev.error);
     if (ERRORS.length < 50) ERRORS.push(m);
-    console.error('[WebGPU] ' + m);
+    if (G === activeRenderer() && G.running) startGL(ev.error).catch(fatal);
+    else console.warn('[WebGPU] ' + m);
   });
   const canvas = $('gfx'), ctx = canvas.getContext('webgpu');
   if (!ctx) throw new FallbackError('This browser could not create a WebGPU canvas context.');
@@ -3589,8 +3586,12 @@ function initUI() {
     }
     e.preventDefault();
   });
+  bindPointer($('gfx'));
+  syncNightUI();
+}
+function bindPointer(cv) {
   // pointer: drag orbit, right/shift drag pan, pinch zoom
-  const cv = $('gfx'), pts = new Map();
+  const pts = new Map();
   let pinch = null;
   const pinchState = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; };
   cv.addEventListener('pointerdown', (e) => {
@@ -3623,7 +3624,513 @@ function initUI() {
 // =====================================================================================
 //  Frame loop
 // =====================================================================================
+// WebGL 2 path. Keep the same generated meshes, light positions and camera as WebGPU.
+// Positions use the original reverse-Z projection, remapped to GL clip depth.
+function initGL2(scene,canvas) {
+  const gl = canvas.getContext('webgl2',{alpha:false, antialias:false, powerPreference:'high-performance'});
+  if (!gl) throw new FallbackError('Both WebGPU and WebGL 2 are unavailable.');
+  const f32 = new Float32Array(176);
+  const renderer = {canvas, f32, u32:new Uint32Array(f32.buffer), segData:[], shadowSize:2048,
+    gateCount:GATES.length, toriiCount:scene.toriiMesh.i.length, gl, resize, draw};
+  const hdr = !!gl.getExtension('EXT_color_buffer_float');
+  const header = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2DShadow;
+uniform mat4 vp, sunVP, invVP;
+uniform vec4 eye, fog, weather, moon, lamps[12], wind;
+uniform vec3 rightAxis, upAxis, sky, horizon, ambient;
+uniform vec2 pixel;
+uniform float exposure, lampScale;
+vec4 clip(vec3 p){
+  vec4 q=vp*vec4(p,1.);
+  q.z=2.*q.z-q.w;
+  return q;
+}
+float hash(vec2 p){
+  vec3 k=fract(p.xyx*vec3(.1031,.103,.0973));
+  k+=dot(k,k.yzx+33.33);
+  return fract((k.x+k.y)*k.z);
+}
+`;
+  const vertexHeader = header + `vec2 corner(){
+  return vec2((gl_VertexID==1||gl_VertexID==2||gl_VertexID==4)?1.:-1.,
+              (gl_VertexID==0||gl_VertexID==1||gl_VertexID==3)?-1.:1.);
+}
+`;
+  function program(vs,fs) {
+    const p = gl.createProgram();
+    for (const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader,(type===gl.VERTEX_SHADER?vertexHeader:header)+src);gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(p,shader);gl.deleteShader(shader);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    const u={};
+    for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+      const key=gl.getActiveUniform(p,i).name.replace('[0]','');
+      u[key]=gl.getUniformLocation(p,key);
+    }
+    return {p,u};
+  }
+  const surfaceVS=`
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec2 tex;
+layout(location=3) in vec4 attribs;
+layout(location=4) in vec4 base;
+layout(location=5) in vec4 variation;
+uniform bool gate;
+out vec3 P,N;
+out vec2 uv;
+out vec4 info,local;
+void main(){
+  P=pos; N=normal; uv=tex; info=attribs; local=vec4(pos,0.);
+  if(gate){
+    float s=sin(base.w),c=cos(base.w);
+    mat3 rot=mat3(vec3(s,0.,-c),vec3(0,1,0),vec3(c,0.,s));
+    local=vec4(pos,attribs.x);
+    local.y+=attribs.y*(variation.x-1.)*3.4;
+    P=base.xyz+rot*local.xyz;
+    N=rot*normal;
+    info=vec4(10.,variation.z,-local.x,variation.y);
+  }
+  #ifdef SHADOW
+  gl_Position=sunVP*vec4(P,1.);
+  gl_Position.z=gl_Position.z*2.-gl_Position.w;
+  #else
+  gl_Position=clip(P);
+  #endif
+}`;
+  const foliageVS=`
+layout(location=0) in vec4 c;
+layout(location=1) in vec4 b;
+layout(location=2) in vec4 n;
+layout(location=3) in vec4 seed;
+out vec3 P,N;
+out vec2 uv;
+out vec4 info,local;
+void main(){
+  uv=corner(); N=n.xyz;
+  P=c.xyz+(normalize(cross(b.xyz,N))*uv.x*b.w+b.xyz*uv.y)*c.w;
+  P+=(wind.xyz+.3)*sin(eye.w*1.3+seed.x*41.+P.x*.3)*.008*(uv.y+1.);
+  info=vec4(11.+n.w,seed.yz,seed.x);local=vec4(P,0.);
+  gl_Position=clip(P);
+}`;
+  const materialFS=`
+in vec3 P,N;
+in vec2 uv;
+in vec4 info,local;
+uniform sampler2D grain;
+uniform vec2 lampPath[12];
+uniform vec4 runs[6];
+float lanternShadow(vec2 sd,vec2 lamp){
+  if(abs(sd.y)>2.09)return 1.;
+  float t=(sign(lamp.y)*2.22-sd.y)/(lamp.y-sd.y);
+  float s=mix(sd.x,lamp.x,t);
+  for(int i=0;i<6;i++){
+    vec4 g=runs[i];
+    if(s<g.x-.2||s>g.y+.2)continue;
+    float r=abs(s-g.x-clamp(round((s-g.x)/g.z),0.,g.w-1.)*g.z);
+    float pen=.012+.16*t;
+    return .055+.945*smoothstep(.122-pen,.122+pen,r);
+  }
+  return 1.;
+}
+uniform sampler2DShadow shadows;
+out vec4 color;
+float visibility(vec3 p,vec3 n){
+  vec3 tc=(sunVP*vec4(p+n*.022,1.)).xyz;
+  if(max(abs(tc.x),abs(tc.y))>.995)return .85;
+  return texture(shadows,vec3(tc.xy*.5+.5,tc.z-.00021));
+}
+float maple(vec2 u){
+  float a=atan(u.x,u.y),r=length(u);
+  float lobe=pow(.5+.5*cos(7.*a),2.);
+  return (.51+.45*lobe)*(1.-.33*smoothstep(1.8,3.14,abs(a)))+.026*sin(a*47.)-r;
+}
+vec2 ripple(vec2 p){
+  vec2 grad=vec2(0.);
+  for(int i=0;i<3;i++){
+    vec2 v=p*(2.4+1.1*float(i))+float(i)*3.23;
+    float h=hash(floor(v));
+    vec2 d=fract(v)-.3-.4*fract(vec2(11.,31.)*h);
+    float phase=fract(eye.w*weather.z*(.55+.5*h)+h*13.);
+    float x=(length(d)-.3*phase)*40.;
+    grad+=d/max(length(d),.001)*cos(x)*exp(-x*x*.08)*pow(1.-phase,2.);
+  }
+  return grad;
+}
+void main(){
+  int m=int(info.x+.5);
+  vec3 v=eye.xyz-P;
+  float dist=length(v);v/=max(.001,dist);
+  vec3 n=N*inversesqrt(max(dot(N,N),1e-6));
+  vec2 st=local.xz+local.y*vec2(.17,.78);
+  vec4 a=texture(grain,st*.18);
+  vec4 b=texture(grain,st*1.82);
+  float s=info.w;
+  vec3 albedo=vec3(.075,.067,.048);
+  float gloss=.03,shine=48.,wet=0.;
+  #ifdef LEAVES
+  float x=abs(uv.x), y=uv.y*.5+.5;
+  if(m==11){
+    if(maple(uv)<0.)discard;
+    albedo=mix(vec3(.43,.013,.004),vec3(.93,.15,.012),s);
+  }else if(m==12){
+    if(x>1.-y*.72||a.g+.42*b.r<.49+.32*x)discard;
+    albedo=vec3(.026,.066,.047);
+  }else{
+    if(x>.045&&(x>sin(3.14*y)||abs(fract(y*16.-x*1.25)-.5)>.31*(1.-x*.65)))discard;
+    albedo=vec3(.09,.19,.023);
+  }
+  if(dot(n,v)<0.)n=-n;
+  #else
+  if(m==10){
+    float part=local.w;
+    bool black=part<.5||(part>5.5&&(n.y>.4||uv.y>.58))||abs(part-2.)<.5||(part<1.5&&local.y<.60);
+    vec4 lines=texture(grain,vec2(local.x+local.z,local.y*.09)*1.45+s);
+    albedo=black?vec3(.015,.012,.013):mix(vec3(.45,.028,.009),vec3(.83,.076,.012),s);
+    albedo*=.68+.35*lines.r+.22*a.g;
+    gloss=black?.15:.08;shine=95.;
+    n=normalize(n+.035*(lines.rgb-.5));
+  }else if(m==1||m==9){
+    float puddle=smoothstep(.38,.62,a.r*.72+.28*b.g);
+    float tile=fract((uv.x+1.75)*1.142857+.5*mod(floor(s),2.));
+    float rim=min(min(tile,1.-tile),abs(uv.y));
+    albedo=vec3(.093,.084,.079)*(.55+.48*b.r+.24*a.b);
+    albedo*=mix(.49,1.,smoothstep(.0,.044,rim));
+    wet=smoothstep(.6,1.,n.y)*(.42+.58*puddle);
+    if(m==9){albedo=vec3(.014,.022,.021);wet=1.;}
+    n.xz+=wet*(ripple(P.xz)*.08*(1.-smoothstep(6.,19.,dist))+(b.gb-.5)*.04);
+    n=normalize(n);gloss=.22+.66*wet;shine=42.+156.*wet;
+    vec2 cell=P.xz*2.4;
+    float leaf=hash(floor(cell));
+    if(leaf>.89&&maple((fract(cell)-.5)*6.)>0.){
+      albedo=vec3(.62,.045,.009);wet=.06;
+    }
+  }else if(m==2||m==3){
+    float moss=smoothstep(.47,.68,a.g+.15*b.r+.1*n.y);
+    albedo=mix(vec3(.19,.177,.158),vec3(.032,.054,.013),moss)*(.48+.79*b.r);
+    n=normalize(n+.13*(b.rgb-.5));
+  }else if(m==4){
+    float bars=step(.065,min(uv.x,1.-uv.x))*step(.065,min(uv.y,1.-uv.y));
+    vec3 flame=vec3(1.,.62,.32)*lampScale*(.83+.25*b.g)*(.065+bars*2.4);
+    color=vec4(flame*exp(-dist*fog.w),0.);return;
+  }else if(m==5||m==6||m==7){
+    vec4 bark=texture(grain,vec2(P.x+P.z,P.y*.13)*1.43);
+    albedo=vec3(.087,.044,.028)*(.42+bark.g);
+  }else if(m==8){albedo=vec3(.019,.021,.023);}
+  else{albedo=mix(vec3(.047,.028,.013),vec3(.044,.092,.018),a.g)*(.36+b.r);}
+  #endif
+  float lit=visibility(P,n);
+  vec3 L=ambient*(.45+.48*max(n.y,0.))+vec3(.61,.72,1.)*.55*moon.w*lit*max(dot(n,moon.xyz),0.);
+  vec3 spec=vec3(0.);
+  float grazing=pow(max(0.,1.-max(dot(n,v),0.)),4.);
+  for(int i=0;i<12;i++){
+    vec3 r=lamps[i].xyz-P;
+    float d2=dot(r,r);
+    if(d2>110.)continue;
+    r*=inversesqrt(max(.01,d2));
+    float intensity=lamps[i].w*(1.-smoothstep(42.,110.,d2))/(.43+d2);
+    float occlusion=lanternShadow(info.yz,lampPath[i]);
+    float falloff=1.-smoothstep(.42,3.3,-r.y*sqrt(d2));
+    float source=m==10?.145:(m==3?.22:.37);
+    vec3 irradiance=vec3(1.,.48,.18)*intensity*source*occlusion*(.12+.88*falloff);
+    float nl=max(.0,dot(n,r));
+    L+=irradiance*(.012+.93*nl);
+    vec3 h=normalize(v+r);
+    float lobe=pow(max(dot(h,n),0.),shine);
+    spec+=irradiance*nl*gloss*(1.+grazing*3.)*lobe*3.;
+  }
+  vec3 radiance=L*albedo+spec;
+  radiance+=wet*(.07+grazing*.43)*horizon;
+  float trans=exp(-fog.w*dist*(.84+.43*a.g));
+  color=vec4(mix(fog.rgb,radiance,trans),wet*(.26+.72*grazing)*trans);
+}`;
+  const surfaces=program(surfaceVS,materialFS);
+  const shade=program('#define SHADOW\n'+surfaceVS,'void main(){}');
+  const trees=program(foliageVS,'#define LEAVES\n'+materialFS);
+  const particles=program(`
+uniform bool leaves;
+uniform vec3 shelter;
+uniform float eyeOffset;
+uniform vec4 runs[6];
+bool underGate(float s){
+  for(int i=0;i<6;i++)if(s>=runs[i].x&&s<=runs[i].y)return true;
+  return false;
+}
+out vec2 uv;
+out vec4 tint;
+void main(){
+  uv=corner();
+  float id=float(gl_InstanceID);
+  vec3 seed=vec3(hash(vec2(id,5)),hash(vec2(id,9)),hash(vec2(id,12)));
+  vec3 speed=wind.xyz*vec3(.56,0.,.56);
+  float t=eye.w;
+  speed.y=-(8.+6.*seed.z);
+  vec3 off;
+  if(leaves){
+    speed.y=-.46-.6*seed.z;
+    speed.xz*=.34;
+    float spin=t*2.5+id*32.;
+    vec2 q=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*uv;
+    off=(rightAxis*q.x+upAxis*q.y*(.3+.7*abs(sin(spin*.65))))*(.036+.042*seed.y);
+    off+=vec3(.5*sin(t+id),.16*sin(spin),.44*cos(id+t*.8));
+  }else{
+    off=rightAxis*uv.x*.006+speed*uv.y*.009;
+  }
+  vec3 box=vec3(24,15,24);
+  vec3 p=mod(seed*box+speed*t-eye.xyz+box*.5,box)-box*.5;
+  float fade=smoothstep(.45,1.6,length(p))*(1.-smoothstep(8.,12.,length(p)));
+  float along=dot(p.xz,shelter.xy)+shelter.z;
+  float side=dot(p.xz,vec2(-shelter.y,shelter.x))+eyeOffset;
+  if(!leaves && abs(side)<2.35 && p.y<3.4 && underGate(along))fade*=.085;
+  vec3 col=vec3(.28,.35,.45);
+  for(int i=0;i<6;i++){
+    vec3 r=lamps[i].xyz-eye.xyz-p;
+    col+=vec3(1.,.66,.36)*lamps[i].w*.32/(.45+dot(r,r));
+  }
+  tint=leaves?vec4(col*vec3(1.,.077,.009),fade):vec4(col,.32*fade);
+  gl_Position=clip(eye.xyz+p+off);
+}`,`
+uniform bool leaves;
+in vec2 uv;
+in vec4 tint;
+out vec4 color;
+void main(){
+  if(leaves){
+    float a=atan(uv.x,uv.y);
+    if(length(uv)>(.50+.48*pow(.5+.5*cos(7.*a),2.))*(1.-.35*smoothstep(1.8,3.14,abs(a))))discard;
+    color=tint;
+  }else color=vec4(tint.rgb,tint.a*(1.-abs(uv.y))*(1.-abs(uv.x)));
+}`);
+  const fullVS=`out vec2 uv;
+void main(){
+  uv=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);
+  gl_Position=vec4(uv*2.-1.,0.,1.);
+}`;
+  const downsample=program(fullVS,`
+in vec2 uv;
+uniform sampler2D imageTex;
+out vec4 color;
+void main(){
+  vec3 a=vec3(0.);
+  for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2)
+    a+=texture(imageTex,uv+pixel*vec2(x,y)).rgb;
+  color=vec4(max(a*.25-.34,vec3(0.)),1.);
+}`);
+  const composite=program(fullVS,`
+in vec2 uv;
+uniform sampler2D imageTex,depthTex,glowTex;
+out vec4 color;
+vec3 filmic(vec3 x){
+  return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);
+}
+void main(){
+  float depth=texture(depthTex,uv).r;
+  vec4 w=invVP*vec4(uv*2.-1.,max(depth,.00001),1.);
+  vec3 pos=w.xyz/w.w;
+  vec3 ray=normalize(pos-eye.xyz);
+  float dist=length(pos-eye.xyz);
+  vec4 base=texture(imageTex,uv);
+  vec3 col=base.rgb;
+  // Smooth high-contrast diagonal edges without blurring wet stone grain.
+  vec3 north=texture(imageTex,uv+vec2(0,pixel.y)).rgb;
+  vec3 south=texture(imageTex,uv-vec2(0,pixel.y)).rgb;
+  vec3 east=texture(imageTex,uv+vec2(pixel.x,0)).rgb;
+  vec3 west=texture(imageTex,uv-vec2(pixel.x,0)).rgb;
+  vec3 luma=vec3(.299,.587,.114);
+  vec2 grad=vec2(dot(east-west,luma),dot(north-south,luma));
+  vec2 tangent=vec2(-grad.y,grad.x)/max(.001,length(grad));
+  vec3 aa=(texture(imageTex,uv+tangent*pixel*.65).rgb+texture(imageTex,uv-tangent*pixel*.65).rgb)*.5;
+  col=mix(col,aa,.65*smoothstep(.045,.28,length(grad)));
+  if(depth<.000001){
+    col=mix(horizon,sky,clamp(ray.y*1.6,0.,1.));
+    col+=vec3(.45,.52,.72)*pow(max(0.,dot(ray,moon.xyz)),185.);
+  }
+  // Screen-space reflections on rain-slick treads. Reject hits behind the camera.
+  if(base.a>.01&&depth>0.){
+    vec3 dir=reflect(ray,vec3(0,1,0));
+    dir.xz+=.016*vec2(sin(pos.z*37.+eye.w),cos(pos.x*24.-eye.w));
+    for(int i=1;i<=22;i++){
+      float d=.095*float(i)+.019*float(i*i);
+      vec4 q=vp*vec4(pos+dir*d,1.);
+      if(q.w<=0.) break;
+      vec2 xy=q.xy/q.w*.5+.5;
+      if(any(greaterThan(abs(xy-.5),vec2(.5))))break;
+      float dz=q.w-.05/max(.00001,texture(depthTex,xy).r);
+      if(dz>0.&&dz<.14+.10*d){
+        col+=base.a*min(texture(imageTex,xy).rgb,vec3(1.6))*.92;
+        break;
+      }
+    }
+  }
+  // Integrate each lantern's contribution along the visible segment of the viewing ray.
+  vec3 haze=vec3(0.);
+  for(int i=0;i<12;i++){
+    vec3 l=lamps[i].xyz-eye.xyz;
+    float a=dot(ray,l);if(a<=0.)continue;
+    float r=length(l-ray*a);
+    float span=clamp((dist-a+1.9)/3.5,0.,1.);
+    float glow=.012*exp(-r*1.18)*span+.027*exp(-r*3.8)*smoothstep(-.6,.08,dist-a);
+    haze+=vec3(1.,.61,.37)*lamps[i].w*glow*exp(-.046*a);
+  }
+  col+=haze*weather.w*.72;
+  col+=textureLod(glowTex,uv,1.6).rgb*.10+textureLod(glowTex,uv,3.5).rgb*.17+textureLod(glowTex,uv,5.).rgb*.21;
+  vec2 v=uv-.5;
+  col*=1.-.58*dot(v,v);
+  col=pow(filmic(max(vec3(0.),col*exposure*.84)),vec3(.4545));
+  color=vec4(col+(hash(gl_FragCoord.xy)-.5)/255.,1.);
+}`);
+  function attributes(data,first,widths,divisor=0) {
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    const stride=widths.reduce((a,b)=>a+b)*4;
+    let offset=0;
+    widths.forEach((size,j)=>{
+      const loc=first+j;
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,offset);
+      gl.vertexAttribDivisor(loc,divisor);offset+=size*4;
+    });
+  }
+  function mesh(data,instances) {
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    attributes(data.v,0,[3,3,2,4]);
+    if(instances)attributes(instances,4,[4,4],1);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data.i,gl.STATIC_DRAW);
+    return vao;
+  }
+  const world=mesh(scene.staticMesh), gates=mesh(scene.toriiMesh,scene.toriiInst);
+  const plants=gl.createVertexArray();gl.bindVertexArray(plants);
+  attributes(scene.foliage,0,[4,4,4,4],1);
+  gl.bindVertexArray(null);
+  const T=gl.TEXTURE_2D, FB=gl.FRAMEBUFFER;
+  function texture(w,h,depth=false,linear=true) {
+    const tex=gl.createTexture();
+    gl.bindTexture(T,tex);
+    gl.texImage2D(T,0,depth?gl.DEPTH_COMPONENT24:hdr?gl.RGBA16F:gl.RGBA8,w,h,0,
+      depth?gl.DEPTH_COMPONENT:gl.RGBA,depth?gl.UNSIGNED_INT:hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+    gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,linear?gl.LINEAR:gl.NEAREST);
+    gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,linear?gl.LINEAR:gl.NEAREST);
+    gl.texParameteri(T,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(T,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    return tex;
+  }
+  function framebuffer(tex,depth){
+    const fb=gl.createFramebuffer();
+    gl.bindFramebuffer(FB,fb);
+    if(tex)gl.framebufferTexture2D(FB,gl.COLOR_ATTACHMENT0,T,tex,0);
+    else {gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);}
+    if(depth)gl.framebufferTexture2D(FB,gl.DEPTH_ATTACHMENT,T,depth,0);
+    if(gl.checkFramebufferStatus(FB)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete scene framebuffer');
+    return fb;
+  }
+  const noise=gl.createTexture();gl.bindTexture(T,noise);
+  scene.noise2.forEach(({size,data},i)=>gl.texImage2D(T,i,gl.RGBA8,size,size,0,gl.RGBA,gl.UNSIGNED_BYTE,data));
+  gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  let shadow,lightFB,image,depth,glow,worldFB,glowFB,w,h;
+  function resize(){
+    const q=QUALITY[QNAMES[state.qi]],dpr=Math.min(devicePixelRatio,q.dpr);
+    const width=Math.max(16,Math.round(canvas.clientWidth*dpr*q.scale*state.dyn));
+    const height=Math.max(16,Math.round(canvas.clientHeight*dpr*q.scale*state.dyn));
+    if(!shadow||q.shadow!==renderer.shadowSize){
+      gl.deleteTexture(shadow);gl.deleteFramebuffer(lightFB);
+      renderer.shadowSize=q.shadow;
+      shadow=texture(q.shadow,q.shadow,true);
+      gl.texParameteri(T,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
+      gl.texParameteri(T,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+      lightFB=framebuffer(null,shadow);
+    }
+    if(width===w&&height===h)return;
+    renderer.rw=canvas.width=w=width;renderer.rh=canvas.height=h=height;
+    for(const t of [image,depth,glow])gl.deleteTexture(t);
+    for(const f of [worldFB,glowFB])gl.deleteFramebuffer(f);
+    image=texture(w,h);depth=texture(w,h,true,false);worldFB=framebuffer(image,depth);
+    glow=texture(w>>2,h>>2);gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    glowFB=framebuffer(glow,null);
+  }
+  const lights=new Float32Array(48),coordinates=new Float32Array(24),runs=new Float32Array(SEGS.flat());
+  function use({p,u}){
+    gl.useProgram(p);
+    if(u.vp)gl.uniformMatrix4fv(u.vp,false,f32,0,16);
+    if(u.invVP)gl.uniformMatrix4fv(u.invVP,false,f32,16,16);
+    if(u.sunVP)gl.uniformMatrix4fv(u.sunVP,false,f32,32,16);
+    if(u.eye)gl.uniform4fv(u.eye,f32,48,4);
+    if(u.rightAxis)gl.uniform3fv(u.rightAxis,f32,52,3);
+    if(u.upAxis)gl.uniform3fv(u.upAxis,f32,56,3);
+    if(u.weather)gl.uniform4fv(u.weather,f32,68,4);
+    if(u.moon)gl.uniform4fv(u.moon,f32,72,4);
+    if(u.sky)gl.uniform3fv(u.sky,f32,80,3);
+    if(u.horizon)gl.uniform3fv(u.horizon,f32,84,3);
+    if(u.ambient)gl.uniform3fv(u.ambient,f32,88,3);
+    if(u.fog)gl.uniform4fv(u.fog,f32,96,4);
+    if(u.lampScale)gl.uniform1f(u.lampScale,f32[104]/30);
+    if(u.wind)gl.uniform4fv(u.wind,f32,108,4);
+    if(u.lamps)gl.uniform4fv(u.lamps,lights);
+    if(u.shelter){
+      const path=pathAt(f32[118]);
+      gl.uniform3f(u.shelter,path.tx,path.tz,f32[118]);
+      gl.uniform1f(u.eyeOffset,f32[119]);
+    }
+    if(u.lampPath)gl.uniform2fv(u.lampPath,coordinates);
+    if(u.runs)gl.uniform4fv(u.runs,runs);
+    if(u.pixel)gl.uniform2f(u.pixel,1/w,1/h);
+    if(u.exposure)gl.uniform1f(u.exposure,finalParams[0]);
+    function bind(key,i,t){
+      if(!key)return;
+      gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(T,t);gl.uniform1i(key,i);
+    }
+    bind(u.grain,0,noise);bind(u.shadows,1,shadow);
+    bind(u.imageTex,2,image);bind(u.depthTex,3,depth);bind(u.glowTex,4,glow);
+    return u;
+  }
+  function solid(program){
+    const u=use(program);
+    gl.uniform1i(u.gate,0);gl.bindVertexArray(world);
+    gl.drawElements(gl.TRIANGLES,scene.staticMesh.i.length,gl.UNSIGNED_INT,0);
+    gl.uniform1i(u.gate,1);gl.bindVertexArray(gates);
+    gl.drawElementsInstanced(gl.TRIANGLES,scene.toriiMesh.i.length,gl.UNSIGNED_INT,0,GATES.length);
+  }
+  function draw(U){
+    for(let j=0;j<12;j++){
+      const L=LANTERNS[renderer.u32[156+j]],i=j*4;
+      if(!L){lights[i+3]=0;continue;}
+      lights.set(L.light,i);coordinates[2*j]=L.s;coordinates[2*j+1]=L.d;
+      lights[i+3]=f32[104]*.244*L.intensity*(1+.04*Math.sin(state.time*5.+L.seed*32.));
+    }
+    gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+    gl.bindFramebuffer(FB,lightFB);gl.viewport(0,0,renderer.shadowSize,renderer.shadowSize);
+    gl.clearDepth(1);gl.depthFunc(gl.LESS);gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.4,2);solid(shade);gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.bindFramebuffer(FB,worldFB);gl.viewport(0,0,w,h);
+    gl.clearDepth(0);gl.depthFunc(gl.GREATER);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    solid(surfaces);gl.disable(gl.CULL_FACE);
+    use(trees);gl.bindVertexArray(plants);
+    gl.drawArraysInstanced(gl.TRIANGLES,0,6,scene.foliage.length/16);
+    gl.bindVertexArray(null);gl.depthMask(false);gl.enable(gl.BLEND);
+    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);
+    const u=use(particles);
+    gl.uniform1i(u.leaves,0);gl.drawArraysInstanced(gl.TRIANGLES,0,6,U.rainDraw);
+    gl.uniform1i(u.leaves,1);gl.drawArraysInstanced(gl.TRIANGLES,0,6,Math.floor(U.leafCount*.26));
+    gl.disable(gl.BLEND);gl.depthMask(true);gl.disable(gl.DEPTH_TEST);
+    gl.bindFramebuffer(FB,glowFB);gl.viewport(0,0,w>>2,h>>2);
+    use(downsample);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.bindFramebuffer(FB,null);gl.viewport(0,0,w,h);
+    use(composite);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(T,glow);gl.generateMipmap(T);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  return renderer;
+}
+
+
 function resizeIfNeeded(force = false) {
+  if (G.gl) return G.resize();
   const Q = QUALITY[QNAMES[state.qi]], cv = G.canvas, maxD = G.device.limits.maxTextureDimension2D;
   const dpr = Math.min(window.devicePixelRatio || 1, Q.dpr);
   const cw = clamp(Math.round(cv.clientWidth * dpr), 1, maxD), ch = clamp(Math.round(cv.clientHeight * dpr), 1, maxD);
@@ -3689,7 +4196,6 @@ function buildUniforms(dt) {
 }
 function frameLoop(now) {
   if (!G || !G.running) return;
-  requestAnimationFrame(frameLoop);
   const t = now * 0.001;
   let dt = state.last ? t - state.last : 1 / 60;
   state.last = t;
@@ -3701,21 +4207,65 @@ function frameLoop(now) {
   audio.update(dt);
   updateCamera(dt);
   resizeIfNeeded();
-  encodeFrame(G, buildUniforms(dt));
+  const uniforms = buildUniforms(dt);
+  if (G.gl) G.draw(uniforms);
+  else encodeFrame(G, uniforms);
+  scheduleFrame(G);
   perf.statT += dt; perf.frames++;
   if (perf.statT > 0.5) {
     $('stats').textContent = `${Math.round(perf.frames / perf.statT)} fps · ${G.rw}×${G.rh} · ${QNAMES[state.qi]}${state.dyn < 1 ? ' · ' + Math.round(state.dyn * 100) + '% res' : ''}`;
     perf.statT = 0; perf.frames = 0;
   }
 }
+function scheduleFrame(renderer) {
+  requestAnimationFrame(now => {
+    if (renderer !== G || !renderer.running) return;
+    try { frameLoop(now); }
+    catch (error) {
+      if (renderer.gl) fatal(error);
+      else startGL(error).catch(fatal);
+    }
+  });
+}
+const activeRenderer = () => G;
+let pendingDevice = null;
+async function startGL(reason) {
+  if (G?.gl) return;
+  if (G) G.running = false;
+  if (pendingDevice) pendingDevice.destroy();
+  pendingDevice = null;
+  console.info('Switching to WebGL 2', reason?.message || reason);
+  setLoading('Preparing WebGL 2…', .62);
+  // A canvas that has acquired a WebGPU context cannot switch context type.
+  const old = $('gfx'), canvas = old.cloneNode(false);
+  old.replaceWith(canvas);
+  bindPointer(canvas);
+  G = initGL2(SCENE,canvas);
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    G.running = false;
+    $('lostDetail').textContent = 'WebGL 2 context lost.';
+    $('lost').classList.add('show');
+  });
+  G.resize();
+  G.running = true; state.last = 0;
+  frameLoop(performance.now());
+  state.readyMs = Math.round(performance.now());
+  $('loading').classList.add('done');
+}
 function onDeviceLost(G0, info) {
-  G0.running = false; G0.lost = true;
-  console.error('[WebGPU] device lost:', info.reason, info.message);
-  if (info.reason === 'destroyed') return;
-  $('lostDetail').textContent = `Reason: ${info.reason || 'unknown'}${info.message ? ' — ' + info.message : ''}`;
-  $('lost').classList.add('show');
+  if (G0 !== G || info.reason === 'destroyed') return;
+  G0.lost = true;
+  startGL(info).catch(fatal);
 }
 async function startRenderer() {
+  try {
+    if (!navigator.gpu) throw new FallbackError('No WebGPU');
+    await startGPU();
+  }
+  catch (error) { await startGL(error); }
+}
+async function startGPU() {
   const c = camState.cur, cp = Math.cos(c.pitch);
   const p0 = [c.tx + c.dist * cp * Math.sin(c.yaw), c.ty + c.dist * Math.sin(c.pitch), c.tz + c.dist * cp * Math.cos(c.yaw)];
   G = await initGPU(SCENE, setLoading, p0);
@@ -3723,13 +4273,17 @@ async function startRenderer() {
   resizeIfNeeded(true);
   setLoading('Warming up the rain…', 0.97);
   G.running = true; state.last = 0;
-  requestAnimationFrame(frameLoop);
-  await G.device.queue.onSubmittedWorkDone();
+  const gpu = G;
+  frameLoop(performance.now());
+  await gpu.device.queue.onSubmittedWorkDone();
+  if (G !== gpu) return;
+  if (ERRORS.length) throw Error(ERRORS[0]);
   await new Promise((r) => setTimeout(r, 120));
   state.readyMs = Math.round(performance.now());
   $('loading').classList.add('done');
 }
 async function restartRenderer() {
+  if (G?.gl) { location.reload(); return; }
   $('lost').classList.remove('show');
   $('loading').classList.remove('done'); $('ldErr').textContent = '';
   setLoading('Restarting the renderer…', 0.6);
@@ -3738,7 +4292,10 @@ async function restartRenderer() {
 }
 function fatal(e) {
   console.error(e);
-  if (e instanceof FallbackError) { showFallback(e.message); return; }
+  if (SCENE || e instanceof FallbackError) {
+    showFallback(e.message);
+    return;
+  }
   $('ldStatus').textContent = 'Something went wrong while starting the renderer.';
   $('ldErr').textContent = String((e && e.message) || e);
 }
@@ -3769,11 +4326,13 @@ window.__senbon = {
   skip: (mask) => { if (G) G.skip = mask | 0; },
   simulateDeviceLoss: () => { const g = G; onDeviceLost(g, { reason: 'unknown', message: 'simulated for testing' }); try { g.device.destroy(); } catch (e) { /* ignore */ } },
   debug: () => ({ gates: GATES.slice(0, 3).concat(GATES.slice(60, 62)), inst: Array.from(SCENE.toriiInst.slice(0, 24)), gateCount: G && G.gateCount, toriiIdx: G && G.toriiCount, verts: SCENE.toriiMesh.v.length / 12 }),
-  stats: () => ({ fps: Math.round(state.fps), render: G ? [G.rw, G.rh] : null, quality: QNAMES[state.qi], dyn: state.dyn, cam: camState.pos.map((v) => +v.toFixed(2)), errors: ERRORS.slice(), report: SCENE && SCENE.report, timing: G && G.timing, readyMs: state.readyMs }),
+  stats: () => ({ renderer: G ? (G.gl ? 'webgl2' : 'webgpu') : null, fps: Math.round(state.fps), render: G ? [G.rw, G.rh] : null, quality: QNAMES[state.qi], dyn: state.dyn, cam: camState.pos.map((v) => +v.toFixed(2)), errors: ERRORS.slice(), report: SCENE && SCENE.report, timing: G && G.timing, readyMs: state.readyMs }),
 };
 
 async function main() {
   initUI();
+  $('retryGraphics').onclick = () => location.reload();
+  $('backGraphics').onclick = () => history.length > 1 ? history.back() : window.close();
   const qs = new URLSearchParams(location.search);
   const mobile = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700;
   state.qi = mobile ? 1 : 2;
@@ -3782,12 +4341,6 @@ async function main() {
   if (qs.has('night')) { setNight(+qs.get('night')); state.night = state.nightTarget; }
   setPreset(qs.has('preset') ? clamp(+qs.get('preset') - 1, 0, 7) : 0, true);
   if (qs.has('noui')) toggleUI(true);
-  if (!('gpu' in navigator) || !navigator.gpu) {
-    showFallback(window.isSecureContext === false
-      ? 'WebGPU requires a secure context (https:// or a local file). This page was opened from an insecure origin.'
-      : 'navigator.gpu is not defined in this browser.');
-    return;
-  }
   try {
     setLoading('Shaping the mountain path…', 0.03);
     await nextFrame();

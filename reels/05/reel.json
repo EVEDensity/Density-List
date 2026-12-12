@@ -22,7 +22,7 @@
     "ratio": "16:9",
     "fps": 60,
     "gate": "1080p",
-    "process": "WebGPU 实时渲染"
+    "process": "WebGPU / WebGL 2"
   },
   "notes": [
     {

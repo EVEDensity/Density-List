@@ -1,0 +1,36 @@
+name: Test WebGL 2 fallback
+on:
+  pull_request:
+    branches: [main]
+    paths: ['reels/*/experience.html', 'challenges/*/*/experience.html', 'scripts/check-webgl-fallback.cjs', '.github/workflows/check-webgl-fallback.yml']
+  push:
+    branches: [main]
+    paths: ['reels/*/experience.html', 'challenges/*/*/experience.html', 'scripts/check-webgl-fallback.cjs', '.github/workflows/check-webgl-fallback.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/check-webgl-fallback.cjs
+            /reels/*/experience.html
+            /challenges/*/*/experience.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+      - name: Run changed WebGPU scenes with WebGPU disabled
+        env:
+          NODE_PATH: ${{ runner.temp }}/browser/node_modules
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-webgl-fallback.cjs
