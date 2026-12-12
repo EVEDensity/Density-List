@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, lstat } from 'node:fs/promises';
 import path from 'node:path';
 
 export const reelIdPattern = /^(0[1-9]|[1-9]\d+)$/;
@@ -16,6 +16,47 @@ export const submissionFiles = new Set([
 
 const isText = value => typeof value === 'string' && value.trim().length > 0;
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+async function validateDetails(folder, entries, data, challenge, problems) {
+  const videos = ['video.mp4', 'video.webm'].filter(file => entries.has(file));
+  if (videos.length > 1) problems.push('只保留一份演示视频');
+  for (const name of videos) {
+    if (entries.get(name).isFile() && !(await lstat(path.join(folder, name))).size) problems.push(name + ' 为空');
+  }
+  const avatar = data.author?.avatar;
+  if (avatar != null) {
+    const valid = isText(avatar) && (challenge
+      ? /^avatar\.(png|jpg|webp)$/.test(avatar) && entries.has(avatar)
+      : /^\/[\w.-]+\.(png|jpg|webp)$/.test(avatar));
+    const file = valid && (challenge ? path.join(folder, avatar) : new URL('../public' + avatar, import.meta.url));
+    const info = file ? await lstat(file).catch(() => null) : null;
+    if (!info?.isFile() || !info.size) problems.push('author.avatar 须指向存在且非空的本地头像');
+  }
+  const bilingual = value => isText(value?.zh) && isText(value?.en);
+  const { fps, gate } = data.metadata ?? {};
+  if (fps != null && (!Number.isFinite(fps) || fps <= 0)) problems.push('metadata.fps 必须为正数');
+  if (gate != null && !isText(gate)) problems.push('metadata.gate 必须为非空文本');
+  if (data.displayName != null && !bilingual(data.displayName)) problems.push('displayName 须含 zh 和 en');
+  if (challenge && data.metadata?.model != null && data.metadata.model !== data.model) {
+    problems.push('metadata.model 与 model 不一致');
+  }
+  const notes = data.notes;
+  if (videos.length && !notes?.length) problems.push('视频需配套至少一条分段注记 notes');
+  if (notes == null) return;
+  if (!Array.isArray(notes)) {
+    problems.push('notes 必须是数组');
+    return;
+  }
+  let previous = -1;
+  for (const [index, note] of notes.entries()) {
+    if (!Number.isFinite(note?.t) || note.t < 0 || note.t <= previous) {
+      problems.push('notes[' + index + '].t 必须为非负秒数且严格递增');
+    } else previous = note.t;
+    if (!bilingual(note?.slug) || !bilingual(note?.text)) {
+      problems.push('notes[' + index + '] 的 slug 和 text 都须含 zh 和 en');
+    }
+  }
+}
 
 export async function validateChallengeSubmission(folder) {
   const entries = new Map((await readdir(folder, { withFileTypes: true })).map(entry => [entry.name, entry]));
@@ -58,18 +99,7 @@ export async function validateChallengeSubmission(folder) {
   if (typeof github !== 'string' || !/^https:\/\/github\.com\/[a-z\d][a-z\d-]{0,38}\/?$/i.test(github)) {
     problems.push('entry.json 的 author.profiles.github 须填写完整的 GitHub 个人主页 URL');
   }
-  const hasVideo = entries.has('video.mp4') || entries.has('video.webm');
-  const localized = value => isText(value) || (isObject(value) && (isText(value.zh) || isText(value.en)));
-  const notes = entry.notes;
-  const noteOk = note => isObject(note) && Number.isFinite(note.t) && note.t >= 0 && localized(note.slug) && localized(note.text);
-  const validNotes = Array.isArray(notes) && notes.every(noteOk);
-  if (notes != null && !validNotes) {
-    problems.push('entry.json 的 notes 每段都要有 t（秒）、slug 和 text，后两项可写中英文');
-  }
-  if (hasVideo && (!validNotes || notes.length === 0)) {
-    problems.push('带了演示视频时，entry.json 必须写至少一条分段注记，否则放映面板不会显示分段');
-  }
-
+  await validateDetails(folder, entries, entry, true, problems);
   return problems;
 }
 
@@ -107,6 +137,7 @@ export async function validatePublishedReel(folder) {
     problems.push('reel.json 的 title.zh 和 title.en 都必须填写');
   }
   for (const [field, value] of [
+    ['metadata.model', manifest.metadata?.model],
     ['author.name', manifest.author?.name],
     ['author.credit', manifest.author?.credit],
   ]) {
@@ -116,15 +147,6 @@ export async function validatePublishedReel(folder) {
   if (typeof github !== 'string' || !/^https:\/\/github\.com\/[a-z\d][a-z\d-]{0,38}\/?$/i.test(github)) {
     problems.push('reel.json 的 author.profiles.github 须填写完整的 GitHub 个人主页 URL');
   }
-  const localized = value => isText(value) || (isObject(value) && (isText(value.zh) || isText(value.en)));
-  const notes = manifest.notes;
-  const noteOk = note => isObject(note) && Number.isFinite(note.t) && note.t >= 0 && localized(note.slug) && localized(note.text);
-  const validNotes = Array.isArray(notes) && notes.every(noteOk);
-  if (notes != null && !validNotes) {
-    problems.push('reel.json 的 notes 每段都要有 t（秒）、slug 和 text，后两项可写中英文');
-  }
-  if (hasVideo && (!validNotes || notes.length === 0)) {
-    problems.push('带了视频时，reel.json 必须写至少一条分段注记');
-  }
+  await validateDetails(folder, entries, manifest, false, problems);
   return problems;
 }

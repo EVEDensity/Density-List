@@ -7,6 +7,7 @@ on:
       - 'challenges/*/*/entry.json'
       - 'reels/*/reel.json'
       - 'reels/*/featured.json'
+      - 'src/data/versionRanking.js'
       - 'scripts/readme-boards.js'
       - 'scripts/sync-readme-champion.js'
       - '.github/workflows/readme-champion.yml'

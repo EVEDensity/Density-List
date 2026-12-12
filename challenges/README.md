@@ -2,7 +2,7 @@
 
 每份踢馆 PR 对应一卷已发布磁带的一个新版本。先在[作品列表](../README.md#已发布作品)确认编号，再把以下三个文件放进同一个新目录。可以从[首页提示词示例](../README.md#踢馆投稿)开始。
 
-新的一卷不放进 `challenges/`。用 `reels/` 里的下一个编号新建目录，放入 `experience.html`、`prompt.txt`、`video.mp4` 和 `reel.json`。`reel.json` 的 `published` 为 true，标题写中英文，并带作者和分段注记。合并前的检查会同时看踢馆目录和新磁带目录。
+新的一卷放在 `reels/<下一个编号>/`。必交 `prompt.txt`、`video.mp4` 或 `video.webm` 和 `reel.json`。有互动场景再加 `experience.html`。纯视频可参考 [04 号](../reels/04/)。`reel.json` 的 `published` 为 true，填写双语标题、作者（同下方示例）、`metadata.model` 和双语分段注记。
 
 以挑战 **02 号《黑玻璃湾》** 为例，GitHub 用户 `octocat` 第一次投稿的目录为
 
@@ -32,9 +32,9 @@ challenges/02/octocat-v1/
 
 头像可选，默认使用 GitHub 头像。想固定头像时，把 `avatar.png`、`avatar.jpg` 或 `avatar.webp` 放在版本目录里，`author.avatar` 填对应文件名。版本选票、擂主榜和复制提示词弹窗优先显示这个文件，加载失败时依次尝试 GitHub 头像和作者名首字。README 感谢榜按收录作品统计，使用作者的 GitHub 头像。
 
-独立演示视频可选。上传 `video.mp4` 或 `video.webm` 后，放映面板会随版本切换片源。没有独立视频时，放映面板使用该卷原片和原片的分段注记，仍可打开你提交的互动场景。`displayName` 和 `metadata` 可选，用来填写显示名称和视频参数。
+独立演示视频可选。上传 `video.mp4` 或 `video.webm` 后，放映面板会随版本切换片源。没有独立视频时，放映面板使用该卷原片和原片的分段注记，仍可打开你提交的互动场景。`displayName` 和 `metadata` 可选，用来填写双语作品名（zh 和 en）和视频参数。未填作品名时选票显示版本目录名。
 
-带了演示视频，`entry.json` 必须写 `notes`。放映面板的分段注记只读这个数组；留空或不写，这一版就不会出现分段。每一段都要对着成片的实际切点，包含 `t`（秒）、`slug`（短标题）和 `text`（一句说明）。`slug` 和 `text` 都写中英文。
+带了演示视频，`entry.json` 必须写 `notes`。放映面板的分段注记只读这个数组；留空或不写，这一版就不会出现分段。时间须非负、严格递增、小于片长。每一段都要对着成片的实际切点，包含 `t`（秒）、`slug`（短标题）和 `text`（一句说明）。`slug` 和 `text` 都写中英文。
 
 ```json
 "notes": [
@@ -53,9 +53,10 @@ challenges/02/octocat-v1/
 
 在 PR 正文填写版本目录，附单轮生成对话截图或分享链接，再放一张效果截图、一段录屏或社媒演示链接。实时 3D 须提供下文的 WebGL 2 实测。模型、完整提示词和署名直接使用投稿文件中的内容。
 
-GitHub 会在合并前检查改动过的投稿目录、文件名、必需文件和 `entry.json` 中的必填字段。提交到本地分支后，也可以用下面的命令自查。将 `origin/main` 替换为实际的 PR 基准分支或提交。
+投稿 PR 检查变动目录，PR 和 Pages 发布前还会执行[全库检查](../docs/archive-checks.md)。提交到本地分支后，用下面的命令自查。将 `origin/main` 替换为实际的 PR 基准分支或提交。
 
 ```sh
+npm run archive:check
 npm run challenge:check -- origin/main
 ```
 
@@ -63,7 +64,7 @@ npm run challenge:check -- origin/main
 
 ### 实时 3D 场景的兼容画质
 
-作品可以直接用 WebGL 2 渲染。使用 WebGPU 的作品须在 GPU 适配器、设备、画布或渲染初始化失败时，自动用 WebGL 2 继续运行同一份投稿。体验页在两种渲染器都无法启动时提供重试和返回档案。
+作品可以直接用 WebGL 2 渲染。使用 WebGPU 的作品须在 GPU 适配器、设备、画布或渲染初始化失败时，自动用 WebGL 2 继续运行同一份投稿。投稿应在两种渲染器都无法启动时提供重试和返回档案的入口。检查脚本不会自动移植渲染器或判定画质。
 
 把兼容要求放进第一次发给模型的提示词。两条渲染路径应共用场景几何、相机、动画和交互状态。WebGL 2 下应保留决定作品观感的光照、阴影、材质和主要效果。性能调节优先降低分辨率、采样数和粒子数量。02 号可参考[原版的 WebGL 2 实现](../reels/02/experience.html)达到的水面、岸边浪花、灯束和材质细节。
 

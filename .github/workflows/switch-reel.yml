@@ -41,3 +41,4 @@ jobs:
             git push origin HEAD:main
           fi
           gh workflow run pages.yml --ref main
+          gh workflow run readme-champion.yml --ref main

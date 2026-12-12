@@ -17,12 +17,12 @@
 
 ## Submit a challenge entry
 
-Copy the whole block to an AI that can edit a repository and open a pull request. In the same message, attach the work’s HTML, demo video, and the prompt that generated it, and name the tape you are challenging.
+Copy the block below into an AI that can edit a repository and open a pull request. Attach the full generation prompt and either the HTML for a challenge or the video for a new tape.
 
 ```text
 Submit a challenge to Density-List for me. Once the materials are complete, edit my fork and open the pull request yourself. Do not stop at instructions.
 
-First check that this message includes the work’s HTML, a demo video, and the full prompt that generated the work. Ask for anything missing in one question. Do not edit the repo, open a pull request, or invent a scene until they are present. prompt.txt must store the prompt that generated the work, not this submission text.
+Check which files are attached. A challenge needs the HTML and the complete generation prompt. A new tape needs a video and the complete prompt, with HTML optional. Ask for missing material before editing. Never invent a scene or put submission instructions into prompt.txt.
 
 If the message names an existing tape to challenge, submit a challenge. If it is a new tape, do not ask which tape to challenge. Use the next number under reels/.
 
@@ -33,16 +33,16 @@ If you are not already in a fork of EVEDensity/Density-List, fork it, clone it, 
 Challenge: match a published tape under reels/ and put this version in challenges/<reel>/<my GitHub ID in lowercase>-v1/. If that folder already exists, use the next version number. Keep every change inside the new folder. Write experience.html, prompt.txt, and entry.json. entry.json uses the name, credit, model, and profiles I just gave you.
 Use my GitHub avatar by default. Only if I supply a portrait, save it as avatar.png, avatar.jpg or avatar.webp and set author.avatar in entry.json to that filename.
 
-New tape: use reels/<next number>/. Write experience.html, prompt.txt, video.mp4, and reel.json. Set published to true, give the title in Chinese and English, and use the author details I just gave you. Do not put it under challenges/.
+New tape: use reels/<next number>/. Include prompt.txt, video.mp4 or video.webm, and reel.json. Include experience.html only when provided. Set published to true, supply title.zh, title.en, author.name, author.credit, author.profiles.github and metadata.model.
 
-experience.html is one file, CSS and JS inline, using the HTML I gave you. prompt.txt is the prompt that generated the work.
+For a challenge, use the supplied single-file HTML with inline CSS and JS. Add displayName.zh and displayName.en when the work has a title. Only add video.mp4 or video.webm if supplied. Otherwise the player uses the original video and its notes. Save the full generation prompt in prompt.txt.
 If there is a video, watch it and set note times from the real cuts. Do not invent them. Put notes in entry.json or reel.json. Each note has t in seconds, plus slug and text in both Chinese and English. Without notes, the screening panel shows no timeline.
 For real-time 3D, WebGL 2 is enough. If you use WebGPU, fall back to WebGL 2 for the same scene when startup fails.
 
-Before opening the pull request, run npm run challenge:check -- origin/main from the repo root. Fix failures first. Put the version folder in the pull request body, then tell me the link and the folder you used.
+Run npm run archive:check. Commit the submission on your branch, then run npm run challenge:check -- origin/main against the PR base. Fix failures before opening the PR. Include the folder in the PR body and report its link and path.
 ```
 
-Open a pull request with your single-turn proof and a demo. For real-time 3D, include a WebGL 2 test as well. Merging adds the entry to the archive. Votes and the maintainer’s selection determine the default version. [Full submission guide](challenges/README.md) · [Example pull request](https://github.com/EVEDensity/Density-List/pull/5)
+Open a pull request with your single-turn proof and a demo. For real-time 3D, include a WebGL 2 test as well. Merging adds the entry to the archive. Votes and the maintainer’s selection determine the default version. [Archive checks](docs/archive-checks.md) · [Full submission guide](challenges/README.md) · [Example pull request](https://github.com/EVEDensity/Density-List/pull/5)
 
 ## Published reels
 
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
 ### 03 · Sea-Mirror Station
 
-36 seconds · 1080p at 30 fps · [Density](https://github.com/EVEDensity)
+36 seconds · 1080p at 30 fps · MiniMax M4 · [Density](https://github.com/EVEDensity)
 
 https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
 

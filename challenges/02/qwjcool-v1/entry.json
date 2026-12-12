@@ -17,7 +17,48 @@
     "model": "Gemini Neo",
     "harness": "pi"
   },
-  "notes": [],
+  "notes": [
+    {
+      "t": 0,
+      "slug": { "zh": "孤岛", "en": "ISLET" },
+      "text": { "zh": "远处的灯塔立在礁石上，右边的小屋亮着灯。", "en": "The lighthouse rises from a rocky islet. The cottage to its right glows in the distance." }
+    },
+    {
+      "t": 6.717,
+      "slug": { "zh": "闪电", "en": "FLASH" },
+      "text": { "zh": "闪电照亮云层，塔身和海面一起亮了起来。", "en": "Lightning lights up the clouds, the tower and the sea below." }
+    },
+    {
+      "t": 13.5,
+      "slug": { "zh": "拍岸", "en": "BREAKERS" },
+      "text": { "zh": "涌浪撞上塔下的礁石，白色水雾盖住了岸线。", "en": "A wave hits the rocks below the tower and spray obscures the shore." }
+    },
+    {
+      "t": 16.55,
+      "slug": { "zh": "灯室", "en": "LANTERN" },
+      "text": { "zh": "镜头贴近塔顶，光束扫过灯室的窗格。", "en": "Up close, the rotating beam sweeps across the lantern room windows." }
+    },
+    {
+      "t": 20.5,
+      "slug": { "zh": "石阶", "en": "STAIRS" },
+      "text": { "zh": "沿着陡峭的台阶向上看，浪花后面透出暖色的窗光。", "en": "Looking up the steep steps, warm window light shows through the spray." }
+    },
+    {
+      "t": 24.5,
+      "slug": { "zh": "守塔人小屋", "en": "COTTAGE" },
+      "text": { "zh": "小屋和塔基进入近景，窗户映着橙色灯光。", "en": "The cottage and the foot of the tower fill the frame, with orange light in the windows." }
+    },
+    {
+      "t": 28.5,
+      "slug": { "zh": "浮标", "en": "BUOY" },
+      "text": { "zh": "码头旁的红色浮标随浪起伏，灯光掠过水面。", "en": "A red buoy bobs beside the pier as light skims the waves." }
+    },
+    {
+      "t": 33.183,
+      "slug": { "zh": "俯瞰", "en": "AERIAL" },
+      "text": { "zh": "闪电再次照亮海面，镜头拉远，整座小岛被大浪包围。", "en": "Lightning flashes again as the camera pulls back to reveal swells surrounding the island." }
+    }
+  ],
   "displayName": {
     "en": "Storm Lighthouse",
     "zh": "风暴灯塔"

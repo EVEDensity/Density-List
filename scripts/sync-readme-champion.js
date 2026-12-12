@@ -1,3 +1,4 @@
+import { championFor } from '../src/data/versionRanking.js';
 import { access, readFile, readdir, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -14,15 +15,6 @@ const pages = [
 
 const readJson = async url => JSON.parse(await readFile(url, 'utf8'));
 const exists = url => access(url).then(() => true, () => false);
-
-function rankVersions(versions, counts) {
-  return [...versions].sort((a, b) => (counts[b.version] ?? 0) - (counts[a.version] ?? 0));
-}
-
-function championFor(original, versions, counts) {
-  const [leader] = rankVersions(versions, counts);
-  return (counts[leader.version] ?? 0) > (counts[original.version] ?? 0) ? leader : original;
-}
 
 async function probe(file) {
   const args = ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-show_entries', 'format=duration', '-of', 'json', fileURLToPath(file)];
@@ -81,34 +73,42 @@ async function loadReel(id) {
       author: entry.author,
       promptIdea: promptIdea(entry.promptIdeaX),
       model: entry.model || entry.metadata?.model,
-      fps: entry.metadata?.fps,
+      fps: video ? entry.metadata?.fps : original.fps,
       gate: entry.metadata?.gate,
       videoPath: video ? `challenges/${id}/${version}/${video}` : original.videoPath,
       promptPath: `challenges/${id}/${version}/prompt.txt`,
     });
   }
-  return { id, original, versions };
+  const selection = new URL('featured.json', reelUrl);
+  const selected = await exists(selection) ? (await readJson(selection)).version : 'original';
+  const featured = versions.find(item => item.version === selected);
+  if (!featured) throw new Error('Unknown featured version for ' + id);
+  return { id, original, versions, featured };
 }
 
 async function voteCounts(id, versions) {
   const endpoint = new URL('/api/votes/', process.env.VOTING_URL);
   endpoint.searchParams.set('reel', id);
-  const response = await fetch(endpoint);
+  const response = await fetch(endpoint, { signal: AbortSignal.timeout(15000) });
   const data = await response.json();
-  if (!response.ok) return Object.fromEntries(versions.map(item => [item.version, 0]));
-  return data.counts ?? {};
+  if (!response.ok || !versions.every(({ version }) => {
+    const votes = data?.counts?.[version];
+    return Number.isSafeInteger(votes) && votes >= 0;
+  })) throw new Error('Missing or invalid vote data for ' + id + ' (HTTP ' + response.status + ')');
+  return data.counts;
 }
 
 async function upload(id, version, file) {
   const endpoint = new URL('https://uploads.github.com/user-attachments/assets');
-  endpoint.searchParams.set('name', `${id}-${version}.mp4`);
-  endpoint.searchParams.set('content_type', 'video/mp4');
+  const ext = file.endsWith('.webm') ? 'webm' : 'mp4';
+  endpoint.searchParams.set('name', id + '-' + version + '.' + ext);
+  endpoint.searchParams.set('content_type', 'video/' + ext);
   endpoint.searchParams.set('repository_id', process.env.REPOSITORY_ID);
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-      'Content-Type': 'video/mp4',
+      'Content-Type': 'video/' + ext,
       Accept: 'application/json',
     },
     body: await readFile(file),
@@ -133,7 +133,9 @@ function render(lang, id, champion, asset) {
     credit(champion.author),
   ].filter(Boolean).join(' · ');
   const original = champion.version === 'original';
-  const videoLabel = zh ? (original ? '原片 MP4' : '演示 MP4') : (original ? 'Original MP4' : 'Demo MP4');
+  const originalFilm = champion.videoPath.startsWith('reels/');
+  const type = champion.videoPath.endsWith('.webm') ? 'WebM' : 'MP4';
+  const videoLabel = (zh ? (originalFilm ? '原片' : '演示') : (originalFilm ? 'Original' : 'Demo')) + ' ' + type;
   const promptLabel = zh ? (original ? '原始提示词' : '提示词') : (original ? 'Original prompt' : 'Prompt');
   const idea = champion.promptIdea;
   const ideaLink = idea && `[${idea.name}](${idea.url})`;
@@ -177,16 +179,24 @@ const reels = (await readdir(new URL('../reels/', import.meta.url))).filter(name
 for (const reel of reels) {
   const loaded = await loadReel(reel);
   if (!loaded) continue;
-  const counts = loaded.versions.length > 1 ? await voteCounts(reel, loaded.versions) : {};
-  const champion = championFor(loaded.original, loaded.versions, counts);
+  const saved = previous[reel];
+  let champion = loaded.featured;
+  if (loaded.versions.length > 1) {
+    try {
+      const counts = await voteCounts(reel, loaded.versions);
+      champion = championFor({ ...loaded.featured, versions: loaded.versions }, counts);
+    } catch {
+      champion = loaded.versions.find(item => item.version === saved?.version) ?? loaded.featured;
+      console.warn('::warning::Check voting service and catalog for reel ' + reel + '. Retaining ' + champion.version);
+    }
+  }
   published.push({ ...loaded, champion });
   const media = await probe(new URL(`../${champion.videoPath}`, import.meta.url));
   Object.assign(champion, {
     seconds: media.seconds,
-    fps: media.fps || champion.fps,
+    fps: champion.fps || media.fps,
     gate: media.gate || champion.gate,
   });
-  const saved = previous[reel];
   const asset = saved?.version === champion.version && saved.asset
     ? saved.asset
     : await upload(reel, champion.version, fileURLToPath(new URL(`../${champion.videoPath}`, import.meta.url)));

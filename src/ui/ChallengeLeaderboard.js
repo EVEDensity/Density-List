@@ -6,8 +6,8 @@ import { githubProfile as GITHUB_PROFILE, showAvatar } from './authorAvatar.js';
 
 function rankChampions(archive) {
   const champions = new Map();
-  for (const { published, experienceUrl, author } of archive) {
-    if (!published || !experienceUrl || !author?.name) continue;
+  for (const { published, author } of archive) {
+    if (!published || !author?.name) continue;
     const profile = GITHUB_PROFILE.exec(author.profiles?.github ?? '')
       ?? GITHUB_PROFILE.exec(author.url ?? '');
     if (!profile) continue;

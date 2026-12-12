@@ -17,12 +17,12 @@
 
 ## 踢馆投稿
 
-把下面整段复制给能改仓库、并能打开 Pull Request 的 AI。同一条消息里附上作品的 HTML、演示视频，以及生成该作品的提示词，并写明要挑战哪一卷。
+把下面整段复制给能改仓库、能开 Pull Request 的 AI。请附上完整生成提示词。踢馆再附 HTML 和磁带编号，新的一卷再附视频。
 
 ```text
 请帮我向 Density-List 提交踢馆。材料齐了之后，直接在我的 Fork 上改文件并打开 Pull Request。不要只给我步骤。
 
-先检查这条消息里有没有这三样：作品 HTML、演示视频、生成该作品的完整提示词。缺哪样就一次问齐。材料没齐时不要改仓库，不要开 PR，也不要编造场景。prompt.txt 只能保存生成作品的那条提示词，不能保存这段投稿说明。
+先检查材料。踢馆需要作品 HTML 和完整生成提示词。新的一卷需要视频和完整生成提示词，HTML 可选。缺哪样就一次问齐，材料齐了再改仓库。不要编造场景，也不要把投稿说明写进 prompt.txt。
 
 如果消息写明要挑战已有磁带，就走踢馆。如果这是新的一卷，而不是挑战已有作品，不要追问“挑战哪一卷”，用 reels/ 里的下一个编号新建目录。
 
@@ -35,16 +35,16 @@
 踢馆：对照仓库 reels/ 选定已发布的磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID 小写>-v1/。这个目录已经有投稿时，版本号往后加。改动只放在这个新目录里。写 experience.html、prompt.txt 和 entry.json。entry.json 用我刚回答的名字、署名、模型和主页。
 头像默认用 GitHub 头像。只有我提供头像时才把它保存为 avatar.png、avatar.jpg 或 avatar.webp，并在 entry.json 的 author.avatar 中填写对应文件名。
 
-新的一卷：目录是 reels/<下一个编号>/。写 experience.html、prompt.txt、video.mp4 和 reel.json。reel.json 里 published 为 true，标题写中英文，作者信息用我刚回答的内容。不要放进 challenges/。
+新的一卷：在 reels/<下一个编号>/ 放入 prompt.txt、video.mp4 或 video.webm 和 reel.json。提供了互动场景才加 experience.html。reel.json 里 published 为 true，填写 title.zh、title.en、author.name、author.credit、author.profiles.github 和 metadata.model。
 
-experience.html 是单文件作品，CSS 和 JS 内联，内容来自我给你的 HTML。prompt.txt 完整保存生成该作品的提示词。
+踢馆用我提供的单文件 HTML，CSS 和 JS 内联。有作品名时填 displayName.zh、displayName.en。独立视频可选，有就加 video.mp4 或 video.webm，没有就沿用原片和原片注记。prompt.txt 完整保存生成该作品的提示词。
 有视频时，先看视频里的真实切点再写 notes，不要编时间。notes 写在 entry.json 或 reel.json 里。每段包含 t（秒）、slug 和 text，slug 与 text 都写中英文。没有 notes，放映面板不会显示分段注记。
 实时 3D 直接用 WebGL 2 即可。如选用 WebGPU，启动失败时自动切到同一场景的 WebGL 2，保留主要画面和交互。
 
-提交前在仓库根目录运行 npm run challenge:check -- origin/main。检查失败就先改，通过后再打开 PR。PR 正文写上版本目录。完成后告诉我链接，以及文件放在了哪个文件夹。
+在仓库根目录运行 npm run archive:check。提交到投稿分支后，再以 PR 的基准分支运行 npm run challenge:check -- origin/main。检查失败就先改，通过后再打开 PR。PR 正文写上版本目录，完成后告诉我链接和目录。
 ```
 
-提交后，PR 里附上单轮生成凭证和演示。实时 3D 作品再附 WebGL 2 实测。合并后作品会被收录，默认展示由投票和维护者设置决定。 [完整投稿指南](challenges/README.md) · [真实投稿示例](https://github.com/EVEDensity/Density-List/pull/5)
+提交后，PR 里附上单轮生成凭证和演示。实时 3D 作品再附 WebGL 2 实测。合并后作品会被收录，默认展示由投票和维护者设置决定。 [全库检查](docs/archive-checks.md) · [完整投稿指南](challenges/README.md) · [真实投稿示例](https://github.com/EVEDensity/Density-List/pull/5)
 
 ## 已发布作品
 
@@ -79,7 +79,7 @@ https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668
 
 ### 03 · 海镜车站
 
-36 秒 · 1080p / 30 fps · [Density](https://github.com/EVEDensity)
+36 秒 · 1080p / 30 fps · MiniMax M4 · [Density](https://github.com/EVEDensity)
 
 https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
 

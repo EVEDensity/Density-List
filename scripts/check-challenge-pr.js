@@ -11,7 +11,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 async function check(base) {
   if (!base) throw new Error('用法：npm run challenge:check -- <基准提交或分支>');
   const baseCommit = git('rev-parse', '--verify', '--end-of-options', `${base}^{commit}`).trim();
-  const changes = git('diff', '--name-status', '--no-renames', '-z', baseCommit, 'HEAD', '--', 'challenges/').split('\0');
+  const changes = git('diff', '--name-status', '--no-renames', '-z', baseCommit, '--', 'challenges/').split('\0');
   const folders = new Map();
   const problems = [];
 
@@ -44,16 +44,7 @@ async function check(base) {
     }
   }
 
-  const existed = file => {
-    try {
-      execFileSync('git', ['cat-file', '-e', `${baseCommit}:${file}`], { cwd: root, stdio: 'ignore' });
-      return true;
-    } catch {
-      return false;
-    }
-  };
-  const reelChanges = git('diff', '--name-status', '--no-renames', '-z', baseCommit, 'HEAD', '--', 'reels/').split('\0');
-  const newReels = new Set();
+  const reelChanges = git('diff', '--name-status', '--no-renames', '-z', baseCommit, '--', 'reels/').split('\0');
   const seenReels = new Set();
   for (let i = 0; i + 1 < reelChanges.length; i += 2) {
     const [status, file] = reelChanges.slice(i, i + 2);
@@ -63,11 +54,9 @@ async function check(base) {
       if (status !== 'D' && file) problems.push(`${file}：新磁带只接受 reel.json、prompt.txt、experience.html 和视频`);
       continue;
     }
-    if (seenReels.has(reel)) continue;
     seenReels.add(reel);
-    if (!existed(`reels/${reel}/reel.json`)) newReels.add(reel);
   }
-  for (const reel of newReels) {
+  for (const reel of seenReels) {
     const folder = path.join(root, 'reels', reel);
     if (!existsSync(folder)) continue;
     count++;

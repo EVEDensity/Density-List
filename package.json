@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "archive:check": "node --test scripts/archive.test.js && node scripts/check-archive.js",
     "challenge:check": "node scripts/check-challenge-pr.js",
     "webgl:check": "node scripts/check-storm-webgl2.js",
     "reel:switch": "node scripts/switch-reel.js",

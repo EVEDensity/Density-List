@@ -17,4 +17,10 @@ GitHub Pages 提供档案、视频和投票界面。Cloudflare Worker 处理 Git
 
 如需在 Pages 更新后自动部署 Worker，设置仓库变量 `CLOUDFLARE_ACCOUNT_ID` 和 Actions Secret `CLOUDFLARE_API_TOKEN`，令牌需要对应账号的 Workers Scripts 编辑权限。凭证只通过服务后台配置。
 
+## 合并后核对投票目录
+
+每次新增、改名或移除踢馆目录，都要检查 Pages 工作流中的 `voting` 任务。若显示跳过，请按上方第一步重新生成目录并部署 Worker。只更新视频注记、模型、显示名或头像不会改变投票用的版本 ID。
+
+以 02 号为例，读取投票服务的 `/api/votes/?reel=02`，确认 `counts` 的键包含 `original` 和每个已收录版本的目录名。缺少版本时，即使网站选票能看到它，服务也可能拒绝该版本的投票。检查目录无需登录或投票。
+
 用 02 号测试 GitHub 和 X 登录，确认授权后回到正在看的版本，并测试投票和改投。
