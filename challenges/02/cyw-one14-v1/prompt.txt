@@ -1,0 +1,133 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: a
+weathered stone lighthouse perched on a jagged rocky islet in the middle of a
+raging ocean storm. I want the highest visual quality you can achieve, and the
+stormy sea, sky, and soundscape must be as breathtaking as the lighthouse
+itself, so that I can admire the crashing swells and horizon, not only the
+architecture.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no CDN, no image, model, or audio files, no network
+  requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All geometry, textures, heightfields, and noise are generated procedurally
+  in code at load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English.
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE LIGHTHOUSE & ISLET (original design, tower about 38 m tall, not a copy of
+any specific real-world lighthouse)
+- A jagged basalt sea stack (about 45 m wide) rising out of the surf, with
+  layered rock strata, wet dark ledges, tide-washed boulders, and patches of
+  windswept coastal grass near the summit.
+- A tapered cylindrical masonry tower with procedural stone courses, mortar
+  seams, salt weathering, and bold weathered red-and-white horizontal bands.
+- Recessed arched oak doorway with heavy hinges, deep-set window embrasures
+  with glowing warm interior glass, and iron storm shutters.
+- A stone gallery deck supported by carved corbels, ringed by an ornate
+  wrought-iron balustrade.
+- A glazed lantern room with diagonal iron mullions, housing a detailed
+  brass-and-glass Fresnel lens assembly that actually rotates continuously.
+- A domed oxidized-copper cupola (verdigris patina) topped with a lightning
+  rod, finial, and a spinning weathervane.
+- An adjacent stone keeper's cottage with a pitched slate roof, warm lit
+  windows, a brick chimney with faint drifting smoke, and a sheltered stone
+  walkway with iron handrails connecting it to the tower.
+- A rugged stone landing pier jutting into the surf, with mooring bollards,
+  an iron crane davit, a weathered wooden lifeboat lashed down, and a
+  red-and-white navigation buoy bobbing in the swells nearby with a blinking
+  beacon.
+- No part may intersect another part. Check clearances on stairs, railings,
+  cottage roof, and rock ledges.
+
+THE ENVIRONMENT (WEBGPU COMPUTE-DRIVEN)
+- An endless procedural ocean simulated in a WGSL compute shader (spectral
+  JONSWAP/FFT or multi-cascade layered Gerstner heightfield writing
+  displacement, normal, and Jacobian foam-mask storage textures): deep
+  rolling swells, sharp wind-whipped crests, streaking whitecap foam, and
+  violent white spray and foam collars where waves slam against the basalt
+  cliffs and pier.
+- A dramatic storm sky rendered with procedural layered cumulonimbus clouds
+  drifting overhead, breaks showing a pale moon or dusk glow depending on
+  storm level, and a misty, rain-blurred horizon.
+- GPU-driven particle systems updated via WGSL compute shaders and storage
+  buffers (zero per-frame CPU uploads): thousands of slanting wind-driven
+  rain streaks, dense sea-spray bursts at cliff wave impacts, low drifting
+  sea mist, and chimney smoke.
+- Procedural lightning: occasional branching bolts in the distant clouds and
+  sheet-lightning flashes that briefly illuminate the cloud undersides and
+  the entire island.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, compute-shader
+  separable bloom (or mip-chain downsample/upsample bloom), ACES filmic tone
+  mapping, and blue-noise/interleaved-gradient dithering against banding.
+- Physically based materials in WGSL: wet glistening basalt, rough weathered
+  masonry, oxidized copper, painted iron, glass, and deep ocean water with
+  accurate Fresnel reflections, subsurface scattering tint in thin wave
+  crests, and foam roughness.
+- Shadow mapping (PCF-filtered depth pass) so the tower, gallery, cottage,
+  and cliffs cast crisp, realistic shadows under moonlight, dusk light, and
+  lightning flashes.
+- A dramatic volumetric rotating lighthouse beam raymarched through the rain
+  and fog with jittered sampling, sweeping across the dark clouds, sea spray,
+  and wave crests, with a bright glare at the lantern room.
+- Warm amber light spilling from the cottage and tower windows onto the wet
+  stonework, contrasting with the cold slate-blue storm ambient and bright
+  white-blue lightning flashes.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize the entire storm soundscape in real time using generated noise
+  buffers (white, pink, brown), biquad filters, LFOs, and gain envelopes:
+  - Ocean & surf: low-pass filtered brown/pink noise modulated by slow LFOs
+    synced to the wave swell rhythm, layered with heavier surging crashes
+    when swells impact the cliffs.
+  - Howling wind: resonant band-pass filtered noise with slowly sweeping
+    center frequencies that whistle and gust around the tower.
+  - Driving rain: crisp high-pass/band-pass noise texture with subtle
+    high-frequency patter that scales smoothly with rain density.
+  - Delayed thunder: triggered after each lightning flash with a realistic
+    speed-of-sound delay (0.8 to 3.5 seconds based on bolt distance),
+    combining a brief filtered crack with a deep, rolling sub-bass rumble.
+- Subtle distance-based mix: closer to sea level emphasizes surf crashes;
+  higher near the lantern room emphasizes wind howl.
+- All audio layers respond dynamically to the "Storm" slider.
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting to prevent clipping or clicks.
+
+INTERACTION
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth damping.
+- A "Storm" slider that smoothly transitions from a moody twilight breeze
+  (gentle swells, clearing clouds, faint horizon glow, soft surf) to a full
+  midnight tempest (towering waves, driving rain, dense fog, frequent
+  lightning, roaring wind and thunder), updating the compute ocean, GPU
+  particles, sky, lighting, and audio mix live.
+- Buttons: Audio on/off, Beam on/off, Trigger Lightning, Auto-rotate, Quality
+  (Low/Medium/High/Ultra), Fullscreen, Hide UI. Keyboard shortcuts for each.
+- Eight camera presets with smooth transitions: Hero shot, Wave impact (low
+  at sea level looking up), Lantern room, Cliffside stairs, Keeper's cottage,
+  Storm aerial, Pier & buoy, Distant horizon.
+- Automatic quality reduction (scaling resolution, particle count, and
+  volumetric steps) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation status),
+  and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- It should look and sound like a scene from a high-end maritime documentary
+  or cinema shot, from every camera angle and at every Storm slider position,
+  both in close-up on the lantern room and from far out at sea.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result from several
+  angles, and fix what looks wrong (flat water, harsh beam edges,
+  intersections, blown-out highlights, repetitive tiling, muddy darks, or
+  harsh/clipping audio).
+
+Deliver the complete file.

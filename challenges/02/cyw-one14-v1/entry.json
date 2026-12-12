@@ -1,0 +1,86 @@
+{
+  "author": {
+    "name": "eVi",
+    "credit": "忆微eVi",
+    "profiles": {
+      "github": "https://github.com/cyw-one14",
+      "x": "https://x.com/Q1n9H"
+    }
+  },
+  "model": "MiniMax M4",
+  "metadata": {
+    "model": "MiniMax M4",
+    "harness": "Qoder",
+    "ratio": "16:9",
+    "gate": "1080p",
+    "fps": 47.6
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "孤岛",
+        "en": "ISLET"
+      },
+      "text": {
+        "zh": "风雨中，灯塔的光束扫过海面，塔脚的小屋亮着暖黄的灯。",
+        "en": "The lighthouse beam sweeps across the stormy sea while warm light glows in the cottage below."
+      }
+    },
+    {
+      "t": 4.645,
+      "slug": {
+        "zh": "拍岸",
+        "en": "SURF"
+      },
+      "text": {
+        "zh": "镜头降到浪尖，白色浪花从塔下的礁石两侧腾起。",
+        "en": "At wave level, white spray rises on either side of the rocks beneath the tower."
+      }
+    },
+    {
+      "t": 8.668,
+      "slug": {
+        "zh": "灯室",
+        "en": "LANTERN"
+      },
+      "text": {
+        "zh": "镜头沿着红白相间的塔身升到灯室，旋转的光束扫向镜头。",
+        "en": "The camera climbs the red and white tower to the lantern room as the beam swings into view."
+      }
+    },
+    {
+      "t": 12.701,
+      "slug": {
+        "zh": "崖边石阶",
+        "en": "CLIFF STEPS"
+      },
+      "text": {
+        "zh": "镜头沿塔身落下，几盏小灯照亮了崖边的石阶。",
+        "en": "The camera descends the tower to a flight of stone steps lit by small lamps along the cliff."
+      }
+    },
+    {
+      "t": 16.717,
+      "slug": {
+        "zh": "守塔人小屋",
+        "en": "KEEPER’S COTTAGE"
+      },
+      "text": {
+        "zh": "镜头顺着台阶靠近守塔人小屋，窗光照亮了门前的石墙。",
+        "en": "The camera follows the steps toward the keeper’s cottage, where light from the windows spills across the stone walls."
+      }
+    },
+    {
+      "t": 20.732,
+      "slug": {
+        "zh": "码头与浮标",
+        "en": "PIER AND BUOY"
+      },
+      "text": {
+        "zh": "镜头退回风雨中的海面，码头旁的红白浮标随浪起伏。",
+        "en": "The camera pulls back into the storm as a red and white buoy bobs in the waves beside the pier."
+      }
+    }
+  ]
+}
