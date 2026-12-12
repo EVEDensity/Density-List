@@ -1,0 +1,77 @@
+{
+  "published": true,
+  "title": {
+    "en": "Folding City",
+    "zh": "折叠城市"
+  },
+  "promptIdeaX": "VeknQAQ",
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "OpenGL 4.5 · Python / GLSL"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": { "zh": "穿桥", "en": "Under the bridge" },
+      "text": {
+        "zh": "暮色里，一架白纸飞机贴着河面穿过拱桥，越过岸边的红屋顶。",
+        "en": "At dusk, a white paper plane slips under an arched bridge and climbs over the red roofs along the river."
+      }
+    },
+    {
+      "t": 9,
+      "slug": { "zh": "第一道折痕", "en": "First fold" },
+      "text": {
+        "zh": "纸飞机沿大道飞过车流。左侧的街区连同整排高楼一起抬起。",
+        "en": "The plane skims over traffic on the boulevard. The district to the left tilts up, carrying a whole row of towers with it."
+      }
+    },
+    {
+      "t": 16,
+      "slug": { "zh": "合拢", "en": "Closing in" },
+      "text": {
+        "zh": "两侧街道向头顶翻去，车灯从上方掠过，眼前只剩一道狭长的天空。",
+        "en": "Streets fold overhead. Headlights sweep past above the plane as the sky narrows to a slit."
+      }
+    },
+    {
+      "t": 25,
+      "slug": { "zh": "成翼", "en": "Wings take shape" },
+      "text": {
+        "zh": "镜头升到海面上空。从高处看，密密麻麻的楼群已经折成一双三角形的机翼。",
+        "en": "The camera climbs above the sea. From up here, the city blocks form the swept wings of a giant paper plane."
+      }
+    },
+    {
+      "t": 32,
+      "slug": { "zh": "离港", "en": "Liftoff" },
+      "text": {
+        "zh": "从港口的吊机之间望去，整座城市缓缓升起，夕阳从机腹下方透了出来。",
+        "en": "Seen between the harbor cranes, the city lifts clear of the water. Sunlight breaks through beneath it."
+      }
+    },
+    {
+      "t": 41,
+      "slug": { "zh": "同行", "en": "Side by side" },
+      "text": {
+        "zh": "小白纸飞机重新飞入画面，和载着万家灯火的城市一起飞向落日。",
+        "en": "The little white plane comes back into view and flies into the sunset alongside a city of glowing windows."
+      }
+    }
+  ]
+}
