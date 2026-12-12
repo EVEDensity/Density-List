@@ -1,0 +1,117 @@
+{
+  "published": true,
+  "title": {
+    "en": "Senbon Torii",
+    "zh": "千本鸟居"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "model": "Claude Opus 5.5",
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU 实时渲染"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "参道入口",
+        "en": "The approach"
+      },
+      "text": {
+        "zh": "枫叶落在两盏石灯之间。镜头沿湿漉漉的参道，缓缓走向第一座朱红鸟居。",
+        "en": "Maple leaves drift between two stone lanterns as the camera approaches the first vermilion gate."
+      }
+    },
+    {
+      "t": 7,
+      "slug": {
+        "zh": "雨中石阶",
+        "en": "Wet steps"
+      },
+      "text": {
+        "zh": "镜头贴近石阶。雨点落进浅浅的积水，打散了鸟居和灯火的倒影。",
+        "en": "Close to the steps, raindrops break up reflections of the gates and lanterns in shallow pools."
+      }
+    },
+    {
+      "t": 11.5,
+      "slug": {
+        "zh": "朱红长廊",
+        "en": "Through the gates"
+      },
+      "text": {
+        "zh": "沿弯道向上望，一排排横梁从头顶掠过，廊道深处透出一片暖光。",
+        "en": "Rows of crossbeams pass overhead as the path curves uphill toward a warm glow."
+      }
+    },
+    {
+      "t": 17,
+      "slug": {
+        "zh": "石灯笼",
+        "en": "Lantern light"
+      },
+      "text": {
+        "zh": "镜头从朱柱之间望向石灯笼。灯火照亮了雨丝，也照亮了脚边的蕨叶。",
+        "en": "Seen between the pillars, a stone lantern lights the falling rain and the ferns at its base."
+      }
+    },
+    {
+      "t": 21.5,
+      "slug": {
+        "zh": "林间侧望",
+        "en": "From the forest"
+      },
+      "text": {
+        "zh": "从山林一侧横移，密集的朱柱沿着山坡延伸，石灯一盏盏从画面前方掠过。",
+        "en": "The camera tracks along the forest edge, past stone lanterns and a line of vermilion pillars climbing the slope."
+      }
+    },
+    {
+      "t": 26.5,
+      "slug": {
+        "zh": "檐上红枫",
+        "en": "Above the beams"
+      },
+      "text": {
+        "zh": "视线从鸟居的横梁抬向夜空。两段屋檐之间，红枫在雨里轻轻摇动。",
+        "en": "The camera tilts up past the beams to a red maple silhouetted against the night sky."
+      }
+    },
+    {
+      "t": 30.5,
+      "slug": {
+        "zh": "回望山路",
+        "en": "Looking back"
+      },
+      "text": {
+        "zh": "回头望向下山的路，石板上的一线灯光伸向远处，寺钟再次响起。",
+        "en": "Looking downhill, a ribbon of reflected light stretches along the paving stones as the temple bell sounds again."
+      }
+    },
+    {
+      "t": 35.5,
+      "slug": {
+        "zh": "雾中俯瞰",
+        "en": "Over the treetops"
+      },
+      "text": {
+        "zh": "镜头升到鸟居上方。两段参道在雨雾中若隐若现，林间只剩几处暖光。",
+        "en": "The camera rises above the gates. Two stretches of the path fade into the mist, marked by pools of lantern light."
+      }
+    }
+  ]
+}

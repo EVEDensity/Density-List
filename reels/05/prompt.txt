@@ -1,0 +1,178 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: a
+rainy night along a winding Kyoto mountain shrine path lined with hundreds
+of densely packed vermilion Torii gates (Senbon Torii), glowing mossy stone
+lanterns, wet stone steps, and drifting red maple leaves. I want the highest
+visual quality you can achieve, and the rain-slicked reflections, lantern
+mist, and hushed nocturnal forest atmosphere must look and sound like a
+high-end cinematic film still.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no CDN, no image, model, or audio files, no network
+  requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All geometry, procedural wood/stone/bark textures, rain ripples, and noise
+  are generated procedurally in code at load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English.
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE SENBON TORII PATH (original Kyoto mountain shrine design, winding ~120 m
+uphill corridor, not a copy of any specific real-world landmark)
+- A gently curving, ascending stone staircase (~3.5 m wide) built from
+  slightly overlapping wedge-shaped weathered granite slabs resting solidly
+  on a continuous underlying hillside terrain mesh with raised stone
+  retaining curbs, moss-filled crevices, and shallow rainwater puddles—so no
+  gaps or exterior void ever peek through between steps on outer curves.
+- Hundreds of densely spaced vermilion-painted wooden Torii gates instanced
+  along the 3D path spline using arc-length parameterization (uniform
+  physical spacing along the curve, with a minimum curve radius >= 18 m so
+  inner-curve pillars never overlap or clip into adjacent gates):
+  cylindrical pillars with black stone pedestals (kamebara), curved upper
+  lintels (kasagi) with upturned ends, tie beams (nuki), central strut, and
+  subtle weathered lacquer/grain variation.
+  CRITICAL SLOPE ALIGNMENT: keep every Torii gate strictly upright along
+  world `+Y` (rotating only in yaw around Y to match the path's horizontal
+  tangent—never pitching/tilting backward with the hill slope), and extend
+  the black stone pedestals slightly downward into the sloped steps so no
+  pillar ever floats.
+- Traditional stone lanterns (ishi-doro) flanking the staircase at regular
+  intervals, covered in velvety green moss, housing warm flickering amber
+  candle/bulb light behind translucent washi-paper windows.
+- Surrounding nocturnal Japanese mountain forest: tall dark cedar trunks
+  and overhanging Japanese maple branches with clusters of crimson autumn
+  leaves framing the gaps between Torii pillars, plus a small wooden shrine
+  purification basin (chozuya) or vermilion fence along a mid-path landing.
+- Strict zero-intersection placement: align every Torii gate, stone lantern,
+  and step cleanly along the path spline with verified clearances so no
+  lantern, tree trunk, or pillar clips into the walkway or another gate.
+
+THE RAIN, LEAVES & ATMOSPHERE (WEBGPU COMPUTE-DRIVEN)
+- Camera-relative GPU-driven rain streaks updated via WGSL compute shaders
+  and storage buffers (zero per-frame CPU uploads): wrap thousands of
+  slanted, screen-space velocity-aligned rain-streak quads inside a
+  toroidal bounding volume centered around the active camera (~24 m x 16 m
+  x 24 m) so rain density remains lush and cinematic right in front of the
+  lens from every angle (including looking straight up), catching warm amber
+  lantern light and cool moonlight.
+- GPU-driven drifting autumn maple leaves: crimson and burnt-orange leaves
+  tumbling gently down from the canopy and resting/drifting along the wet
+  stone steps.
+- Procedural animated raindrop ripples in WGSL: expanding concentric ripple
+  rings perturbing the normal map of every shallow puddle on the granite
+  steps.
+- Layered mountain mist drifting slowly through the cedar trees and pooling
+  around the upper staircase, with analytical exponential height fog and
+  soft lantern in-scattering halos.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, compute-shader
+  separable bloom (tuned for soft, humid halation around the warm stone
+  lanterns and wet vermilion highlights), ACES filmic tone mapping, and
+  blue-noise / interleaved-gradient dithering against banding.
+- Efficient multi-lantern lighting: store lantern positions in a structured
+  buffer and evaluate only the nearest 4 to 6 stone lanterns per fragment
+  (using fast spline/distance culling with smooth quadratic attenuation) so
+  dozens of glowing lanterns illuminate the 120 m path at a locked 60 fps
+  without shader loop bottlenecks.
+- Strict WebGPU-compliant multi-pass rendering order (zero MSAA validation
+  errors):
+  1. Focused Shadow Map Pass: render a PCF-filtered directional moonlight
+     shadow map with an orthographic frustum dynamically centered on a
+     ~50 m window around the active camera focus (fading shadows smoothly at
+     frustum edges). Render solid occluders (Torii gates, stone lanterns,
+     and cedar trunks—skipping leaf quads so they never cast blocky card
+     shadows).
+  2. Opaque & Alpha-Tested Main Pass: render the hillside, stone staircase,
+     instanced Torii gates, mossy stone lanterns, cedar trunks, and
+     alpha-tested (`discard`) maple leaf canopy clusters into the 4x MSAA
+     HDR color and MSAA depth targets, resolving the MSAA color attachment
+     to a single-sampled HDR texture via `resolveTarget`.
+  3. WebGPU-Safe Depth Extraction: do NOT attempt `resolveTarget` on the
+     depth attachment (unsupported in WebGPU). Instead, produce a readable
+     single-sampled depth texture via a lightweight fullscreen/compute pass
+     reading `texture_depth_multisampled_2d` with `textureLoad` (or via a
+     dedicated single-sampled depth pre-pass).
+  4. Transparent, Mist & Particle Pass: render soft depth-faded additive
+     lantern glow halos (sampling the extracted single-sampled depth),
+     translucent rain streaks, and falling maple leaves over the resolved
+     HDR scene.
+- Physically based wet-surface & puddle shading in WGSL: avoid broken planar
+  reflections on sloped stairs by using a procedural puddle mask on the
+  horizontal step surfaces—combining low-roughness Fresnel reflections,
+  animated raindrop ripple normals, realistic water-darkened porous granite,
+  and an analytical reflection term that stretches the warm golden glow of
+  nearby stone lanterns and overhead vermilion Torii color across the wet
+  puddles.
+- Anti-aliased distant geometry in WGSL: use screen-space derivatives
+  (`fwidth`) on the stone step edges, mossy crevices, and distant receding
+  Torii beams so the dense vermilion tunnel never shimmers or moires.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize the entire rainy mountain shrine soundscape in real time using
+  generated noise buffers, biquad filters, resonant oscillators, and a Web
+  Audio `ConvolverNode` loaded with a procedurally generated damp forest-
+  hollow impulse response (free of feedback howling):
+  - Layered rain ambience: soft broad-spectrum rain hiss on foliage blended
+    with crisper, high-frequency randomized droplet patters hitting wet
+    stone steps and wooden Torii roofs.
+  - Night forest wind: gentle, slow-swelling low-pass filtered breeze
+    rustling through the cedar canopy.
+  - Shrine atmosphere: an occasional, distant, deeply resonant temple bell
+    (bonsho) toll or soft wooden bamboo clack (shishi-odoshi) fading slowly
+    into the misty mountain reverb.
+- All audio layers respond dynamically to the "Rain & Nightfall" slider
+  (lighter drizzle and quiet twilight breeze at low values; heavy pouring
+  rain and deeper temple stillness at high values).
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting to prevent clipping or clicks.
+
+INTERACTION
+- Default opening shot: lock the initial camera to a dramatic low
+  human-eye-level view (~1.4 m above the wet steps) looking uphill into the
+  curving vermilion Torii tunnel, framed by glowing mossy stone lanterns on
+  both sides of the foreground.
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth damping.
+- Corridor-aware camera clamping: keep the camera above the local staircase
+  elevation (minimum ~0.6 m above the steps) and within safe corridor/canopy
+  bounds so orbiting never clips underground or into solid hillside terrain.
+- A "Rain & Nightfall" slider that smoothly transitions from misty blue-hour
+  dusk with light drizzle (cool twilight sky filtering through the cedar
+  canopy, faint lantern glow) to deep pouring midnight rain (heavy rain
+  streaks, dense mountain mist, intense glowing amber lanterns reflecting
+  vividly on soaked vermilion pillars and puddles), updating lighting, rain
+  density, ripple speed, mist, and audio live. Default to ~75% on load
+  (deep rainy night with glowing amber lanterns, rich wet vermilion
+  reflections, and visible midnight-blue mist) so the opening frame is
+  immediately iconic while leaving headroom in both directions.
+- Buttons: Audio on/off, Ring Distant Temple Bell, Auto-rotate, Quality
+  (Low/Medium/High/Ultra), Fullscreen, Hide UI. Keyboard shortcuts for each.
+- Eight camera presets with smooth transitions: Hero Torii tunnel (default),
+  Low wet steps close-up, Stone lantern glow, Looking up the curve, Looking
+  back downhill, Forest side gap, Maple canopy & eaves, High misty overview.
+- Automatic quality reduction (scaling resolution, rain/leaf particle count,
+  and mist steps) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation status),
+  and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- It should look and sound like a photorealistic nocturnal cinema shot of a
+  Kyoto mountain shrine in the rain, from every camera angle and at every
+  Rain & Nightfall slider position, with zero moire and hypnotic wet
+  reflections.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result from several
+  angles, and fix what looks wrong (depth-resolve validation errors, gaps
+  between curved steps, tilted/overlapping/floating Torii gates, sparse
+  rain, blocky leaf shadows, shimmering distant beams, dry/flat stone steps,
+  camera clipping into stairs, blown-out lantern bloom, or harsh/clipping
+  audio).
+
+Deliver the complete file.
