@@ -1511,35 +1511,44 @@ fn specAt(kv: vec2f, d1: vec2f, d2: vec2f) -> f32 {
   buf[o + 2u] = h2 * vec2f(0.0, kv.y + kv.x * kv.x / k);
   buf[o + 3u] = h2 * vec2f(kv.y * kv.y / k, kv.x * kv.y / k);
 }
-fn fft(a: ptr<function, array<vec2f, 1024>>, n: u32, logn: u32, base: u32) {
-  for (var i = 0u; i < n; i++) {
-    let j = reverseBits(i) >> (32u - logn);
-    if (j > i) { let t = (*a)[base + i]; (*a)[base + i] = (*a)[base + j]; (*a)[base + j] = t; }
+// One group per line and complex field. Each lane owns one butterfly.
+// At N=128 the idle lanes must still reach every barrier.
+var<workgroup> line: array<vec2f, 256>;
+fn fft(lane: u32, base: u32, stride: u32) {
+  let logn = u32(u.n.y);
+  let count = u32(u.n.x) >> 1u;
+  if (lane < count) {
+    // Reversing the high bit puts the two input halves in adjacent slots.
+    let j = reverseBits(lane) >> (32u - logn);
+    line[j] = buf[base + lane * stride];
+    line[j + 1u] = buf[base + (lane + count) * stride];
   }
+  workgroupBarrier();
   for (var s = 0u; s < logn; s++) {
-    let m = 2u << s; let half = m >> 1u; let st = 256u / m;
-    for (var k = 0u; k < n; k += m) {
-      for (var j = 0u; j < half; j++) {
-        let q = j * st; let rv = roots[q >> 1u]; let w = select(rv.xy, rv.zw, (q & 1u) == 1u);
-        let x = (*a)[base + k + j]; let y = cmul(w, (*a)[base + k + j + half]);
-        (*a)[base + k + j] = x + y; (*a)[base + k + j + half] = x - y;
-      }
+    if (lane < count) {
+      let span = 1u << s;
+      let j = lane & (span - 1u);
+      let i = (lane - j) * 2u + j;
+      let q = j * (128u >> s);
+      let rv = roots[q >> 1u];
+      let w = select(rv.xy, rv.zw, (q & 1u) == 1u);
+      let x = line[i];
+      let y = cmul(w, line[i + span]);
+      line[i] = x + y;
+      line[i + span] = x - y;
     }
+    workgroupBarrier();
+  }
+  if (lane < count) {
+    buf[base + lane * stride] = line[lane];
+    buf[base + (lane + count) * stride] = line[lane + count];
   }
 }
-@compute @workgroup_size(64, 1, 1) fn fftH(@builtin(global_invocation_id) gid: vec3u) {
-  let n = u32(u.n.x); if (gid.x >= n) { return; }
-  var a: array<vec2f, 1024>;
-  for (var i = 0u; i < n; i++) { let o = (gid.x * n + i) * 4u; for (var f = 0u; f < 4u; f++) { a[f * 256u + i] = buf[o + f]; } }
-  for (var f = 0u; f < 4u; f++) { fft(&a, n, u32(u.n.y), f * 256u); }
-  for (var i = 0u; i < n; i++) { let o = (gid.x * n + i) * 4u; for (var f = 0u; f < 4u; f++) { buf[o + f] = a[f * 256u + i]; } }
+@compute @workgroup_size(128) fn fftH(@builtin(workgroup_id) id: vec3u, @builtin(local_invocation_index) lane: u32) {
+  fft(lane, id.x * u32(u.n.x) * 4u + id.y, 4u);
 }
-@compute @workgroup_size(64, 1, 1) fn fftV(@builtin(global_invocation_id) gid: vec3u) {
-  let n = u32(u.n.x); if (gid.x >= n) { return; }
-  var a: array<vec2f, 1024>;
-  for (var i = 0u; i < n; i++) { let o = (i * n + gid.x) * 4u; for (var f = 0u; f < 4u; f++) { a[f * 256u + i] = buf[o + f]; } }
-  for (var f = 0u; f < 4u; f++) { fft(&a, n, u32(u.n.y), f * 256u); }
-  for (var i = 0u; i < n; i++) { let o = (i * n + gid.x) * 4u; for (var f = 0u; f < 4u; f++) { buf[o + f] = a[f * 256u + i]; } }
+@compute @workgroup_size(128) fn fftV(@builtin(workgroup_id) id: vec3u, @builtin(local_invocation_index) lane: u32) {
+  fft(lane, id.x * 4u + id.y, u32(u.n.x) * 4u);
 }
 `;
 const WGSL_OCEAN_FIN = /* wgsl */`
@@ -1987,18 +1996,23 @@ const VF = GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT, FR = GPUShaderStage.
 let gpu = null;
 class GpuError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } }
 
-async function initGPU(canvas, progress) {
+async function initGPU(canvas, progress, signal) {
   if (!navigator.gpu) throw new GpuError('no-webgpu', 'navigator.gpu is undefined');
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  signal.throwIfAborted();
   if (!adapter) throw new GpuError('no-adapter', 'No WebGPU adapter was returned');
   const device = await adapter.requestDevice();
-  device.addEventListener('uncapturederror', (e) => { console.error('WebGPU error: ' + e.error.message); if (gpu && gpu.errors.length < 32) gpu.errors.push(e.error.message); });
+  if (signal.aborted) { device.destroy(); signal.throwIfAborted(); }
+  signal.addEventListener('abort', () => device.destroy(), { once: true });
+  // Keep late WebGPU callbacks scoped to this device after a switch to WebGL.
+  const gpu = { device, canvas, errors: [], lost: false, q: QUALITY.High, qName: 'High' };
+  device.addEventListener('uncapturederror', (e) => { console.error('WebGPU error: ' + e.error.message); if (gpu.errors.length < 32) gpu.errors.push(e.error.message); });
   const ctx = canvas.getContext('webgpu');
   if (!ctx) throw new GpuError('no-context', 'Could not create a WebGPU canvas context');
   const format = navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({ device, format, alphaMode: 'opaque' });
-  gpu = { device, ctx, format, canvas, errors: [], lost: false, q: QUALITY.High, qName: 'High' };
-  device.lost.then((info) => { gpu.lost = true; if (gpu.onLost) gpu.onLost(info); });
+  Object.assign(gpu, { ctx, format });
+  device.lost.then((info) => { gpu.lost = true; if (!signal.aborted) gpu.onLost?.(info); });
 
   const module = async (label, code) => {
     const m = device.createShaderModule({ label, code });
@@ -2008,12 +2022,20 @@ async function initGPU(canvas, progress) {
     return m;
   };
   progress('Compiling shaders…', 0.25);
-  const [mScene, mOcean, mNoise, mNoise3, mMip, mSim, mFin, mPSim, mPart, mBeam, mBloom, mComp, mSky] = await Promise.all([
+  // Compile all quality variants in one batch, without waiting for each pipeline in turn.
+  const qualityModules = Object.entries(QUALITY).map(async ([name, q]) => {
+    const [sky, beam] = await Promise.all([
+      module('sky-' + name, WGSL_SKY.replaceAll('SKY_STEPS', String(q.skySteps))),
+      module('beam-' + name, WGSL_BEAM.replaceAll('BEAM_STEPS', String(q.beamSteps))),
+    ]);
+    return { name, sky, beam };
+  });
+  const [mScene, mOcean, mNoise, mNoise3, mMip, mSim, mFin, mPSim, mPart, mBloom, mComp, variants] = await Promise.all([
     module('scene', WGSL_SCENE + WGSL_SKYBG), module('ocean', WGSL_OCEAN), module('noise2d', WGSL_NOISE), module('noise3d', WGSL_NOISE3), module('mip', WGSL_MIP),
     module('ocean-sim', WGSL_OCEAN_SIM), module('ocean-finalize', WGSL_OCEAN_FIN), module('particle-sim', WGSL_PART_SIM), module('particles', WGSL_PART),
-    module('beam', WGSL_BEAM.replaceAll('BEAM_STEPS', '16')), module('bloom', WGSL_BLOOM), module('composite', WGSL_COMPOSITE), module('sky', WGSL_SKY.replaceAll('SKY_STEPS', '16')),
+    module('bloom', WGSL_BLOOM), module('composite', WGSL_COMPOSITE), Promise.all(qualityModules),
   ]);
-  Object.assign(gpu, { mScene, mOcean, mNoise, mNoise3, mMip, mSim, mFin, mPSim, mPart, mBeam, mBloom, mComp, mSky, module });
+  signal.throwIfAborted();
 
   // ---- bind group layouts ----
   const tex = (b, vis, sampleType = 'float', ms = false) => ({ binding: b, visibility: vis, texture: { sampleType, multisampled: ms } });
@@ -2097,16 +2119,21 @@ async function initGPU(canvas, progress) {
   gpu.pPart = device.createRenderPipeline({ layout: pl.part, vertex: { module: mPart, entryPoint: 'vsPart' }, fragment: { module: mPart, entryPoint: 'fsPart', targets: [{ format: HDR, blend: PREMULT }] }, primitive: { topology: 'triangle-strip' } });
   gpu.pPSim = device.createComputePipeline({ layout: pl.psim, compute: { module: mPSim, entryPoint: 'update' } });
   gpu.pSpectrum = device.createComputePipeline({ layout: pl.sim, compute: { module: mSim, entryPoint: 'spectrum' } });
-  gpu.pFftH = device.createComputePipeline({ layout: pl.sim, compute: { module: mSim, entryPoint: 'fftH' } });
-  gpu.pFftV = device.createComputePipeline({ layout: pl.sim, compute: { module: mSim, entryPoint: 'fftV' } });
   gpu.pFinalize = device.createComputePipeline({ layout: pl.fin, compute: { module: mFin, entryPoint: 'finalize' } });
   gpu.pBloomDown = device.createComputePipeline({ layout: pl.bloom, compute: { module: mBloom, entryPoint: 'down' } });
   gpu.pBloomUp = device.createComputePipeline({ layout: pl.bloom, compute: { module: mBloom, entryPoint: 'up' } });
   gpu.skyPipes = {}; gpu.beamPipes = {};
-  for (const [name, q] of Object.entries(QUALITY)) {
-    gpu.skyPipes[name] = device.createRenderPipeline({ layout: pl.sky, vertex: { module: mSky, entryPoint: 'vsSky' }, fragment: { module: await module('sky-' + name, WGSL_SKY.replaceAll('SKY_STEPS', String(q.skySteps))), entryPoint: 'fsSky', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-list' } });
-    gpu.beamPipes[name] = device.createRenderPipeline({ layout: pl.beam, vertex: { module: mBeam, entryPoint: 'vsFull' }, fragment: { module: await module('beam-' + name, WGSL_BEAM.replaceAll('BEAM_STEPS', String(q.beamSteps))), entryPoint: 'fsBeam', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-list' } });
-  }
+  const fftPipeline = entryPoint => device.createComputePipelineAsync({ layout: pl.sim, compute: { module: mSim, entryPoint } });
+  [gpu.pFftH, gpu.pFftV] = await Promise.all([
+    fftPipeline('fftH'), fftPipeline('fftV'),
+    ...variants.map(async ({ name, sky, beam }) => {
+      [gpu.skyPipes[name], gpu.beamPipes[name]] = await Promise.all([
+        device.createRenderPipelineAsync({ layout: pl.sky, vertex: { module: sky, entryPoint: 'vsSky' }, fragment: { module: sky, entryPoint: 'fsSky', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-list' } }),
+        device.createRenderPipelineAsync({ layout: pl.beam, vertex: { module: beam, entryPoint: 'vsFull' }, fragment: { module: beam, entryPoint: 'fsBeam', targets: [{ format: HDR }] }, primitive: { topology: 'triangle-list' } }),
+      ]);
+    }),
+  ]);
+  signal.throwIfAborted();
   gpu.pComposite = device.createRenderPipeline({ layout: pl.comp, vertex: { module: mComp, entryPoint: 'vsFull' }, fragment: { module: mComp, entryPoint: 'fsComposite', targets: [{ format }] }, primitive: { topology: 'triangle-list' } });
   return gpu;
 }
@@ -2536,8 +2563,8 @@ function gpuRenderFrame() {
     for (let c = 0; c < 4; c++) {
       pass.setBindGroup(0, o.simBG[c]);
       pass.setPipeline(gpu.pSpectrum); pass.dispatchWorkgroups(N / 8, N / 8, 1);
-      pass.setPipeline(gpu.pFftH); pass.dispatchWorkgroups(N / 64, 1, 1);
-      pass.setPipeline(gpu.pFftV); pass.dispatchWorkgroups(N / 64, 1, 1);
+      pass.setPipeline(gpu.pFftH); pass.dispatchWorkgroups(N, 4);
+      pass.setPipeline(gpu.pFftV); pass.dispatchWorkgroups(N, 4);
     }
     pass.setPipeline(gpu.pFinalize);
     for (let c = 0; c < 4; c++) { pass.setBindGroup(0, o.finBG[c][o.flip]); pass.dispatchWorkgroups(N / 8, N / 8, 1); }
@@ -4081,7 +4108,7 @@ function renderFrame() { if (gpu.gl) glRenderFrame(); else gpuRenderFrame(); }
     setProgress('Warming up the storm…', 0.94);
     startLoop();
   };
-  const startGL2 = async (why) => {
+  const startGL2 = async (why, quality = wantQ) => {
     const old = $('c'), cv = old.cloneNode(false); old.replaceWith(cv);      // a canvas can only ever hold one context type
     setProgress(why, 0.3); await tick();
     await initGL2(cv, setProgress);
@@ -4090,26 +4117,49 @@ function renderFrame() { if (gpu.gl) glRenderFrame(); else gpuRenderFrame(); }
     glUploadSceneGeometry();
     setProgress('Building the ocean…', 0.8); await tick();
     glBuildOceanMesh(); glCreateParticleBuffer();
-    glApplyQuality(wantQ);
+    glApplyQuality(quality);
     S.shadowDirty = true; S.flash.shadowDirty = true;
     finishSetup();
   };
 
   if (q.get('gl') !== '1') {
+    const attempt = new AbortController();
+    // Bound both driver compilation and the first submission. A late result
+    // must never replace the active WebGL canvas or start a second frame loop.
+    const waitForGPU = async (work, ms) => {
+      let timer;
+      try {
+        return await Promise.race([work, new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new GpuError('timeout', $('status').textContent)), ms);
+        })]);
+      } finally { clearTimeout(timer); }
+    };
     try {
       setProgress('Requesting WebGPU…', 0.04);
-      await initGPU($('c'), setProgress);
-      gpu.onLost = () => { startGL2('Graphics device lost — switching to the WebGL 2 fallback…').catch(showError); };
-      setProgress('Sculpting the basalt islet…', 0.64); await tick();
+      gpu = await waitForGPU(initGPU($('c'), setProgress, attempt.signal), 12000);
+      if (gpu.lost) throw new GpuError('lost', 'Device lost while compiling');
+      setProgress('Sculpting the basalt islet…', 0.64);
       uploadSceneGeometry();
-      setProgress('Building the ocean…', 0.8); await tick();
+      setProgress('Building the ocean…', 0.8);
       buildOceanMesh(); createParticleBuffer();
       applyQuality(wantQ);
+      setProgress('Rendering the first frame…', 0.9);
+      gpu.device.pushErrorScope('validation');
+      updateSimulation(1 / 60);
+      gpuRenderFrame();
+      const [error] = await waitForGPU(Promise.all([
+        gpu.device.popErrorScope(), gpu.device.queue.onSubmittedWorkDone(),
+      ]), 5000);
+      if (gpu.lost || error || gpu.errors.length) {
+        throw new GpuError('first-frame', error?.message || gpu.errors[0] || 'Device lost');
+      }
+      gpu.onLost = () => { startGL2('Graphics device lost — switching to the WebGL 2 fallback…', gpu.qName).catch(showError); };
       finishSetup();
       return;
     } catch (err) {
-      gpuErr = err; console.warn('WebGPU could not be started, using the WebGL 2 fallback: ' + (err && err.message ? err.message : err));
-      if (gpu && gpu.device) { try { gpu.device.destroy(); } catch (e) { /* already gone */ } }
+      attempt.abort();
+      gpuErr = err;
+      console.warn('WebGPU could not be started, using the WebGL 2 fallback: ' + (err && err.message ? err.message : err));
     }
   }
   try { await startGL2(gpuErr ? 'WebGPU is unavailable — starting the WebGL 2 fallback…' : 'Starting WebGL 2…'); }
