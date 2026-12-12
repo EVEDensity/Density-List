@@ -87,7 +87,7 @@ https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
 
 ### 04 · Folding City
 
-50 seconds · 1080p at 60 fps · [Density](https://github.com/EVEDensity)
+50 seconds · 1080p at 60 fps · GPT 6.3 Astra · [Density](https://github.com/EVEDensity)
 
 Prompt idea by [@VeknQAQ](https://x.com/VeknQAQ).
 

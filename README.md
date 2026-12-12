@@ -89,7 +89,7 @@ https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
 
 ### 04 · 折叠城市
 
-50 秒 · 1080p / 60 fps · [Density](https://github.com/EVEDensity)
+50 秒 · 1080p / 60 fps · GPT 6.3 Astra · [Density](https://github.com/EVEDensity)
 
 提示词思路由 [@VeknQAQ](https://x.com/VeknQAQ) 老师提供。
 
