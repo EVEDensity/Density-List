@@ -2767,8 +2767,17 @@ function showError(err) {
     <p>Try a current version of Chrome or Edge (113+), Safari 26+, or Firefox with WebGPU enabled, on a desktop or phone with a GPU. Make sure hardware acceleration is switched on, and that the page is opened from a local file or an <code>https://</code> address.</p>`);
   else if (k === 'no-adapter') showFallback('WebGPU could not start on this device', `<p>The browser supports WebGPU but no usable graphics adapter was returned. Check that hardware acceleration is enabled and your graphics drivers are up to date (in Chrome see <code>chrome://gpu</code>). On Linux, Chrome may need the flags <code>--enable-unsafe-webgpu --enable-features=Vulkan</code>.</p>`);
   else if (k === 'both') showFallback('This browser cannot run the scene', `<p>The scene needs WebGPU or WebGL 2, and neither could be started here.</p><p><code>${esc(err.message)}</code></p><p>Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration enabled, and make sure the page is opened from a local file or an <code>https://</code> address.</p>`);
-  else if (k === 'lost') showFallback('The graphics context was lost', `<p>${esc(err.message)}</p><p>Reload the page to restart the scene.</p>`);
-  else showFallback('The scene could not be built', `<p>${esc(err && err.message ? err.message : err)}</p><p>Reload the page to try again. If the problem persists, a newer browser or GPU driver may be needed.</p>`);
+  else if (k === 'lost') showFallback('The graphics context was lost', `<p>${esc(err.message)}</p>`);
+  else showFallback('The scene could not be built', `<p>${esc(err && err.message ? err.message : err)}</p><p>If the problem persists, a newer browser or GPU driver may be needed.</p>`);
+  const card = document.querySelector('#fallback .card');
+  if (card && !document.getElementById('fbRetry')) {
+    const p = document.createElement('p');
+    const b = document.createElement('button');
+    b.id = 'fbRetry'; b.type = 'button'; b.textContent = 'Try again';
+    b.addEventListener('click', () => location.reload());
+    p.appendChild(b); card.appendChild(p);
+  }
+  if (parent !== window) parent.postMessage({ type: 'density-list:scene-unavailable', path: location.pathname }, location.origin);
 }
 function goPreset(i) {
   const p = PRESETS[i], g = S.cam.g, c = S.cam.yaw; if (!p) return;
@@ -3614,7 +3623,9 @@ vec2 beamInterval(vec3 o, vec3 d, vec3 a) {
 void main() {
   ivec2 ds = textureSize(depthTex, 0);
   float z = texelFetch(depthTex, ivec2(clamp(gl_FragCoord.xy * 2.0, vec2(0.0), vec2(ds) - 1.0)), 0).r;
-  float sceneD = frame.proj[3][2] / max((z - 0.5) * 2.0, 1e-7);
+  // Half-float beam storage overflows above 65504. Sky pixels sit on the far
+  // clear depth, and an infinite view distance becomes Inf and later NaN.
+  float sceneD = min(frame.proj[3][2] / max((z - 0.5) * 2.0, 1e-5), 60000.0);
   float power = frame.beamPos.w;
   if (power < 0.001) { fragColor = vec4(0.0, 0.0, 0.0, sceneD); return; }
   vec4 wp = frame.invViewProj * vec4(vUv * 2.0 - 1.0, 1.0, 1.0);
@@ -3700,7 +3711,8 @@ void main() {
   vec3 c = textureLod(tHdr, vUv, 0.0).rgb;
   // depth-aware upsample of the half-resolution volumetric buffer
   vec2 bd = vec2(textureSize(tBeam, 0)); vec2 fp = vUv * bd - 0.5; vec2 b0 = floor(fp); vec2 f = fp - b0;
-  float z = texelFetch(depthTex, ivec2(gl_FragCoord.xy), 0).r; float sceneD = frame.proj[3][2] / max((z - 0.5) * 2.0, 1e-7);
+  float z = texelFetch(depthTex, ivec2(gl_FragCoord.xy), 0).r;
+  float sceneD = min(frame.proj[3][2] / max((z - 0.5) * 2.0, 1e-5), 60000.0);
   vec3 acc = vec3(0.0); float wsum = 0.0;
   for (int k = 0; k < 4; k++) {
     vec2 q = clamp(b0 + vec2(float(k & 1), float(k >> 1)), vec2(0.0), bd - 1.0);
@@ -3709,7 +3721,8 @@ void main() {
     float w = (bw + 0.01) / (0.02 + abs(s.a - sceneD) / max(sceneD, 1.0) * 30.0);
     acc += s.rgb * w; wsum += w;
   }
-  c += acc / wsum;
+  vec3 beam = wsum > 0.0 ? acc / wsum : vec3(0.0);
+  c += beam.x == beam.x ? beam : vec3(0.0);
   c += textureLod(tBloom, vUv, 0.0).rgb * frame.misc.y;
   c *= frame.misc.x;
   vec2 q = vUv - 0.5; c *= 1.0 - dot(q, q) * 0.55;
@@ -4022,6 +4035,7 @@ function glRenderFrame() {
   gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
   gl.bindFramebuffer(gl.FRAMEBUFFER, GLX.skyFBO); gl.viewport(0, 0, GLX.skyW, GLX.skyH);
   gl.useProgram(GLX.skyProg[gpu.qName].p); glBind(0, GLX.noise3D, gl.TEXTURE_3D); glDrawFull();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.bindTexture(gl.TEXTURE_2D, GLX.skyTex); gl.generateMipmap(gl.TEXTURE_2D);
   // ---- main HDR pass (4x MSAA, reversed-Z) ----
   gl.bindFramebuffer(gl.FRAMEBUFFER, GLX.fboMS || GLX.fboResolve); gl.viewport(0, 0, w, h);      // default depth range: z_ndc in (0,1] lands in depth (0.5,1], far = 0.5
@@ -4050,7 +4064,7 @@ function glRenderFrame() {
   gl.disable(gl.BLEND);
   // ---- volumetric beam at half resolution ----
   gl.bindFramebuffer(gl.FRAMEBUFFER, GLX.fboBeam); gl.viewport(0, 0, GLX.bw, GLX.bh);
-  gl.clearColor(0, 0, 0, 1e5); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.clearColor(0, 0, 0, 60000); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.useProgram(GLX.beamProg[gpu.qName].p); glBind(0, GLX.noiseTex); glDrawFull();
   // ---- bloom ----
   gl.useProgram(P.bloomDown.p);
