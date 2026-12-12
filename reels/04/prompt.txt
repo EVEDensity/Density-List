@@ -1,0 +1,283 @@
+PROMPT
+
+Build and offline-render an original 3D animated short film entirely from
+code: "Folding City" (《折叠城市》 / Subtitle: "Taking a City on a Journey"
+/ 《带一座城去旅行》)—horizontal 16:9, ~50 seconds (exact 3000 frames),
+native 1920x1080 or higher, 60 fps, with synchronized stereo audio,
+delivered as a standard playable MP4.
+
+At dusk, an ordinary small white paper airplane glides along a river
+through a living, working city. Behind its wake, entire city blocks slowly
+fold upward along hidden creases. The camera follows the small plane
+through the closing urban canyon until the reveal: the entire metropolis is
+folding itself into a colossal, illuminated paper airplane. In the final
+shot, the tiny white paper plane and the giant city-plane carrying
+thousands of glowing lights fly side by side into the sunset.
+
+I want the highest cinematic and visual fidelity you can achieve—real 3D
+geometry, physically based materials, razor-sharp moving shadows, water
+reflections, atmospheric depth, and tactile scale—rendered frame-by-frame
+from a single continuous 3D world.
+
+HARD CONSTRAINTS
+- 100% pure-code generation and rendering: zero external 3D models,
+  textures, HDRIs, audio samples, stock footage, or network requests. All
+  city geometry, paper-plane meshes, procedural PBR shaders, clouds,
+  particles, and stereo audio are generated procedurally in code.
+- Deterministic offline 3D rendering: step simulation strictly by fixed
+  frame time `t = frame / 60.0` (frames 0..2999, exact 50.0 s at 60 fps).
+  Never use real-time screen capture or wall-clock timers. Render via a
+  fast GPU-accelerated 3D pipeline (e.g., Headless Chromium + Raw WebGPU /
+  WGSL or WebGL 2 piping lossless frames to FFmpeg, or native GPU-
+  accelerated headless 3D / Blender `bpy` EEVEE Next)—strictly forbidding
+  2D canvas fakes or timeouts from unoptimized CPU path tracing.
+- Final delivery codec: H.264 High Profile (`yuv420p`, CRF <= 16, 60 fps,
+  >= 1920x1080) + 48 kHz stereo AAC audio in a universally playable `.mp4`.
+- Absolute visual purity: zero humans, hands, pedestrian silhouettes, or
+  human reflections anywhere in the film. Zero voiceover, dialogue, title
+  cards, or explanatory subtitles. No on-screen text except any explicitly
+  specified attribution watermark (if none is specified, render zero text).
+- One unified world: keep the exact same city layout, landmarks (arch
+  bridge, river, financial towers, old town, harbor), and the exact same
+  small white paper airplane from frame 0 to frame 2999 using continuous,
+  visible geometric motion—never swap hidden models or cheat transitions
+  with opaque cuts or fog wipe-outs.
+
+ORIGAMI TOPOLOGY & REVERSE-ENGINEERED CITY (ZERO CLIPPING, CLOSE-UP CRAFT)
+- Reverse-engineer from the final aircraft first: design the unmistakable
+  top-down and side silhouette of a classic symmetric dart paper airplane
+  (sharp pointed nose, straight central dorsal keel/ridge, broad symmetric
+  swept delta wings) and mathematically unfold it into the initial flat
+  city via an exact rigid-body hinged bone hierarchy:
+  `M_world(panel) = M_world(parent) * T(hinge) * R(axis, angle(t)) * T(-hinge)`.
+- Mathematical anti-collision clearance envelope: align wide avenues, river
+  channels, and plazas directly along every crease hinge line. Enforce
+  strict setback buffers and cap building heights near hinges via
+  `h_max(d) < d * tan(theta_min / 2) - margin` so that when panels fold up
+  to 90° and lock into the final aircraft angles, zero towers, viaducts,
+  lamps, or bridges ever intersect or clip into opposite blocks.
+- Solid underside & lifted-view craftsmanship: roofs, back alleys, viaduct
+  undersides, and ground undersides will directly face the camera once
+  folded and airborne. Build every district slab with real 12–18 m
+  subterranean thickness (dark structural concrete strata, steel ribs,
+  utility undersides, seated bridge piers, sealed riverbeds) so no panel
+  ever reads as a paper-thin hollow shell.
+- Three distinct, close-up-ready urban districts with natural transitions:
+  - Financial District: stepped-back towers, mullioned glass curtain walls
+    with view-dependent reflections of opposite buildings, rooftop
+    mechanical floors, and subtle aviation beacons.
+  - Old Town: narrow-frontage weathered brick shophouses, shared gable
+    party walls, inner courtyards, back alleys, pitched and visibly patched
+    roofs, chimneys, and rooftop fixtures.
+  - Harbor & Riverfront: stone arch bridge, embankments, port warehouses,
+    curved freight roads, bridge piers, steel trusses, stationary quay
+    gantry cranes, pier edges, and moored boats.
+- Living urban details: roads follow riverbanks and block contours;
+  building density and architectural era shift organically along streets;
+  streetlamps illuminate localized road pools; window interiors vary in
+  depth, brightness, and color temperature (2700K–5600K) turning on in
+  staggered waves; vehicles (with glowing headlights and red taillights)
+  remain rigidly bound to their panel's local road coordinates and keep
+  driving even on vertical and inverted overhead viaducts.
+- The Small White Paper Airplane: authentic folded origami geometry (real
+  thin paper thickness, crisp central fold ridge, subtly uneven handmade
+  wingtips), procedural paper-fiber micro-normal detail, and physically
+  motivated thin-paper backlit translucency (so when exiting the bridge
+  shadow, only the sunlit thin edge ignites first). Animate along a single
+  $C^2$-continuous 3D spline with realistic aerodynamic roll/bank, subtle
+  altitude dip, and high-frequency wind-buffet wing flutter.
+
+FOLD KINEMATICS, ATMOSPHERE & WATER SIMULATION
+- Heavy, inertial fold curves: never use linear interpolation. Every fold
+  panel must obey an asymmetric heavy-mass easing curve—imperceptibly slow
+  initiation, inertial acceleration through the mid-arc, damped heavy
+  deceleration into lock-in, and subtle structural settle.
+- Dusk lighting & sky: low golden sunset light skimming brick cornices and
+  glass facades, cool blue-slate shadow under the arch bridge, physically
+  based Rayleigh + Mie sky scattering, layered volumetric/sculpted sunset
+  clouds with varied density, silver-lining translucency, and self-
+  shadowing, plus layered exponential aerial perspective that recedes
+  distant skyline cleanly while keeping every key crease and liftoff gap
+  crisp and readable.
+- River, harbor water & falling estuary runoff: dark mirror-like water
+  surface with animated wind ripples and Fresnel reflections that cleanly
+  separate from the colossal hull as the city lifts off; GPU/procedural
+  cascading water sheets and spray particles falling continuously from the
+  rising estuary mouth during liftoff (35–41 s).
+
+LIGHTING AND RENDERING PIPELINE (STRICT MULTI-PASS HDR)
+- Linear `rgba16float` HDR render pipeline with 4x MSAA (or equivalent
+  hardware-antialiased HDR targets), ACES filmic tone mapping, restrained
+  separable HDR bloom (tuned for sunset rim glints, streetlamps, moving
+  headlights, and glowing windows without washout), and blue-noise /
+  interleaved-gradient dithering against dusk sky banding.
+- Strict deterministic per-frame rendering order (zero MSAA or validation
+  glitches):
+  0. Simulation Step (`t = frame / 60.0`): evaluate paper-plane spline,
+     hierarchical fold transforms, rigid local traffic, staggered window
+     ignition curves, and estuary runoff particles.
+  1. Dynamic Shot-Fitted Shadow Map Pass: render high-resolution PCF /
+     cascaded directional sunset shadows dynamically fitted to the active
+     camera and folding volume so rising towers cast crisp, dramatic
+     shadows sweeping across opposite glass facades and engulfing the
+     avenue (especially 9–16 s).
+  2. Planar Water Reflection Pass (active for river & harbor shots): render
+     mirrored scene across `y = 0` into a half-resolution HDR reflection
+     texture using universal fragment clipping (`if (worldPos.y < -0.05)
+     discard;`) and flipped `frontFace` winding so reflections never render
+     inside-out.
+  3. Opaque Main HDR Pass: render all folded city panels, solid slab
+     undersides, landmarks, vehicles, small paper plane, and sunset cloud
+     sky into the 4x MSAA HDR color and depth targets, resolving color cleanly.
+  4. WebGPU-Safe Depth Extraction (if using MSAA WebGPU): never use
+     `resolveTarget` on a depth attachment; extract single-sampled readable
+     depth via `textureLoad` (or depth pre-pass) for soft depth-faded mist
+     and waterfall spray.
+  5. Transparent, Water & Effects Pass: render reflective river/harbor
+     water (sampling reflection UVs clamped to `[0.002, 0.998]` with edge
+     attenuation), view-dependent glass facade reflections, headlight beams,
+     and soft depth-faded estuary runoff curtains/mist.
+  6. Post-Process & Lossless Frame Export: separable HDR bloom -> ACES tone
+     mapping -> dithering -> write frame to FFmpeg encoder pipe.
+- Anti-aliased procedural micro-details: apply screen-space derivatives
+  (`fwidth`) / proper mip filtering on brick courses, window mullions,
+  bridge railings, roof tiles, and road markings so dense city geometry
+  never shimmers or moires at 60 fps.
+
+50-SECOND SHOT CHOREOGRAPHY & CONTINUITY (3000 FRAMES @ 60 FPS)
+Maintain a stable, readable horizon reference throughout the entire film.
+
+- **0–9 s (Frames 0–540) | Make the Audience Believe the City**
+  - Open just above the river surface. Low sunset light grazes old brick
+    shophouse cornices; glass office towers catch a sharp patch of gold;
+    under the stone arch bridge remains cool blue-slate shadow. Foreground
+    railings and moored boats sweep past quickly while distant towers drift
+    slowly, establishing strong parallax.
+  - The small white paper plane glides in from the side of frame, wings
+    trembling slightly in the breeze, dipping gently to pass beneath the
+    arch bridge. Inside the bridge shadow the white paper visibly darkens;
+    emerging from the arch, only its sunlit thin edge catches fire first.
+    Close framing reveals fine paper fibers, the crisp central fold ridge,
+    and subtly uneven handmade wingtips.
+  - **CRITICAL CONTINUITY LOCK (7–8 s / Frames 420–480)**: keep an unbroken
+    3D flight shot following the small plane climbing off the river,
+    clearing the riverside eaves, and carving a smooth banked turn into the
+    main city avenue. During this turn, the river must recede smoothly to
+    one side of frame, the *exact same riverside rooftop* must skim closely
+    beneath the camera lens, and the wide avenue must naturally reveal
+    itself behind the shophouses. Maintain frame-accurate 3D trajectory,
+    aircraft attitude, velocity, lighting transition, and parallax so the
+    viewer intuitively understands the spatial path from river to street.
+
+- **9–16 s (Frames 540–960) | Witness the First District Rise (One Shot)**
+  - The paper plane skims along a straight, wide boulevard (first primary
+    crease hinge). **Sound arrives first**: a deep, distant, slowly
+    approaching structural rumble.
+  - The camera swings smoothly to the rear-side of the paper plane, opening
+    enough wide frame to hold four simultaneous anchors: the foreground
+    white paper plane, the stationary street crease axis, the entire
+    adjoining city district beginning to lift, and the opposite skyline
+    still resting horizontally.
+  - Visual beat order: distant rooftops detach from the flat horizon first
+    -> entire rows of buildings sweep an increasingly steep arc -> a tall
+    tower's shadow slices across opposite glass curtain walls and swallows
+    the avenue below. Buildings, lanes, streetlamps, and moving cars stay
+    rigidly anchored to their folding slab. Slow dead-weight start,
+    inertial mid-sweep, heavy damped settle approaching vertical—executed
+    in one unbroken shot.
+
+- **16–25 s (Frames 960–1500) | Experience the Sky Closing In**
+  - Return behind the small plane as it threads the narrowing urban canyon.
+    The opposite side of the city folds inward until two originally
+    parallel streets occupy the bottom and top of frame.
+  - Key tactile beats: a car drives across an inverted overhead viaduct,
+    its headlights sweeping sequentially along the guardrail; glass curtain
+    walls carry sliding reflections of opposite towers; the final golden
+    ray of sunset slides off the paper plane's wing; streetlamps,
+    storefronts, and office windows ignite in staggered rhythms.
+  - Preserve a readable narrow ribbon of dusk sky overhead. Hold inside the
+    closing canyon long enough for genuine claustrophobic weight to land,
+    then let the small white plane slip cleanly out through the narrowing
+    opening.
+
+- **25–41 s (Frames 1500–2460) | The Final Crease & Liftoff**
+  - *25–32 s (Frames 1500–1920)*: Climb smoothly with the escaping plane.
+    Direct the eye to follow the *exact arch bridge and river seen earlier*
+    as they rotate with their ground slab into a broad swept delta wing.
+    Both wings, sharp pointed nose, and central dorsal ridge lock into
+    place sequentially. As the final slab completes its remaining angle,
+    keep the crease axis and wing profile cleanly legible and hold ~1.5 s
+    so the viewer feels it decelerate, bear load, and lock solid.
+  - *32–41 s (Frames 1920–2460)*: Cut to a low vantage just above the
+    harbor water. Keep stationary foreground quay gantry cranes, pier edge,
+    or moored boats locked as immovable scale anchors while the colossal
+    wing rises behind them. **The weight of takeoff lands at the exact
+    moment the central dorsal keel clears the pier silhouette**: the nose
+    lifts slightly first while the rear briefly dips under sheer mass;
+    then a razor-thin slit of bright horizon sky breaks open between keel
+    and pier. Let that gap widen slowly until the distant shoreline appears
+    underneath. Inverted under-wing roads still show moving headlights;
+    residual estuary water sheets cascade downward into the harbor; the
+    water reflection cleanly pulls away from the rising hull. Only after
+    complete detachment is unmistakable does the giant city gain forward
+    gliding velocity as the camera pulls wide.
+
+- **41–50 s (Frames 2460–3000) | Two Paper Airplanes Into the Sunset**
+  - Frame from rear-side above to reveal the complete, unmistakable
+    silhouette of the giant city paper airplane—sharp nose, crisp central
+    ridge, and two broad swept delta wings—with the bridge, river, 3D
+    skyline blocks, and flowing city lights still clearly readable across
+    its wings.
+  - Scale choreography: the foreground small white paper plane executes a
+    light, nimble wing bank; the distant giant city-plane answers **one
+    beat later (~0.6 s delay)** with an ultra-subtle, high-inertia bank in
+    the same direction. Preserve honest scale contrast through perspective
+    and layered atmospheric parallax. Both fly toward the low sunset; let
+    camera motion and sound settle into stillness over the final 3–4 s.
+
+PROCEDURAL SPATIAL AUDIO (48 kHz STEREO, FRAME-LOCKED DSP)
+- Synthesize the entire cinematic soundscape procedurally in code (floating-
+  point stereo synthesis + biquad filters + resonant modal banks + Doppler
+  modulation + procedurally generated convolution reverb IRs), normalized
+  to ~-14 LUFS with a -1 dBTP true-peak brickwall limiter (zero clipping,
+  clicks, or feedback howling).
+- Sound strictly tracks camera position and physical space:
+  - 0–9 s: soft dusk river air, faint distant city murmur, delicate paper
+    flutter; passing beneath the stone arch bridge triggers a tight, crisp
+    short stone-arch slapback echo.
+  - 9–16 s: deep low-frequency structural strain and seismic rumble arrive
+    just ahead of visual motion, swelling smoothly from distant to near
+    with panel angular velocity and settling into a heavy damped sub-thud.
+  - 16–25 s: tightening, higher-pitched wind resonance and compressed
+    canyon reverb as the sky closes, layered with an overhead Doppler
+    traffic pass.
+  - 25–41 s: after the final crease locks, leave a **deliberate ~1.0 s
+    breath of near-silence right before liftoff**, then unfold in clear
+    layers: colossal sub-bass structural detachment -> cascading estuary
+    water and wide harbor reflections -> broad, open-sky gliding wind.
+  - 41–50 s: serene, expansive high-altitude wind and warm distant city
+    drone tapering gently into quiet at 50 s.
+
+TWO-STAGE VERIFICATION & QUALITY BAR
+- Stage 1 (Mandatory Pre-Vis & Visual Inspection Gate): before rendering
+  all 3000 frames, run a fast low-cost 3D pre-vis of the full 50 s and
+  render high-resolution inspection stills at 10 exact timestamps:
+  `3.0s` (under arch bridge / backlit wing edge), `7.0s`, `7.5s`, `8.0s`
+  (unbroken river-to-boulevard rooftop-skim turn), `13.0s` (first slab
+  rising & tower shadow sweeping glass), `21.0s` (closing canyon & inverted
+  overhead headlights), `30.0s` (swept delta wings locking), `35.5s`
+  (central keel cracking open thin daylight slit above pier), `38.5s`
+  (full liftoff with falling estuary water & separated reflection), and
+  `46.0s` (giant city-plane silhouette + foreground small plane).
+- Inspect every still and fix every flaw before final render: 7–8 s path or
+  rooftop-skim breaks, building collisions along any crease, unsealed
+  underside geometry, unreadable final airplane silhouette, inside-out
+  water reflections, shimmering facades, clipped shadows, blown-out bloom,
+  or harsh/clipping audio.
+- Stage 2 (Full Production Render & Delivery): render all 3000 frames at
+  >= 1080p 60 fps, mux with the synchronized 48 kHz stereo audio track into
+  the final `.mp4`, verify stream specs with `ffprobe` and check audio
+  peaks/LUFS.
+- Output order: deliver the playable `.mp4` first, followed by a concise
+  summary of the actual key frames inspected, continuity/clearance checks
+  performed, and audio review findings.
