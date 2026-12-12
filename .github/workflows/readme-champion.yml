@@ -1,9 +1,22 @@
 name: Update README champions
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'challenges/*/*/entry.json'
+      - 'reels/*/reel.json'
+      - 'reels/*/featured.json'
+      - 'scripts/readme-boards.js'
+      - 'scripts/sync-readme-champion.js'
+      - '.github/workflows/readme-champion.yml'
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: readme-boards-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -13,6 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A queued refresh should include any preceding board update.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
