@@ -305,15 +305,18 @@ export class ScreeningRoom {
     this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();
     const metadata = META_KEYS.map((key) => [key, entry.metadata?.[key]]);
-    metadata.push(['author', entry.author?.name]);
-    for (const [key, value] of metadata) {
+    metadata.push(['author', entry.author?.name, entry.author?.url ?? entry.author?.profiles?.github]);
+    if (entry.promptIdea) {
+      const { name, url } = entry.promptIdea;
+      metadata.push(['promptIdea', i18n.lang === 'zh' ? `${name} 老师` : name, url]);
+    }
+    for (const [key, value, url] of metadata) {
       if (value == null || value === '') continue;
       const dt = document.createElement('dt');
       dt.dataset.field = key;
       dt.textContent = metaLabel(key);
       const dd = document.createElement('dd');
       dd.dataset.field = key;
-      const url = key === 'author' && (entry.author.url ?? entry.author.profiles?.github);
       if (url) {
         const link = document.createElement('a');
         link.href = url;

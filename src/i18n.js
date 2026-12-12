@@ -80,6 +80,7 @@ const dict = {
       process: 'PROCESS',
       model: 'MODEL',
       author: 'CREDIT',
+      promptIdea: 'Prompt idea',
     },
   },
   zh: {
@@ -163,6 +164,7 @@ const dict = {
       process: '工艺',
       model: '模型',
       author: '署名',
+      promptIdea: '提示词思路',
     },
   },
 };

@@ -2,6 +2,7 @@ import { access, readFile, readdir, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { replaceMarked, writeBoards } from './readme-boards.js';
+import { promptIdea } from '../src/data/promptIdea.js';
 
 const idPattern = /^(0[1-9]|[1-9]\d+)$/;
 const versionPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -54,6 +55,7 @@ async function loadReel(id) {
     version: 'original',
     reelTitle: manifest.title,
     author: manifest.author,
+    promptIdea: promptIdea(manifest.promptIdeaX),
     model: manifest.metadata?.model,
     fps: manifest.metadata?.fps,
     gate: manifest.metadata?.gate,
@@ -77,6 +79,7 @@ async function loadReel(id) {
       reelTitle: manifest.title,
       displayName: entry.displayName,
       author: entry.author,
+      promptIdea: promptIdea(entry.promptIdeaX),
       model: entry.model || entry.metadata?.model,
       fps: entry.metadata?.fps,
       gate: entry.metadata?.gate,
@@ -132,11 +135,14 @@ function render(lang, id, champion, asset) {
   const original = champion.version === 'original';
   const videoLabel = zh ? (original ? '原片 MP4' : '演示 MP4') : (original ? 'Original MP4' : 'Demo MP4');
   const promptLabel = zh ? (original ? '原始提示词' : '提示词') : (original ? 'Original prompt' : 'Prompt');
+  const idea = champion.promptIdea;
+  const ideaLink = idea && `[${idea.name}](${idea.url})`;
   return [
     `### ${id} · ${title}`,
     '',
     picture,
     '',
+    ...(idea ? [zh ? `提示词思路由 ${ideaLink} 老师提供。` : `Prompt idea by ${ideaLink}.`, ''] : []),
     asset,
     '',
     `[${videoLabel}](${champion.videoPath}) · [${promptLabel}](${champion.promptPath})`,

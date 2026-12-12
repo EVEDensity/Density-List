@@ -1,3 +1,5 @@
+import { promptIdea } from './promptIdea.js';
+
 const RESERVED_SLOTS = 30;
 
 const manifests = import.meta.glob('../../reels/*/reel.json', { eager: true, import: 'default' });
@@ -63,6 +65,7 @@ for (const [path, manifest] of Object.entries(manifests)) {
     published: manifest.published === true,
     title: manifest.title,
     author: manifest.author,
+    promptIdea: promptIdea(manifest.promptIdeaX),
     metadata: manifest.metadata,
     notes: [...(manifest.notes ?? [])].sort((a, b) => a.t - b.t),
     videoUrl: videos[`${folder}video.mp4`] ?? videos[`${folder}video.webm`],
@@ -83,6 +86,7 @@ for (const [path, manifest] of Object.entries(manifests)) {
       ...original,
       version,
       displayName: submission.displayName,
+      promptIdea: promptIdea(submission.promptIdeaX),
       author: submission.author ? {
         ...submission.author,
         avatar: bundledAvatar(directory, submission.author.avatar),

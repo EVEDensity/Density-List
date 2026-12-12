@@ -510,24 +510,28 @@
 }
 
 .meta-grid dd[data-field="model"],
-.meta-grid dd[data-field="author"] {
+.meta-grid dd[data-field="author"],
+.meta-grid dd[data-field="promptIdea"] {
   text-transform: none;
 }
 
-.meta-grid dt[data-field="author"] {
+.meta-grid dt[data-field="author"],
+.meta-grid dt[data-field="promptIdea"] {
   grid-column: 1;
 }
 
-.meta-grid dd[data-field="author"] {
+.meta-grid dd[data-field="author"],
+.meta-grid dd[data-field="promptIdea"] {
+  grid-column: 2 / -1;
   overflow-wrap: anywhere;
 }
 
-.meta-grid dd[data-field="author"] a {
+.meta-grid dd a {
   text-decoration-color: rgba(234, 232, 227, 0.45);
   text-underline-offset: 3px;
 }
 
-.meta-grid dd[data-field="author"] a:hover {
+.meta-grid dd a:hover {
   text-decoration-color: currentColor;
 }
 
