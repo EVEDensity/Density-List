@@ -189,8 +189,9 @@ class Mesh {
     const m = this.m, o = this.nv * MSTRIDE, v = this.v;
     v[o] = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]; v[o + 1] = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]; v[o + 2] = m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14];
     const nx = m[0] * n[0] + m[4] * n[1] + m[8] * n[2], ny = m[1] * n[0] + m[5] * n[1] + m[9] * n[2], nz = m[2] * n[0] + m[6] * n[1] + m[10] * n[2];
-    const l = Math.hypot(nx, ny, nz) || 1;
-    v[o + 3] = mat; v[o + 4] = nx / l; v[o + 5] = ny / l; v[o + 6] = nz / l; v[o + 7] = ao; v[o + 8] = uvw[0]; v[o + 9] = uvw[1]; v[o + 10] = uvw[2]; v[o + 11] = par;
+    // Never feed a zero normal to either GPU. NaNs propagate through every bloom level.
+    const l = Math.hypot(nx, ny, nz);
+    v[o + 3] = mat; v[o + 4] = l ? nx / l : 0; v[o + 5] = l ? ny / l : 1; v[o + 6] = l ? nz / l : 0; v[o + 7] = ao; v[o + 8] = uvw[0]; v[o + 9] = uvw[1]; v[o + 10] = uvw[2]; v[o + 11] = par;
     return this.nv++;
   }
   tri(a, b, c) {
@@ -200,7 +201,9 @@ class Mesh {
   quad(a, b, c, d) { this.tri(a, b, c); this.tri(a, c, d); }
   // flat quad, points counter-clockwise seen from the front; uv = [u0,v0,u1,v1] planar mapping over p0..p2
   fq(p0, p1, p2, p3, mat, uv = [0, 0, 1, 1], ao = 1, par = 0) {
-    const n = v3.norm(v3.cross(v3.sub(p1, p0), v3.sub(p2, p0)));
+    // A clipped pier quad can have a collapsed first triangle. Use its other face.
+    let n = v3.norm(v3.cross(v3.sub(p1, p0), v3.sub(p2, p0)));
+    if (!v3.dot(n, n)) n = v3.norm(v3.cross(v3.sub(p2, p0), v3.sub(p3, p0)));
     const a = this.vert(p0, n, mat, [uv[0], uv[1], 0], ao, par), b = this.vert(p1, n, mat, [uv[2], uv[1], 0], ao, par);
     const c = this.vert(p2, n, mat, [uv[2], uv[3], 0], ao, par), d = this.vert(p3, n, mat, [uv[0], uv[3], 0], ao, par);
     this.quad(a, b, c, d);
@@ -465,7 +468,9 @@ function buildRock(mesh, matRock) {
   for (let i = 0; i < np; i++) {
     const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
     let n = v3.norm([nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]]);
-    { const g = rockNormal(x, y, z); if (v3.dot(g, n) > 0.3) n = v3.norm(v3.lerp(n, g, 0.75)); }     // sharpen with the field gradient
+    const g = rockNormal(x, y, z);
+    if (!v3.dot(n, n)) n = g; // area-weighted normals can cancel at a seam
+    else if (v3.dot(g, n) > 0.3) n = v3.norm(v3.lerp(n, g, 0.75));
     const a1 = clamp(rockSDF(x + n[0] * 0.7, y + n[1] * 0.7, z + n[2] * 0.7) / 0.7, 0, 1), a2 = clamp(rockSDF(x + n[0] * 2.2, y + n[1] * 2.2, z + n[2] * 2.2) / 2.2, 0, 1);
     const ao = 0.35 + 0.65 * (0.5 * a1 + 0.5 * a2);
     const gm = inStructure(x, z, 0.2) ? 0 : grassMask(x, y, z) * sstep(0.55, 0.85, n[1]);
@@ -3838,7 +3843,13 @@ function glCreateParticleBuffer() {
 }
 function glCreateOceanResources(N) {
   const gl = GLX.gl, logN = Math.round(Math.log2(N)), o = { N, logN, uData: [], ubo: [], fftTex: [], fftFBO: [], disp: [], dispFBO: [], aux: [[], []], auxFBO: [[], []], flip: 0 };
-  if (GLX.ocean) { for (const t of GLX.oceanTex) gl.deleteTexture(t); for (const f of GLX.oceanFBO) gl.deleteFramebuffer(f); for (const b of GLX.ocean.ubo) gl.deleteBuffer(b); }
+  if (GLX.ocean) {
+    for (const t of GLX.oceanTex) gl.deleteTexture(t);
+    for (const f of GLX.oceanFBO) gl.deleteFramebuffer(f);
+    for (const b of GLX.ocean.ubo) gl.deleteBuffer(b);
+    gl.deleteBuffer(GLX.ocean.rb.pbo);
+    if (GLX.ocean.rb.sync) gl.deleteSync(GLX.ocean.rb.sync);
+  }
   GLX.oceanTex = []; GLX.oceanFBO = [];
   const IF = GLX.float32 ? gl.RGBA32F : gl.RGBA16F, TY = GLX.float32 ? gl.FLOAT : gl.HALF_FLOAT;
   for (let c = 0; c < 4; c++) {
@@ -3851,9 +3862,12 @@ function glCreateOceanResources(N) {
     o.dispFBO[c] = glFBO([o.disp[c]]); GLX.oceanFBO.push(o.dispFBO[c]);
   }
   // whole height fields of the two large cascades, read back asynchronously (camera clearance, buoy, spray triggers, surf audio)
-  const rb = o.rb = { ready: false, busy: false, wrap: true, N, n0: N, n1: N, h0: new Float32Array(N * N), h1: new Float32Array(N * N), o0: [0, 0], o1: [0, 0], pbo: [gl.createBuffer(), gl.createBuffer()], sync: [null, null] };
-  GLX.rbTmp = new Float32Array(N * N * 4);
-  for (const b of rb.pbo) { gl.bindBuffer(gl.PIXEL_PACK_BUFFER, b); gl.bufferData(gl.PIXEL_PACK_BUFFER, N * N * 16, gl.STREAM_READ); }
+  const rb = o.rb = { ready: false, wrap: true, N, n0: N, n1: N, h0: new Float32Array(N * N), h1: new Float32Array(N * N), o0: [0, 0], o1: [0, 0], pbo: gl.createBuffer(), sync: null };
+  GLX.rbTmp = new Float32Array(2 * N * N * 4);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, rb.pbo);
+  // Stream GPU copies into one staging buffer. Read once after the fence,
+  // without a redundant driver shadow copy for each separate transfer.
+  gl.bufferData(gl.PIXEL_PACK_BUFFER, GLX.rbTmp.byteLength, gl.STREAM_COPY);
   gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
   GLX.ocean = o; gpu.ocean = o;
 }
@@ -3962,19 +3976,22 @@ function glParticlesUpdate(total) {
   gl.bindBuffer(gl.ARRAY_BUFFER, GLX.partVBO); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P, 0, total * 12);
 }
 function glReadbackPoll() {
-  const gl = GLX.gl, rb = gpu.ocean.rb; if (!rb.busy) return;
-  const done = [0, 1].map(i => {
-    const s = rb.sync[i]; if (!s) return false;
-    const st = gl.clientWaitSync(s, 0, 0);
-    if (st === gl.TIMEOUT_EXPIRED) return false;
-    gl.deleteSync(s); rb.sync[i] = null;
-    if (st === gl.WAIT_FAILED) return true;
-    const n = i ? rb.n1 : rb.n0, dst = i ? rb.h1 : rb.h0, tmp = GLX.rbTmp;
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, rb.pbo[i]); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, tmp, 0, n * n * 4); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-    for (let j = 0; j < n * n; j++) dst[j] = tmp[j * 4 + 1];
-    return true;
-  });
-  if (done[0] && done[1]) { rb.busy = false; rb.ready = true; }
+  const gl = GLX.gl, rb = gpu.ocean.rb;
+  if (!rb.sync) return;
+  const status = gl.clientWaitSync(rb.sync, 0, 0);
+  if (status === gl.TIMEOUT_EXPIRED) return;
+  gl.deleteSync(rb.sync);
+  rb.sync = null;
+  if (status === gl.WAIT_FAILED) return;
+  const tmp = GLX.rbTmp, count = rb.h0.length;
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, rb.pbo);
+  gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, tmp);
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+  for (let j = 0; j < count; j++) {
+    rb.h0[j] = tmp[j * 4 + 1];
+    rb.h1[j] = tmp[(count + j) * 4 + 1];
+  }
+  rb.ready = true;
 }
 function glRenderFrame() {
   const gl = GLX.gl, P = GLX.prog, o = GLX.ocean, N = o.N, w = gpu.w, h = gpu.h, total = writeUniforms();
@@ -4001,14 +4018,18 @@ function glRenderFrame() {
   }
   // wave heights for the camera, buoy, spray and surf audio (asynchronous, via pixel-pack buffers)
   const rb = o.rb;
-  if (!rb.busy && S.frame % 5 === 0) {
-    for (let i = 0; i < 2; i++) {
-      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, o.dispFBO[i]); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, rb.pbo[i]);
-      gl.readPixels(0, 0, N, N, gl.RGBA, gl.FLOAT, 0); rb.sync[i] = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    }
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); gl.flush(); rb.busy = true;
-  }
   glReadbackPoll();
+  if (!rb.sync && S.frame % 5 === 0) {
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, rb.pbo);
+    for (let i = 0; i < 2; i++) {
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, o.dispFBO[i]);
+      gl.readPixels(0, 0, N, N, gl.RGBA, gl.FLOAT, i * N * N * 16);
+    }
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    // One fence covers both cascades, even if their transfers finish on different frames.
+    rb.sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+  }
   o.flip ^= 1;
   glParticlesUpdate(total);
   // ---- shadow maps (only when a light moved) ----

@@ -33,6 +33,7 @@
 当前不在 EVEDensity/Density-List 的 Fork 里时，先 Fork、克隆到新分支再改。
 
 踢馆：对照仓库 reels/ 选定已发布的磁带编号。文件放到 challenges/<编号>/<我的 GitHub ID 小写>-v1/。这个目录已经有投稿时，版本号往后加。改动只放在这个新目录里。写 experience.html、prompt.txt 和 entry.json。entry.json 用我刚回答的名字、署名、模型和主页。
+头像默认用 GitHub 头像。只有我提供头像时才把它保存为 avatar.png、avatar.jpg 或 avatar.webp，并在 entry.json 的 author.avatar 中填写对应文件名。
 
 新的一卷：目录是 reels/<下一个编号>/。写 experience.html、prompt.txt、video.mp4 和 reel.json。reel.json 里 published 为 true，标题写中英文，作者信息用我刚回答的内容。不要放进 challenges/。
 

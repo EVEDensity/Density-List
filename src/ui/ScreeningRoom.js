@@ -3,7 +3,7 @@ import { renderVersions } from './versionPicker.js';
 import { cachedChampion } from './reelVotes.js';
 import { META_KEYS, formatTimecode } from '../data/archiveData.js';
 import { i18n, titleOf, localized, metaLabel } from '../i18n.js';
-import { publicUrl } from '../publicUrl.js';
+import { showAvatar } from './authorAvatar.js';
 
 export class ScreeningRoom {
   constructor({ reduced = false, onEject, onSeek, onFold, onPlaybackToggle, onVersion } = {}) {
@@ -384,10 +384,7 @@ export class ScreeningRoom {
     const profile = dialog.querySelector('.copy-dialog-author');
     profile.hidden = !author?.name;
     profile.querySelector('.copy-dialog-name').textContent = author?.name ?? '';
-    const avatar = profile.querySelector('img');
-    avatar.hidden = !author?.avatar;
-    if (author?.avatar) avatar.src = publicUrl(author.avatar);
-    else avatar.removeAttribute('src');
+    showAvatar(profile.querySelector('.copy-dialog-avatar'), author, 48);
 
     const socials = profile.querySelector('.copy-dialog-socials');
     const links = socials.querySelectorAll('[data-copy-profile]');

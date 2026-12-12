@@ -31,6 +31,7 @@ When those are present, ask once for my GitHub ID, display name, credit, and mod
 If you are not already in a fork of EVEDensity/Density-List, fork it, clone it, and work on a new branch.
 
 Challenge: match a published tape under reels/ and put this version in challenges/<reel>/<my GitHub ID in lowercase>-v1/. If that folder already exists, use the next version number. Keep every change inside the new folder. Write experience.html, prompt.txt, and entry.json. entry.json uses the name, credit, model, and profiles I just gave you.
+Use my GitHub avatar by default. Only if I supply a portrait, save it as avatar.png, avatar.jpg or avatar.webp and set author.avatar in entry.json to that filename.
 
 New tape: use reels/<next number>/. Write experience.html, prompt.txt, video.mp4, and reel.json. Set published to true, give the title in Chinese and English, and use the author details I just gave you. Do not put it under challenges/.
 

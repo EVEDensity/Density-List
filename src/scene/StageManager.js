@@ -69,6 +69,7 @@ export class StageManager {
     this._corner = new THREE.Vector3();
     this.look = new THREE.Vector3();
     this.slateFolded = false;
+    this.stillTime = 0;
   }
 
   dur(seconds) {
@@ -90,8 +91,23 @@ export class StageManager {
       await this.init();
       this._onTick = (_time, deltaMs) => {
         const dt = Math.min((deltaMs || 16) / 1000, 0.05);
-        this.update(dt);
+        const vault = this.mode === 'vault';
+        const playing = this.mode === 'screening' && this.display.live;
+        const moving = gsap.isTweening(this.cam) || (vault && (
+          this.pointer || gsap.isTweening(this.scrollState) || this.scrollState.current !== this.scrollState.target
+        ));
+        this.stillTime = (vault || playing) && !moving ? this.stillTime + dt : 0;
+        // Allow hover, parallax and tally-light easing to settle. The DOM video
+        // and its timecode keep running independently of the stationary 3D set.
+        if (this.stillTime > 1.25) {
+          this.display.update(dt);
+          if (playing) this.emit();
+          if (this.lastMapVersion === this.display.idleMap.version) return;
+        } else {
+          this.update(dt);
+        }
         this.renderer.render(this.scene, this.camera);
+        this.lastMapVersion = this.display.idleMap.version;
       };
       gsap.ticker.add(this._onTick);
     } catch (error) {
@@ -130,15 +146,20 @@ export class StageManager {
     this.camera = new THREE.PerspectiveCamera(28, window.innerWidth / window.innerHeight, 0.08, 50);
 
     setupStageLighting(this.scene, this.renderer);
-    await document.fonts?.load?.('500 72px "JetBrains Mono"').catch(() => {});
-    await document.fonts?.load?.('500 64px "Cormorant Garamond"').catch(() => {});
-    const monitor = await createMonitor(this.maxAniso);
+    this.cassettes = new CassetteFactory(this.maxAniso);
+    const fonts = Promise.all([
+      document.fonts?.load?.('500 72px "JetBrains Mono"').catch(() => {}),
+      document.fonts?.load?.('500 64px "Cormorant Garamond"').catch(() => {}),
+    ]);
+    const [monitor, tapes] = await Promise.all([
+      createMonitor(this.maxAniso),
+      fonts.then(() => this.cassettes.build(this.archive)),
+    ]);
     this.monitor = monitor.rig;
     this.slotAnchor = monitor.slotAnchor;
     this.monitor.add(this.display.build(this.maxAniso, monitor.tally));
     this.scene.add(this.monitor);
-    this.cassettes = new CassetteFactory(this.maxAniso);
-    this.tapes = await this.cassettes.build(this.archive);
+    this.tapes = tapes;
     this.pickables = this.cassettes.pickables;
     this.tapes.forEach((tape, index) => {
       Object.assign(tape, { index, locked: false, hover: 0, tiltX: 0, tiltY: 0, retreat: 0, fade: 1 });
@@ -153,6 +174,7 @@ export class StageManager {
   }
 
   refreshLabels() {
+    this.stillTime = 0;
     this.cassettes?.refreshLabels(this.tapes);
   }
 
@@ -275,10 +297,12 @@ export class StageManager {
       const bulk = Math.max(0, tape.group.scale.x / tape.restScale - 0.55);
       this._pos.z += bulk * 0.34;
       const order = 20 + Math.round(this._pos.z * 8);
-      tape.group.renderOrder = order;
-      tape.group.traverse((obj) => {
-        if (obj.isMesh) obj.renderOrder = order;
-      });
+      if (tape.group.renderOrder !== order) {
+        tape.group.renderOrder = order;
+        tape.group.traverse((obj) => {
+          if (obj.isMesh) obj.renderOrder = order;
+        });
+      }
       tape.group.position.lerp(this._pos, damp);
       const inspecting = tape.index === this.inspectedIndex;
       if (!inspecting) {
@@ -419,6 +443,7 @@ export class StageManager {
       this.fail(new Error('The graphics context was lost. Reload the page.'));
     });
     this.canvas.addEventListener('webglcontextrestored', () => {
+      this.stillTime = 0;
       const node = document.getElementById('boot-error');
       if (node) {
         node.hidden = true;
@@ -448,6 +473,7 @@ export class StageManager {
   }
 
   onPointerMove(event) {
+    if (this.mode === 'vault') this.stillTime = 0;
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.ndc.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     this.ndc.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
@@ -715,6 +741,7 @@ export class StageManager {
 
   eject() {
     if (this.mode === 'vault') {
+      this.stillTime = 0;
       this.finishPointer();
       this.inspectedIndex = -1;
       return;
@@ -845,6 +872,7 @@ export class StageManager {
 
   setSlateFolded(folded) {
     if (this.slateFolded === folded) return;
+    this.stillTime = 0;
     this.slateFolded = folded;
     if (this.mode !== 'screening' && this.mode !== 'inserting') return;
     const shot = folded ? this.frames.watch : this.frames.screen;
@@ -911,6 +939,7 @@ export class StageManager {
   }
 
   onResize() {
+    this.stillTime = 0;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     this.renderer.setSize(window.innerWidth, Math.max(window.innerHeight, 1));
     this.fitFrame();

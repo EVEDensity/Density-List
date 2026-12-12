@@ -1,5 +1,5 @@
 import { i18n, localized } from '../i18n.js';
-import { publicUrl } from '../publicUrl.js';
+import { showAvatar } from './authorAvatar.js';
 import { openAuthorization, votingAvailable } from './voteApi.js';
 import { castVote, championFor, loadReelVotes, rankVersions, votePayload } from './reelVotes.js';
 import '../styles/versions.css';
@@ -80,17 +80,12 @@ function openSlip(container,reel,select,returnStatus) {
       const author=v.author||{};
       const profile=author.profiles?.github;
       const avatar=profile ? el('a','slip-avatar') : el('span','slip-avatar');
-      avatar.textContent=(author.name||'?')[0];
+      showAvatar(avatar, author, 32);
       if(profile){
         avatar.href=profile;
         avatar.target='_blank';
         avatar.rel='noopener noreferrer';
         avatar.setAttribute('aria-label', author.name||profile);
-      }
-      if(author.avatar || profile){
-        const img=el('img');img.alt='';
-        img.src=profile ? profile+'.png?size=64' : publicUrl(author.avatar);
-        img.onerror=()=>img.remove();avatar.append(img);
       }
       const details=el('div','slip-details');
       const choose=action(details,'',()=>{dialog.close();select(v);},'slip-name');

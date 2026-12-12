@@ -35,7 +35,8 @@ export function reelNumber(entry) {
 }
 
 export function formatTimecode(seconds, fps = 24) {
-  const rate = Number(fps) > 0 ? Number(fps) : 24;
+  // Frame labels use a nominal integer rate even for variable-rate recordings.
+  const rate = Number.isFinite(+fps) && +fps > 0 ? Math.max(1, Math.round(+fps)) : 24;
   const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
   const total = Math.floor(safe * rate + 1e-4);
   const frames = total % rate;

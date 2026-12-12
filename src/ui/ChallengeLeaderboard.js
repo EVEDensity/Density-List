@@ -2,7 +2,7 @@ import { i18n } from '../i18n.js';
 import { votingAvailable } from './voteApi.js';
 import { championFor, loadReelVotes, voteChanges, voteReady } from './reelVotes.js';
 
-const GITHUB_PROFILE = /^https:\/\/github\.com\/([a-z\d][a-z\d-]{0,38})\/?$/i;
+import { githubProfile as GITHUB_PROFILE, showAvatar } from './authorAvatar.js';
 
 function rankChampions(archive) {
   const champions = new Map();
@@ -19,6 +19,7 @@ function rankChampions(archive) {
     } else {
       champions.set(handle, {
         name: author.name,
+        author,
         url: `https://github.com/${profile[1]}`,
         count: 1,
       });
@@ -28,7 +29,7 @@ function rankChampions(archive) {
   return [...champions.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-function championRow({ name, url, count }) {
+function championRow({ name, url, count, author }) {
   const item = document.createElement('li');
   const link = document.createElement('a');
   link.className = 'leaderboard-row';
@@ -39,14 +40,7 @@ function championRow({ name, url, count }) {
   const portrait = document.createElement('span');
   portrait.className = 'leaderboard-avatar';
   portrait.setAttribute('aria-hidden', 'true');
-  portrait.textContent = Array.from(name.trim())[0]?.toUpperCase() ?? '';
-  const image = document.createElement('img');
-  image.alt = '';
-  image.width = 36;
-  image.height = 36;
-  image.addEventListener('error', () => image.remove(), { once: true });
-  image.src = `${url}.png?size=80`;
-  portrait.append(image);
+  showAvatar(portrait, author, 36);
 
   const label = document.createElement('span');
   label.textContent = name;

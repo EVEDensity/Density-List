@@ -82,7 +82,7 @@ export class CrtDisplay {
       this.drawFallback(this.virtualTime);
     } else if (this.standby && !this.reduced) {
       this.idleScan += dt;
-      if (this.idleScan > 0.05) {
+      if (this.idleScan > 0.1) {
         this.idleScan = 0;
         this.drawIdle();
       }
@@ -96,7 +96,7 @@ export class CrtDisplay {
       this.burnTc.textContent = timecode;
     }
     this.paintPlaybackStatus(this.playbackPaused());
-    this.projectPlate(camera, canvas.getBoundingClientRect());
+    if (camera) this.projectPlate(camera, canvas.getBoundingClientRect());
   }
 
   curvedPlane(width, height, curvature) {
@@ -379,7 +379,6 @@ export class CrtDisplay {
           video.removeAttribute('src');
           video.load();
         }
-        if (kind === 'video') this.attachVideoTexture();
         resolve(kind);
       };
       const cancel = () => finish('cancelled');
@@ -434,18 +433,6 @@ export class CrtDisplay {
     });
   }
 
-  attachVideoTexture() {
-    if (this.videoMap) this.videoMap.dispose();
-    const texture = new THREE.VideoTexture(this.videoEl);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.minFilter = THREE.LinearFilter;
-    texture.magFilter = THREE.LinearFilter;
-    texture.generateMipmaps = false;
-    this.videoMap = texture;
-    this.screenMat.map = texture;
-    this.screenMat.needsUpdate = true;
-  }
-
   reveal(kind) {
     if (kind === 'cancelled') return;
     this.mediaMode = kind === 'video' ? 'video' : 'fallback';
@@ -456,7 +443,6 @@ export class CrtDisplay {
     } else {
       this.videoEl.style.visibility = 'hidden';
       this.viewCanvas.style.visibility = 'visible';
-      this.clearVideoTexture();
       gsap.to(this.viewCanvas, { opacity: 1, duration: this.dur(0.18), ease: 'power3.out' });
     }
     this.live = true;
@@ -481,16 +467,8 @@ export class CrtDisplay {
       this.videoEl.removeAttribute('src');
       this.videoEl.load();
     }
-    this.clearVideoTexture();
     this.virtualTime = 0;
     this.drawIdle();
-  }
-
-  clearVideoTexture() {
-    if (!this.videoMap) return;
-    this.screenMat.map = this.idleMap;
-    this.videoMap.dispose();
-    this.videoMap = null;
   }
 
   seek(time) {
