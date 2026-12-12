@@ -12,7 +12,7 @@
 **Density-List** 是一个用 3D 磁带收藏 AI 作品的互动档案，也是一个 One-Shot 提示词擂台。插入已发布的磁带，就能看原片、阅读和复制原始提示词，或按时间码跳到对应片段。放映面板会显示作品配置的作者和模型，也可以打开配套的互动场景。想挑战擂主，可以用一条提示词生成单文件 HTML 参赛。
 
 <!-- leaderboard -->
-<p><img src="docs/images/boards/leaderboard-head-zh.svg" width="100%" alt="踢馆排行榜，按当前票数" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-zh-evedensity-ef4b1581.svg" width="100%" alt="Density，2 卷，01 · 无尽泳池，03 · 海镜车站" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-zh-auraunii-8ed00d17.svg" width="100%" alt="auraunii，1 卷，02 · 黑玻璃湾" align="top"></a></p>
+<p><img src="docs/images/boards/leaderboard-head-zh.svg" width="100%" alt="踢馆排行榜，按当前票数" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-zh-evedensity-ca73efad.svg" width="100%" alt="Density，3 卷，01 · 无尽泳池，03 · 海镜车站，04 · 折叠城市" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-zh-auraunii-8ed00d17.svg" width="100%" alt="auraunii，1 卷，02 · 黑玻璃湾" align="top"></a></p>
 <!-- /leaderboard -->
 
 ## 踢馆投稿
@@ -85,6 +85,19 @@ https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
 [原片 MP4](reels/03/video.mp4) · [原始提示词](reels/03/prompt.txt)
 
 </td>
+<td width="50%" valign="top">
+
+### 04 · 折叠城市
+
+50 秒 · 1080p / 60 fps · [Density](https://github.com/EVEDensity)
+
+提示词思路由 [@VeknQAQ](https://x.com/VeknQAQ) 老师提供。
+
+https://github.com/user-attachments/assets/c1003218-36e1-4517-b35e-8bce29a70697
+
+[原片 MP4](reels/04/video.mp4) · [原始提示词](reels/04/prompt.txt)
+
+</td>
 </tr>
 </table>
 <!-- /champions -->
@@ -113,5 +126,5 @@ Vite 启动后会显示本地地址，通常为 `http://localhost:5173/`。运�
 谢谢把作品放进这卷档案的作者。
 
 <!-- thanks -->
-<p><img src="docs/images/boards/thanks-head-zh-ab41131a.svg" width="99%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-zh-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-16281a41.svg" width="5%" alt="哔哩哔哩" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-35636a8a.svg" width="5%" alt="抖音" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="小红书" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-zh-evedensity-count-fde3cba5.svg" width="22%" alt="3 份" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-zh-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-auraunii-count-76826cd8.svg" width="22%" alt="1 份" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-zh-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-rqwj-count-a9714de2.svg" width="22%" alt="1 份" align="top"></p>
+<p><img src="docs/images/boards/thanks-head-zh-ab41131a.svg" width="99%" alt="感谢作者，按提交作品" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-zh-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-16281a41.svg" width="5%" alt="哔哩哔哩" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-35636a8a.svg" width="5%" alt="抖音" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="小红书" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-zh-evedensity-count-6d6534ea.svg" width="22%" alt="4 份" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-zh-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-auraunii-count-76826cd8.svg" width="22%" alt="1 份" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-zh-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-zh-rqwj-count-a9714de2.svg" width="22%" alt="1 份" align="top"></p>
 <!-- /thanks -->

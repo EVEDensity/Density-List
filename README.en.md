@@ -12,7 +12,7 @@
 **Density-List** is a 3D tape archive for AI-generated work and a one-shot prompt challenge. Insert a published tape to watch its video, read or copy the original prompt, and jump to a timecode. The screening panel shows the author and model when provided, and lets you open the companion scene where available. To challenge the current version, use one prompt to generate a single-file HTML entry.
 
 <!-- leaderboard -->
-<p><img src="docs/images/boards/leaderboard-head-en.svg" width="100%" alt="CHALLENGE BOARD, From current votes" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-en-evedensity-0d3de6c0.svg" width="100%" alt="Density, 2 reels, 01 · Infinite Poolrooms, 03 · Sea-Mirror Station" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-en-auraunii-61ef06be.svg" width="100%" alt="auraunii, 1 reel, 02 · Blackglass Sound" align="top"></a></p>
+<p><img src="docs/images/boards/leaderboard-head-en.svg" width="100%" alt="CHALLENGE BOARD, From current votes" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/leaderboard-en-evedensity-f3cb1006.svg" width="100%" alt="Density, 3 reels, 01 · Infinite Poolrooms, 03 · Sea-Mirror Station, 04 · Folding City" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/leaderboard-en-auraunii-61ef06be.svg" width="100%" alt="auraunii, 1 reel, 02 · Blackglass Sound" align="top"></a></p>
 <!-- /leaderboard -->
 
 ## Submit a challenge entry
@@ -83,6 +83,19 @@ https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a
 [Original MP4](reels/03/video.mp4) · [Original prompt](reels/03/prompt.txt)
 
 </td>
+<td width="50%" valign="top">
+
+### 04 · Folding City
+
+50 seconds · 1080p at 60 fps · [Density](https://github.com/EVEDensity)
+
+Prompt idea by [@VeknQAQ](https://x.com/VeknQAQ).
+
+https://github.com/user-attachments/assets/c1003218-36e1-4517-b35e-8bce29a70697
+
+[Original MP4](reels/04/video.mp4) · [Original prompt](reels/04/prompt.txt)
+
+</td>
 </tr>
 </table>
 <!-- /champions -->
@@ -111,5 +124,5 @@ The source code is licensed under the [Apache License 2.0](LICENSE).
 Thank you to the authors who put their work in this archive.
 
 <!-- thanks -->
-<p><img src="docs/images/boards/thanks-head-en-9a068792.svg" width="99%" alt="THANK YOU, By works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-en-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-16281a41.svg" width="5%" alt="Bilibili" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-35636a8a.svg" width="5%" alt="Douyin" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="Xiaohongshu" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-en-evedensity-count-640ff2b3.svg" width="22%" alt="3 works" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-en-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-auraunii-count-c6868962.svg" width="22%" alt="1 work" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-en-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-rqwj-count-cd422300.svg" width="22%" alt="1 work" align="top"></p>
+<p><img src="docs/images/boards/thanks-head-en-9a068792.svg" width="99%" alt="THANK YOU, By works shared" align="top"><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-en-evedensity-id-a3a43a56.svg" width="30%" alt="Density" align="top"></a><a href="https://github.com/EVEDensity"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/Densitylucky"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><a href="https://space.bilibili.com/511755561"><img src="docs/images/boards/thanks-icon-bilibili-16281a41.svg" width="5%" alt="Bilibili" align="top"></a><a href="https://v.douyin.com/PNGIXYbcZZ8/"><img src="docs/images/boards/thanks-icon-douyin-35636a8a.svg" width="5%" alt="Douyin" align="top"></a><a href="https://www.xiaohongshu.com/user/profile/61279004000000000100465d"><img src="docs/images/boards/thanks-icon-xiaohongshu-91d40cb8.svg" width="5%" alt="Xiaohongshu" align="top"></a><img src="docs/images/boards/thanks-gap-22-6af2fe64.svg" width="22%" alt="" align="top"><img src="docs/images/boards/thanks-en-evedensity-count-397303a9.svg" width="22%" alt="4 works" align="top"><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-en-auraunii-id-aa829b3d.svg" width="30%" alt="auraunii" align="top"></a><a href="https://github.com/auraunii"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/aura_uniiiii"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-b70e0fa7.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-auraunii-count-c6868962.svg" width="22%" alt="1 work" align="top"><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-en-rqwj-id-6e060891.svg" width="30%" alt="qwjcool" align="top"></a><a href="https://github.com/rqwj"><img src="docs/images/boards/thanks-icon-github-86442443.svg" width="5%" alt="GitHub" align="top"></a><a href="https://x.com/qwjcool"><img src="docs/images/boards/thanks-icon-x-b21ff254.svg" width="5%" alt="X" align="top"></a><img src="docs/images/boards/thanks-gap-37-6be745f3.svg" width="37%" alt="" align="top"><img src="docs/images/boards/thanks-en-rqwj-count-cd422300.svg" width="22%" alt="1 work" align="top"></p>
 <!-- /thanks -->
