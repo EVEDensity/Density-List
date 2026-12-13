@@ -17,7 +17,7 @@ const readJson = async url => JSON.parse(await readFile(url, 'utf8'));
 const exists = url => access(url).then(() => true, () => false);
 
 async function probe(file) {
-  const args = ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-show_entries', 'format=duration', '-of', 'json', fileURLToPath(file)];
+  const args = ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-show_entries', 'format=duration', '-of', 'json', typeof file === 'string' ? file : fileURLToPath(file)];
   const stdout = await new Promise(resolve => {
     const child = spawn('ffprobe', args, { stdio: ['ignore', 'pipe', 'ignore'] });
     let out = '';
