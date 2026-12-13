@@ -107,8 +107,6 @@ https://github.com/user-attachments/assets/c1003218-36e1-4517-b35e-8bce29a70697
 
 42 秒 · 1080p / 60 fps · Claude Opus 5.5 · [Density](https://github.com/EVEDensity)
 
-https://github.com/user-attachments/assets/37c5ded9-5829-420b-96aa-70cf6b486a90
-
 [原片 MP4](reels/05/video.mp4) · [原始提示词](reels/05/prompt.txt)
 
 </td>
