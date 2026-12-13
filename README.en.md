@@ -105,6 +105,8 @@ https://github.com/user-attachments/assets/c1003218-36e1-4517-b35e-8bce29a70697
 
 42 seconds · 1080p at 60 fps · Claude Opus 5.5 · [Density](https://github.com/EVEDensity)
 
+https://github.com/user-attachments/assets/96bcae02-6173-4bd3-8348-3f678ea40252
+
 [Original MP4](reels/05/video.mp4) · [Original prompt](reels/05/prompt.txt)
 
 </td>
