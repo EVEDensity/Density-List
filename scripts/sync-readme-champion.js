@@ -1,6 +1,6 @@
 import { championFor } from '../src/data/versionRanking.js';
 import { access, readFile, readdir, writeFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { replaceMarked, writeBoards } from './readme-boards.js';
 import { promptIdea } from '../src/data/promptIdea.js';
@@ -99,6 +99,17 @@ async function voteCounts(id, versions) {
 }
 
 async function upload(id, version, file) {
+  // Keep inline previews small. The repository link still points to the full film.
+  const duration = (await probe(file)).seconds;
+  if (!duration) throw Error('Cannot determine video duration');
+  const rate = Math.min(2400, Math.floor(70000 / (duration + 1)) - 112);
+  if (rate < 200) throw Error('Film too long for automatic preview');
+  const preview = process.env.RUNNER_TEMP + '/preview-' + id + '.mp4';
+  execFileSync('ffmpeg', ['-nostdin','-loglevel','error','-y','-i',file,
+    '-vf','fps=30,scale=min(1280\\,iw):-2','-c:v','libx264','-preset','fast','-pix_fmt','yuv420p',
+    '-b:v',rate+'k','-maxrate',rate+'k','-bufsize',rate*2+'k','-c:a','aac','-b:a','96k',
+    '-movflags','+faststart',preview]);
+  file = preview;
   const endpoint = new URL('https://uploads.github.com/user-attachments/assets');
   const ext = file.endsWith('.webm') ? 'webm' : 'mp4';
   endpoint.searchParams.set('name', id + '-' + version + '.' + ext);
@@ -111,10 +122,12 @@ async function upload(id, version, file) {
       'Content-Type': 'video/' + ext,
       Accept: 'application/json',
     },
+    redirect: 'error',
     body: await readFile(file),
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.url) throw new Error(`Video upload failed (${response.status})`);
+  if (!response.ok || !/^https:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]{36}$/i.test(data.url)) throw new Error(`Video upload failed (${response.status})`);
+  console.log('Uploaded preview', id, version);
   return data.url;
 }
 

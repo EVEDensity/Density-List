@@ -9,6 +9,7 @@ on:
       - 'reels/*/featured.json'
       - 'src/data/versionRanking.js'
       - 'scripts/readme-boards.js'
+      - 'scripts/check-readme-videos.cjs'
       - 'scripts/sync-readme-champion.js'
       - '.github/workflows/readme-champion.yml'
   schedule:
@@ -37,7 +38,7 @@ jobs:
       - run: node scripts/sync-readme-champion.js
         env:
           VOTING_URL: ${{ vars.DENSITY_VOTING_URL }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.README_UPLOAD_TOKEN || secrets.GITHUB_TOKEN }}
           REPOSITORY_ID: ${{ github.repository_id }}
       - name: Publish the updated readout
         run: |
@@ -48,3 +49,8 @@ jobs:
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update the README boards from the current votes and archive."
             git push
           fi
+      - name: Check playback on GitHub in both languages
+        timeout-minutes: 10
+        run: |
+          npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          NODE_PATH="$RUNNER_TEMP/check/node_modules" node scripts/check-readme-videos.cjs
