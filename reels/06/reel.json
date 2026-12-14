@@ -1,0 +1,84 @@
+{
+  "published": true,
+  "title": {
+    "zh": "无限卡出",
+    "en": "The Backrooms: Endless Noclip"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "model": "GPT 6.3 Astra",
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "黄墙大堂",
+        "en": "The Lobby"
+      },
+      "text": {
+        "zh": "荧光灯嗡嗡作响。镜头在一模一样的黄墙间急转，脚下的地毯突然塌陷。",
+        "en": "Fluorescent lights hum over identical yellow walls. The carpet gives way mid-stride."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "地下车库",
+        "en": "Habitable Zone"
+      },
+      "text": {
+        "zh": "镜头砸向湿水泥。灯管一排排熄灭，方柱的倒影在积水里断开。",
+        "en": "The camera hits wet concrete. Lights go out row by row, breaking the reflections of the pillars."
+      }
+    },
+    {
+      "t": 24,
+      "slug": {
+        "zh": "碧蓝泳池",
+        "en": "The Poolrooms"
+      },
+      "text": {
+        "zh": "气泡散开，天光在白瓷砖上荡漾。穿过一道道拱门，池底露出漆黑的方孔。",
+        "en": "Bubbles clear and daylight ripples over white tiles. Beyond the arches a black square opens in the pool floor."
+      }
+    },
+    {
+      "t": 36,
+      "slug": {
+        "zh": "警报长廊",
+        "en": "Run For Your Life"
+      },
+      "text": {
+        "zh": "红灯频闪，脚步声越来越急。镜头猛地回望，再转向走廊尽头的白光。",
+        "en": "Red lights flash as footsteps quicken. A glance back, then a sprint into the white light at the end of the hall."
+      }
+    },
+    {
+      "t": 48,
+      "slug": {
+        "zh": "虚空阶梯",
+        "en": "The Endless Void"
+      },
+      "text": {
+        "zh": "白色阶梯绕着深井向上飞掠。画面闪断，耳边又响起大堂的电流声。",
+        "en": "A white spiral staircase races upward around the falling camera. The picture breaks up and the lobby hum returns."
+      }
+    }
+  ]
+}
