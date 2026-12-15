@@ -1,0 +1,232 @@
+PROMPT
+
+Build and offline-render an original, feature-film-grade, photorealistic 3D
+poetic time-lapse short film entirely from pure code: "The Stone Bridge &
+The Paper Boat" (《孤桥守岁》)—horizontal 16:9, exact 30.0 seconds, native
+1920x1080 (or 2560x1440), authentic theatrical 24 fps (exact 720 frames
+with true 180-degree shutter motion blur; or 60 fps ONLY if using a GPU
+renderer that preserves identical raytraced photorealism), with deeply
+immersive synchronized 48 kHz stereo audio, delivered as a universally
+playable `.mp4`.
+
+CINEMATIC STORY ARC (30 SECONDS, LOCKED-OFF POETIC TIME-LAPSE)
+Inspired by masterwork nature time-lapse cinematography, the camera holds
+one exquisitely composed, nearly locked-off vantage in a secluded Eastern
+mountain valley—executing only an ultra-slow, meditative breathing push-in
+over 30 seconds so 100% of geometric and raytracing fidelity pours into
+hyper-real mossy stone, flowing water, seasonal foliage, ice cracks, and
+shifting sunlight. Hidden in the foreground is a tender protagonist:
+1. **Spring — Caught at the Pier (0.0–7.0 s)**: Soft morning mist drifts
+   over a crystal-clear mountain stream, an ancient moss-draped stone arch
+   bridge, a gnarled old wild cherry tree (*yamazakura*), and a weathered
+   stone lantern. A small handmade white paper boat floats gently down the
+   stream and gets wedged cleanly into a mossy rock crevice beside the
+   foreground bridge pier. Delicate pink cherry petals drift down, one
+   landing softly inside the boat.
+2. **Summer — The Storm & Shelter (7.0–14.0 s)**: The canopy thickens into
+   lush wet emerald; dark storm clouds roll over the valley and a torrential
+   summer downpour erupts. The stream swells higher and turns turbulent
+   muddy-jade; lightning flashes across the wet stone arch. The fragile
+   paper boat bobs perilously at the edge of foaming rapids, shielded from
+   being swept away by an overhanging mossy boulder. As the storm abruptly
+   clears into humid dusk (`11.5–14.0 s`), dozens of warm golden fireflies
+   drift lazily around the stone lantern and wet bridge.
+3. **Autumn — Crimson Blanket & Warmth (14.0–20.5 s)**: Low golden sunset
+   light rakes across the valley; the gnarled tree ignites into blazing
+   crimson and burnt-orange autumn foliage. Hundreds of red leaves float
+   down the darkening mirror-like stream; several crimson maple/cherry
+   leaves settle gently across the wedged paper boat like a protective
+   blanket against the autumn chill. As cobalt blue-hour dusk deepens, the
+   mossy stone lantern ignites with a steady, comforting amber glow
+   reflecting in the water.
+4. **Winter — Frozen Stillness (20.5–25.0 s)**: Heavy snow blankets the
+   bare twisted branches, stone arch, and lantern cap. Crystalline ice
+   creeps inward from the mossy banks until the entire stream freezes solid—
+   sealing the weathered little paper boat visibly beneath a thin, glassy
+   sheet of translucent fractured ice in hushed glacial blue silence.
+5. **Spring Thaw — Liberation (25.0–30.0 s)**: The sun rises higher and
+   floods the valley with radiant golden spring light. Snow melts off the
+   stone arch; intricate white fracture cracks spiderweb across the frozen
+   stream with crisp audible snaps as ice plates break apart and drift
+   away. Freed from its year-long shelter by the rising spring current, the
+   weathered white paper boat rocks gently loose from the stone crevice,
+   catches one fresh falling pink cherry petal, and sails steadily
+   downstream toward the sunlit distance as the camera rests in quiet awe.
+
+HARD CONSTRAINTS & TIERED VFX RENDERING STACK
+- 100% pure-code procedural creation: ZERO external downloaded 3D models,
+  textures, HDRIs, audio samples, or stock footage.
+- Choose the HIGHEST-FIDELITY offline 3D VFX rendering stack available:
+  - **TIER 1 (STRONGLY PREFERRED FOR INDISTINGUISHABLE PHOTOREALISM)**:
+    Headless **Blender Python (`bpy`)** using **Cycles (GPU/OIDN + Adaptive
+    Sampling)** or **EEVEE Next (Raytracing + Refraction + Volumetric
+    Shadows + 180° Motion Blur + Physical DOF)** with **AgX** (Punchy /
+    High Contrast) color management, high-density procedural displacement
+    on granite/moss/bark, and Geometry Nodes / Python instancing for
+    thousands of blossoms, leaves, snowflakes, rain splashes, and fireflies.
+  - **TIER 2 (FALLBACK)**: Headless Chromium + **Raw WebGPU (`navigator.gpu`
+    + WGSL)** piping lossless frames to FFmpeg—linear `rgba16float` HDR,
+    4x MSAA with WebGPU-safe depth extraction (`textureLoad`, NEVER
+    `resolveTarget` on depth), 4–8x temporal subframe motion blur, physical
+    bokeh DOF, ACES tone mapping, and blue-noise dithering.
+- Deterministic offline stepping (`t = frame / fps`). Never use wall-clock
+  screen recording.
+- Animated Exposure Control (`EV(t)`): smoothly adapt exposure across the
+  dim Summer storm, warm Autumn blue hour, bright snow-covered Winter, and
+  radiant Spring sunrise so dark wet moss retains shadow detail while
+  sunlit snow and white paper never clip to flat white.
+- Final delivery: H.264 High Profile (`yuv420p`, CRF <= 15, >= 1080p) +
+  48 kHz stereo AAC (320 kbps) `.mp4`. Zero humans, text, subtitles, or UI.
+
+===========================================================================
+PART 1: HYPER-REAL MICRO-VALLEY ARCHITECTURE & PROTAGONIST CRAFT
+===========================================================================
+Because the camera stays anchored to one intimate sanctuary, push geometric
+and material realism to feature-film photographic levels:
+
+1. **THE PROTAGONIST — HANDMADE WHITE PAPER BOAT (CRITICAL LEGIBILITY)**
+   - **Composition Lock**: Position the foreground bridge pier and protective
+     mossy boulder at the lower-left / foreground-center power point so the
+     wedged paper boat occupies ~8%–12% of frame width—small enough to feel
+     fragile against the ancient bridge, yet close enough that every paper
+     crease, wet edge, and resting petal/leaf is unmistakably readable.
+   - **Authentic Origami Geometry**: crisp folded triangular center sail,
+     tapered prow and stern, slightly asymmetric handmade gunwale folds,
+     real thin paper edge thickness (`~1–2 mm` visual bevel), and subtle
+     cellulose fiber micro-bump.
+   - **Dynamic Year-Long Weathering Shader**: starts crisp matte ivory-white
+     in Spring (`0–7 s`) -> absorbs water along the waterline in Summer
+     (darkened translucent wet paper fibers, slight organic crease sag) ->
+     gains faint river-silt patina and holds resting crimson leaves in
+     Autumn -> frost-rimmed and visibly preserved beneath translucent ice
+     in Winter -> weathered yet intact and buoyant as it sails away in the
+     final Spring thaw.
+
+2. **ANCIENT MOSS-DRAPED STONE ARCH BRIDGE & STONE LANTERN**
+   - **Stone Arch Bridge**: individually fitted, hand-dressed weathered
+     granite voussoir blocks curving across the stream, recessed mortar
+     joints, wet dark waterline staining rising dynamically during the
+     Summer flood, thick velvety green procedural moss carpets clinging to
+     damp ledges, and subtle hanging fern/grass tufts in stone crevices.
+   - **Weathered Stone Lantern (石灯笼 / Ishi-doro)**: seated solidly on the
+     mossy bank beside the bridge approach—carved lichen-speckled granite
+     pedestal, curved pagoda roof cap collecting fallen petals, autumn
+     leaves, and winter snow, housing a warm flickering candle/oil flame
+     behind translucent washi-paper windows that illuminates during Autumn
+     dusk and glows warmly against the Winter snow.
+
+3. **THE ANCIENT GNARLED WILD CHERRY TREE (*YAMAZAKURA*)**
+   - Build a deeply sculptural, asymmetrical ancient tree leaning gracefully
+     over the bridge and stream: twisted mossy roots gripping the granite
+     bank, deeply furrowed wet dark bark, organic multi-level branching,
+     and thousands of individually instanced 3D petals/leaves/buds that
+     transform smoothly across the year (botanically authentic: pale pink
+     Spring blossoms -> lush deep emerald wet Summer canopy -> fiery
+     crimson-amber Autumn leaves -> bare frost-etched Winter branches
+     carrying layered snow -> fresh Spring buds and falling petals).
+
+===========================================================================
+PART 2: UNIFIED LIQUID-TO-FLOOD-TO-ICE-TO-THAW WATER SYSTEM
+===========================================================================
+Do NOT swap disconnected flat planes between seasons. Build ONE continuous
+procedural stream volume & surface driven smoothly by `t`:
+- **Riverbed & Refraction**: sculpted rocky pebble riverbed visible beneath
+  clear shallow Spring/Autumn water with subtle animated underwater sun
+  caustics.
+- **Summer Flood (`7–12 s`)**: smoothly elevate water level `y_water(t)` by
+  `+0.25–0.35 m`, increase current velocity and turbulent normal ripples,
+  shift water volume absorption from crystal-clear cyan-green to turbid
+  storm silt, generate white foam eddies swirling around the protective
+  mossy boulder, and animate hundreds of expanding raindrop impact rings.
+- **Winter Freeze (`20.5–25.0 s`)**: drive an analytical freezing front
+  `freeze_mask(x, z, t)` creeping organically from the rocky banks and
+  bridge pier across the water—solidifying flow ripples into thick
+  layered translucent ice (`IOR 1.31`) containing trapped micro-bubbles,
+  depth-tinted glacial blue absorption, and subtle surface frost—leaving a
+  **clearer thin refractive ice window right over the paper boat** so the
+  viewer clearly sees it preserved beneath the ice.
+- **Spring Thaw & Ice Fracture (`25.0–27.5 s`)**: animate bright procedural
+  internal fracture lines rapidly spiderwebbing across the ice sheet,
+  splitting the stream into drifting translucent ice floes that melt and
+  carry downstream, physically releasing the paper boat from the stone
+  crevice to float smoothly away along the center current (`27.0–30.0 s`).
+
+===========================================================================
+PART 3: 30-SECOND LOCKED-OFF BREATHING CINEMATOGRAPHY (720 FRAMES @ 24 FPS)
+===========================================================================
+- **Single Unbroken Master Shot (ZERO Hard Cuts)**: mount a **38 mm cinema
+  lens** at a low, intimate riverside height (`~1.1 m` above Spring water),
+  angled gracefully across the foreground wedged boat and mossy boulder
+  toward the stone arch bridge, ancient overhanging tree, stone lantern,
+  and misty mountain valley beyond.
+- **Subtle Breathing Motion & Focus**: execute only an ultra-gentle,
+  continuous slow push-in (`~0.8 m` total travel over 26 s) with a subtle
+  macro focus pull locking onto the freeing paper boat during `25.5–28.0 s`,
+  followed by a gentle 10° pan following the freed boat as it glides under
+  or past the sunlit stone arch toward the distance (`27.5–30.0 s`).
+- **Curated Poetic Lighting Arc (NO Strobe-Light Sun Whipping)**: transition
+  organically through five museum-grade lighting moods:
+  - `0.0–7.0 s` (Spring): soft golden-pink morning mist filtering through
+    blossoms, sparkling water caustics.
+  - `7.0–11.5 s` (Summer Storm): brooding slate-indigo overcast, driving
+    depth-aware 3D rain, two crisp distant lightning flashes illuminating
+    the wet stone arch and splashing water.
+  - `11.5–14.0 s` (Summer Dusk): rain softens to mist; warm golden fireflies
+    emerge near the mossy lantern and dark emerald foliage.
+  - `14.0–20.5 s` (Autumn): low amber sunset raking across crimson leaves,
+    deepening smoothly into cobalt blue hour as the stone lantern ignites
+    with warm amber water reflections.
+  - `20.5–25.0 s` (Winter): hushed silver-blue overcast snowfall settling
+    thickly on the arch, branches, and lantern roof; ice sealing the boat.
+  - `25.0–30.0 s` (Spring Thaw): radiant golden morning sun climbing over
+    the valley ridge, sparking crisp specular glints on cracking ice and
+    lighting the liberated paper boat's departure.
+
+===========================================================================
+PART 4: INTIMATE NATURALISTIC PROCEDURAL AUDIO (48 kHz STEREO)
+===========================================================================
+Synthesize an exquisite, ASMR-grade naturalistic mountain valley soundscape
+purely in code (Python NumPy/SciPy DSP + subtle valley convolution reverb,
+normalized to ~-14 LUFS, -1 dBTP limiter; zero clipping or howling):
+- **0–7 s (Spring)**: crisp babbling clear stream over pebbles, gentle
+  mountain breeze through blossoms, faint distant spring birdsong harmonic.
+- **7–14 s (Summer)**: sudden swelling rush of rising floodwater, heavy
+  pattering rain on stone and water, two deep rolling valley thunderclaps
+  -> rain tapering into humid night crickets and delicate warm shimmer as
+  fireflies appear.
+- **14–20.5 s (Autumn)**: calm deeper stream flow, crisp rustling of dry
+  autumn leaves, subtle cool wind, and an ultra-restrained, warm solitary
+  wooden chime / distant guqin harmonic note as the stone lantern lights.
+- **20.5–25 s (Winter)**: babbling water muffles gradually under thickening
+  ice, transitioning into soft muffled snowfall hush and crystalline wind
+  silence.
+- **25–30 s (Spring Thaw)**: sharp, hyper-real **crystalline ice-cracking
+  snaps and resonant pings** -> rushing meltwater returning -> bright
+  hopeful stream current and a single warm, open resolving harmonic chord
+  fading cleanly into peace at 30.0 s.
+
+===========================================================================
+PART 5: MANDATORY PHOTOREALISM & STORY-READABILITY AUDIT GATE
+===========================================================================
+- **STAGE 0 (Composition & Material Photorealism Gate)**: render
+  `audit_valley_spring.png` and `audit_boat_closeup.png` before animating.
+  Verify: unmistakable foreground legibility of the handmade paper boat
+  wedged by the mossy boulder, ultra-realistic wet granite/moss textures
+  (NO smooth CG plastic rocks), natural gnarled tree silhouette, and
+  crystal-clear water refraction. Reject and refine until indistinguishable
+  from a real cinema still.
+- **STAGE 1 (Four-Season Continuity Keyframe Gate)**: render 8 high-res
+  stills at `3.0s` (Spring boat wedged + petal landing), `9.5s` (Summer
+  flood rapids + rain + lightning + boulder sheltering boat), `13.2s`
+  (post-rain dusk fireflies around wet lantern), `17.5s` (Autumn crimson
+  leaves blanketing boat + warm lantern glowing in blue hour), `23.5s`
+  (Winter snow-covered arch + boat visibly preserved beneath fractured
+  translucent ice), `26.2s` (Spring sunlight cracking the ice sheet),
+  `27.8s` (boat breaking free from the stone crevice), and `29.5s` (boat
+  carrying a fresh pink petal gliding peacefully into the sunlit distance).
+  Verify smooth `EV(t)` exposure balance across storm and snow, zero
+  popping transitions, and crisp storytelling readability in every frame.
+- **STAGE 2 (Full Production Render & Delivery)**: render all 720 frames at
+  >= 1080p, mux with the synchronized 48 kHz stereo audio into `.mp4`,
+  verify with `ffprobe` and LUFS/peak check. Deliver the playable `.mp4`
+  first, then briefly summarize your Stage 0/1 visual fixes and audio check.

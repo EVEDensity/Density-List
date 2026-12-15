@@ -1,0 +1,95 @@
+{
+  "published": true,
+  "title": {
+    "zh": "孤桥守岁",
+    "en": "The Stone Bridge & The Paper Boat"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 24,
+    "gate": "1080p",
+    "process": "Blender 5.2 · Python",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "春水",
+        "en": "Spring water"
+      },
+      "text": {
+        "zh": "樱花垂在石拱桥上。一只白纸船从画面下方漂来，停在石灯旁的青苔边。",
+        "en": "Cherry blossoms hang over the stone arch. A white paper boat drifts into view and catches against the moss below a stone lantern."
+      }
+    },
+    {
+      "t": 7,
+      "slug": {
+        "zh": "夏汛",
+        "en": "Summer storm"
+      },
+      "text": {
+        "zh": "雨线斜穿桥洞，溪水在岩石间翻起白沫。纸船被浪托起，又落回原处。",
+        "en": "Rain slants across the arch. White water breaks over the rocks, lifting the boat and setting it down again."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "雨歇",
+        "en": "After the rain"
+      },
+      "text": {
+        "zh": "雨声渐远，桥下的水面暗了下来。几点萤火在两岸的草丛间闪动。",
+        "en": "The rain recedes. As the stream darkens under the bridge, fireflies flicker in the grass on both banks."
+      }
+    },
+    {
+      "t": 14,
+      "slug": {
+        "zh": "秋暮",
+        "en": "Autumn dusk"
+      },
+      "text": {
+        "zh": "夕阳照亮桥栏，红叶旋落在纸船四周。天色转蓝时，左岸的石灯亮了。",
+        "en": "Sunset catches the bridge railing. Red leaves spiral down around the boat. As the sky turns blue, the lantern on the left bank lights up."
+      }
+    },
+    {
+      "t": 20.5,
+      "slug": {
+        "zh": "封冻",
+        "en": "The freeze"
+      },
+      "text": {
+        "zh": "雪盖住了桥面和灯顶。冰纹从岸边向溪心伸展，纸船渐渐隐入冰下。",
+        "en": "Snow settles on the bridge and the lantern roof. Ice spreads from the banks until the boat fades beneath it."
+      }
+    },
+    {
+      "t": 25,
+      "slug": {
+        "zh": "归流",
+        "en": "Spring thaw"
+      },
+      "text": {
+        "zh": "晨光穿过桥洞，冰面裂成薄片。纸船终于离开苔石，镜头随它向右转去。",
+        "en": "Morning light fills the arch. The ice splits into plates, and the camera turns right as the boat slips free of the mossy rock."
+      }
+    }
+  ]
+}
