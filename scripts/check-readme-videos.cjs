@@ -18,12 +18,21 @@ async function main() {
       await page.waitForFunction(n=>document.querySelectorAll('video').length >= n,entries.length,{timeout:45000});
       for (const [id,row] of entries) {
         const uuid = row.asset.split('/').pop();
-        const player = page.locator('video[src*="' + uuid + '"]');
-        await player.scrollIntoViewIfNeeded({timeout:12000});
-        await player.evaluate(v=>{v.muted=true;v.play().catch(()=>{});});
-        await page.waitForFunction(key=>Array.from(document.querySelectorAll('video')).some(v=>
-          v.src.includes(key) && v.videoWidth && v.currentTime > 0.25 && !v.error),uuid,{timeout:40000});
-        await player.evaluate(v=>v.pause());
+        // GitHub may replace the initial video while hydrating the README.
+        await page.waitForFunction(key=>{
+          const v = Array.from(document.querySelectorAll('video')).find(el=>el.src.includes(key));
+          if (!v || v.error) return false;
+          if (v.videoWidth && v.currentTime > 0.25 && !v.paused) {
+            v.pause();
+            return true;
+          }
+          if (v.paused) {
+            v.scrollIntoView({block:'center'});
+            v.muted = true;
+            v.play().catch(()=>{});
+          }
+          return false;
+        },uuid,{timeout:60000,polling:250});
         console.log(file, id, 'playback OK');
       }
       await page.close();
