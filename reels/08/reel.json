@@ -1,0 +1,139 @@
+{
+  "published": true,
+  "title": {
+    "zh": "稻香 · 纸飞机的归途",
+    "en": "Rice Fragrance · A Paper Plane’s Journey Home"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Three.js · WebGL 2 / GLSL",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "苏醒",
+        "en": "Awakening"
+      },
+      "text": {
+        "zh": "虫鸣声里，一架白纸飞机停在窗台。远处楼群的灯光透进暗蓝色的房间。",
+        "en": "Crickets chirp. A white paper plane rests on the sill, lit by distant windows across the city."
+      }
+    },
+    {
+      "t": 8,
+      "slug": {
+        "zh": "第一声吉他",
+        "en": "First chords"
+      },
+      "text": {
+        "zh": "吉他响起，夕阳漫过窗沿。金色的尘埃在纸翼周围浮动。",
+        "en": "As the guitar enters, sunlight spills over the sill. Dust catches the light around the folded wings."
+      }
+    },
+    {
+      "t": 19.7,
+      "slug": {
+        "zh": "起飞",
+        "en": "Lift-off"
+      },
+      "text": {
+        "zh": "一阵风托起机翼，纸飞机离开窗台，在屋里轻轻转向。",
+        "en": "A breeze lifts the plane from the sill. It banks gently inside the room."
+      }
+    },
+    {
+      "t": 30.9,
+      "slug": {
+        "zh": "逃离",
+        "en": "Out the window"
+      },
+      "text": {
+        "zh": "人声响起，镜头跟着纸飞机穿过窗框。楼群渐渐退到身后。",
+        "en": "The voice enters as the camera follows the plane through the window and out over the city."
+      }
+    },
+    {
+      "t": 54.8,
+      "slug": {
+        "zh": "稻浪",
+        "en": "Waves of rice"
+      },
+      "text": {
+        "zh": "鼓点落下，纸飞机俯冲向河谷。风从稻田的一端扫到另一端。",
+        "en": "The plane dives into the valley on the downbeat. A gust sweeps across the rice fields."
+      }
+    },
+    {
+      "t": 78.2,
+      "slug": {
+        "zh": "掠水",
+        "en": "River glide"
+      },
+      "text": {
+        "zh": "间奏里，纸飞机压低机翼，沿着反光的河面滑翔。",
+        "en": "During the instrumental break the plane dips a wing and skims the shining river."
+      }
+    },
+    {
+      "t": 111.9,
+      "slug": {
+        "zh": "换气",
+        "en": "A breath"
+      },
+      "text": {
+        "zh": "乐声短暂停顿，运镜和稻浪一起放缓，随后又跟上节拍。",
+        "en": "For a moment the camera and the rippling rice slow together, then catch the beat again."
+      }
+    },
+    {
+      "t": 147.8,
+      "slug": {
+        "zh": "归家",
+        "en": "Homeward"
+      },
+      "text": {
+        "zh": "暮色笼住稻田。萤火虫从稻穗间升起，在纸飞机前方汇成一条光带。",
+        "en": "Dusk settles over the fields. Fireflies rise from the rice and gather in a ribbon of light ahead of the plane."
+      }
+    },
+    {
+      "t": 195.3,
+      "slug": {
+        "zh": "余韵",
+        "en": "Afterglow"
+      },
+      "text": {
+        "zh": "纸飞机转向亮灯的木屋。镜头跟着它靠近门廊。",
+        "en": "The plane turns toward a lit cottage. The camera follows it toward the porch."
+      }
+    },
+    {
+      "t": 202.3,
+      "slug": {
+        "zh": "落定",
+        "en": "Touchdown"
+      },
+      "text": {
+        "zh": "纸飞机落下，暖光照亮纸翼上的折痕。尾奏渐轻，虫鸣又清晰起来。",
+        "en": "The plane settles in the lamplight, its creases visible again. As the music fades, the crickets come through."
+      }
+    }
+  ]
+}
