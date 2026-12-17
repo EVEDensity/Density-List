@@ -1,0 +1,161 @@
+{
+  "published": true,
+  "title": {
+    "zh": "侧坠之城",
+    "en": "Sideways Gravity"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "2.35:1",
+    "fps": 30,
+    "gate": "816p",
+    "process": "Three.js · WebGL 2 / GLSL",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "晴日海湾",
+        "en": "Estuary"
+      },
+      "text": {
+        "zh": "红色悬索桥横跨海湾。镜头沿着桥面上空推进，玻璃楼群在岸边铺开。",
+        "en": "A red suspension bridge spans the bay. The camera moves above the deck as glass towers fill the shoreline."
+      }
+    },
+    {
+      "t": 6,
+      "slug": {
+        "zh": "水面倾斜",
+        "en": "Tilt"
+      },
+      "text": {
+        "zh": "镜头降到路面。一小片积水向右拱起，路口的车流还在穿行。",
+        "en": "At street level, a puddle rises on its right edge. Traffic still passes through the intersection."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "重力偏转",
+        "en": "Impulse"
+      },
+      "text": {
+        "zh": "重力突然向右转了九十度。车轮离开地面，整排汽车翻过车道线，撞向街边大楼。",
+        "en": "Gravity turns ninety degrees to the right. Wheels lift off the asphalt and cars tumble across the lanes toward the towers."
+      }
+    },
+    {
+      "t": 18,
+      "slug": {
+        "zh": "玻璃峡谷",
+        "en": "Down"
+      },
+      "text": {
+        "zh": "镜头跟着车流侧转，楼面成了脚下的地面。车辆和碎片沿玻璃幕墙向远处坠落。",
+        "en": "The camera rolls with the traffic until a glass façade becomes the ground. Cars and debris fall along its length."
+      }
+    },
+    {
+      "t": 27,
+      "slug": {
+        "zh": "海水入城",
+        "en": "The bore"
+      },
+      "text": {
+        "zh": "港口的海水立起一道青色浪墙。浪头高过街边的楼顶，白沫灌进楼宇之间。",
+        "en": "A turquoise wall of water rises from the harbor. Its crest overtops the roofs and foam pours between the buildings."
+      }
+    },
+    {
+      "t": 36,
+      "slug": {
+        "zh": "断缆",
+        "en": "Cable"
+      },
+      "text": {
+        "zh": "镜头切回海湾，贴着红色桥塔掠过。绷紧的缆索突然甩向一侧。",
+        "en": "Back over the bay, the camera skims a red bridge tower as the taut cables whip sideways."
+      }
+    },
+    {
+      "t": 38.6,
+      "slug": {
+        "zh": "玻璃雨",
+        "en": "Crystal"
+      },
+      "text": {
+        "zh": "成排的窗格接连碎裂，玻璃碎片在钢架前闪过。",
+        "en": "Rows of windows shatter in succession. Shards flash against the steel grid."
+      }
+    },
+    {
+      "t": 41.2,
+      "slug": {
+        "zh": "擦镜",
+        "en": "Near miss"
+      },
+      "text": {
+        "zh": "一辆红车在空中翻滚，挡风玻璃几乎贴上镜头。",
+        "en": "A red car spins through the air, its windshield missing the lens by inches."
+      }
+    },
+    {
+      "t": 44,
+      "slug": {
+        "zh": "悬停",
+        "en": "Suspension"
+      },
+      "text": {
+        "zh": "撞击声退去，心跳浮现。水珠和碎玻璃在斜阳里慢下来，镜头从中穿过。",
+        "en": "The crashes recede to a heartbeat. Droplets and glass hang in the low sunlight as the camera slips between them."
+      }
+    },
+    {
+      "t": 52,
+      "slug": {
+        "zh": "俯冲",
+        "en": "Terminal velocity"
+      },
+      "text": {
+        "zh": "视线顺着楼群之间的缝隙加速下坠。两侧的窗格连成线，前方露出一片金色云海。",
+        "en": "The camera dives between towers. Windows streak past on both sides as a bank of golden clouds comes into view."
+      }
+    },
+    {
+      "t": 66,
+      "slug": {
+        "zh": "城市边缘",
+        "en": "The edge"
+      },
+      "text": {
+        "zh": "越过最后一排楼顶，镜头回望横悬在崖壁上的城市。海水从街道尽头倾泻进云层。",
+        "en": "Beyond the last rooftops, the camera looks back at a city jutting sideways from a cliff. Water spills from the streets into the clouds."
+      }
+    },
+    {
+      "t": 80,
+      "slug": {
+        "zh": "余像",
+        "en": "Afterimage"
+      },
+      "text": {
+        "zh": "云海与城市渐暗，黑场中浮现片名 SIDEWAYS GRAVITY。",
+        "en": "The skyline and clouds fade to black. The title SIDEWAYS GRAVITY appears."
+      }
+    }
+  ]
+}
