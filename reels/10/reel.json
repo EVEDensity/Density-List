@@ -1,0 +1,172 @@
+{
+  "published": true,
+  "title": {
+    "zh": "最后的轨道中继站",
+    "en": "The Last Relay"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "2.35:1",
+    "fps": 30,
+    "gate": "816p",
+    "process": "Three.js · WebGL 2 / GLSL",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "轨道警灯",
+        "en": "Beacon"
+      },
+      "text": {
+        "zh": "地球的蓝色弧线上方，倾斜的中继站只剩塔顶一盏红灯闪烁。",
+        "en": "Above the blue curve of Earth, a lone red beacon blinks on the tilted relay."
+      }
+    },
+    {
+      "t": 6,
+      "slug": {
+        "zh": "巡检",
+        "en": "Inspection"
+      },
+      "text": {
+        "zh": "探照灯扫过断口，维修单元 R–07 从阴影里靠近。",
+        "en": "A searchlight traces the break as repair unit R–07 emerges from shadow."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "断缆",
+        "en": "Live wire"
+      },
+      "text": {
+        "zh": "夹爪扣住电缆，蓝白电弧在断端跳动。",
+        "en": "The claw grips the cable. Blue arcs flicker across the severed end."
+      }
+    },
+    {
+      "t": 18,
+      "slug": {
+        "zh": "日冕",
+        "en": "Flare"
+      },
+      "text": {
+        "zh": "金红色风暴从恒星边缘升起，塔身在逆光里变成剪影。",
+        "en": "A golden storm rises from the stellar limb, throwing the station into silhouette."
+      }
+    },
+    {
+      "t": 25,
+      "slug": {
+        "zh": "攀升",
+        "en": "Ascent"
+      },
+      "text": {
+        "zh": "R–07 点燃推进器，沿桁架冲向塔顶。碎片从镜头旁掠过。",
+        "en": "R–07 fires its jets and races up the truss as debris streaks past."
+      }
+    },
+    {
+      "t": 32,
+      "slug": {
+        "zh": "接通",
+        "en": "Contact"
+      },
+      "text": {
+        "zh": "接口锁紧，核心逐段亮起，背后的太阳能帆板随即撕裂。",
+        "en": "The connector locks. The core lights up in stages as a solar array tears away."
+      }
+    },
+    {
+      "t": 39,
+      "slug": {
+        "zh": "发射环",
+        "en": "Spin-up"
+      },
+      "text": {
+        "zh": "从塔底仰望，巨环开始旋转，电弧沿支架攀升。",
+        "en": "Seen from below, the ring begins to turn as arcs climb the supports."
+      }
+    },
+    {
+      "t": 45,
+      "slug": {
+        "zh": "风暴过境",
+        "en": "Impact"
+      },
+      "text": {
+        "zh": "金色风暴吞没中继站，破碎的装甲在慢镜头中翻滚。",
+        "en": "The storm engulfs the relay. Shards of armor tumble in slow motion."
+      }
+    },
+    {
+      "t": 52,
+      "slug": {
+        "zh": "发射",
+        "en": "Transmission"
+      },
+      "text": {
+        "zh": "核心亮到近乎纯白，一束冰蓝色信号从塔顶射出。",
+        "en": "The core burns almost white. An ice-blue beam shoots from the tower."
+      }
+    },
+    {
+      "t": 60,
+      "slug": {
+        "zh": "回望地球",
+        "en": "Pullback"
+      },
+      "text": {
+        "zh": "镜头沿光束拉远，地球、风暴和中继站同框。",
+        "en": "The camera pulls back along the beam to frame Earth, the storm and the relay."
+      }
+    },
+    {
+      "t": 67,
+      "slug": {
+        "zh": "最后一盏灯",
+        "en": "Power down"
+      },
+      "text": {
+        "zh": "R–07 的镜头渐暗，机身在地球上空静静漂移。",
+        "en": "The light in the lens of R–07 fades as the unit drifts above Earth."
+      }
+    },
+    {
+      "t": 72,
+      "slug": {
+        "zh": "回音",
+        "en": "Reply"
+      },
+      "text": {
+        "zh": "蓝光穿过星海，远处几颗微光接连闪烁。",
+        "en": "The beam crosses the star field. Distant points of light blink in succession."
+      }
+    },
+    {
+      "t": 82,
+      "slug": {
+        "zh": "落版",
+        "en": "End title"
+      },
+      "text": {
+        "zh": "画面淡入黑场，片名 THE LAST RELAY 浮现。",
+        "en": "The image fades to black and the title THE LAST RELAY appears."
+      }
+    }
+  ]
+}
