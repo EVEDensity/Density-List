@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "title": {
+    "zh": "落日星海 · 万株蒲公英",
+    "en": "Golden Dusk · Dandelion Sea"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "暮色",
+        "en": "Golden hour"
+      },
+      "text": {
+        "zh": "夕阳落向湖对岸，逆光勾出坡上蒲公英的绒毛。",
+        "en": "The sun sinks toward the far shore, outlining each seed head in gold."
+      }
+    },
+    {
+      "t": 3.7,
+      "slug": {
+        "zh": "近看",
+        "en": "Close up"
+      },
+      "text": {
+        "zh": "镜头贴近一株蒲公英，细丝在风里轻颤。",
+        "en": "The camera moves in on a single dandelion. Its fine filaments tremble in the breeze."
+      }
+    },
+    {
+      "t": 6.77,
+      "slug": {
+        "zh": "许愿",
+        "en": "Make a wish"
+      },
+      "text": {
+        "zh": "一阵风吹散绒球，种子从镜头前飘过。",
+        "en": "A gust breaks up the seed head and carries the seeds past the lens."
+      }
+    },
+    {
+      "t": 9.37,
+      "slug": {
+        "zh": "山坡",
+        "en": "Hillside"
+      },
+      "text": {
+        "zh": "视角升高，天色转亮，花海沿山坡铺向水边。",
+        "en": "The view rises as the sky brightens over the meadow sloping down to the lake."
+      }
+    },
+    {
+      "t": 13.73,
+      "slug": {
+        "zh": "倒影",
+        "en": "Reflections"
+      },
+      "text": {
+        "zh": "镜头移向湖畔，水波打碎了远山的倒影。",
+        "en": "From the lakeshore, ripples break up the reflected ridgeline."
+      }
+    },
+    {
+      "t": 17.4,
+      "slug": {
+        "zh": "星海",
+        "en": "Starlight"
+      },
+      "text": {
+        "zh": "夜色渐深，蓝色花光和星光在风中交错。",
+        "en": "As night falls, the swaying blue lights of the meadow meet the stars."
+      }
+    },
+    {
+      "t": 21.27,
+      "slug": {
+        "zh": "归来",
+        "en": "Return"
+      },
+      "text": {
+        "zh": "镜头回到花丛，金色的余晖重新照亮湖面。",
+        "en": "Back among the flowers, warm light returns to the lake."
+      }
+    }
+  ]
+}

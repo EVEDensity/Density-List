@@ -1,0 +1,207 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: a
+breathtaking, dreamlike "Golden Dusk Dandelion Sea" (落日星海 · 万株蒲公英)
+—a sweeping, gentle hillside blanketed in tens of thousands of luminous,
+backlit dandelions sloping down to a tranquil, mirror-like twilight lake
+under a pastel peach-gold and lavender-indigo sunset sky. Warm low sunlight
+turns every delicate dandelion puff into a glowing halo of soft gold while
+tens of thousands of weightless seeds lift off in curling ribbons of light
+across the lake and sky. I want the highest visual quality and emotional
+beauty you can achieve—it must look and sound like a Studio Ghibli / Makoto
+Shinkai cinema still rendered in real-time photorealistic 3D.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no Three.js/CDN, no image, model, or audio files, no
+  network requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All terrain, dandelion geometry, Fibonacci seed heads, grass blades,
+  water ripples, clouds, and noise are generated procedurally in code at
+  load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English, styled with ultra-clean, restrained editorial
+  typography (strictly zero neon-green hacker/terminal UI).
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE INFINITE DANDELION HILLSIDE & MIRROR LAKE (LAYERED LOD FOR INSTANT AWE)
+- Sculpted hillside & mirror twilight lake (`y = 0`):
+  - A graceful, softly rolling meadow hillside rising smoothly from the
+    edge of a vast, glassy twilight lake (`y = 0`) that stretches seamlessly
+    to the horizon (using smooth radial distance blending into warm dusk
+    horizon mist so no hard lake-edge seam is ever visible).
+  - Rich, velvety hillside ground shaded with instanced wind-swaying meadow
+    grass tufts and warm-to-cool twilight slope gradients so the foreground
+    feels lush and organic.
+- Two-Tier Dandelion Architecture (Zero Overdraw Whiteout & 60 FPS):
+  1. **Foreground Hero Dandelions (25–40 ultra-detailed plants right in
+     front of the opening camera)**:
+     - Smoothly curved organic stems and detailed green receptacles seated
+       firmly into the terrain (zero floating stems).
+     - **True Fibonacci-Sphere Seed Heads**: each hero dandelion carries
+       120–160 individually instanced 3D seeds arranged in a golden-angle
+       Fibonacci spiral (`theta = i * 2.399963`), each with a tiny dark
+       achene seed, slender stalk, and gossamer starburst pappus crown.
+     - **Unified-Buffer Seed Detachment Physics (Zero CPU Readback)**:
+       store all hero seeds in ONE unified GPU storage buffer from frame 0
+       with a simple state flag (`state = 0` attached to its Fibonacci
+       socket swaying with the stem; `state = 1` detached and advected by
+       the 3D curl-noise wind field when gust/swipe force exceeds a
+       per-seed threshold). Clicking "Regrow" cleanly resets `state = 0`
+       without buffer reallocation.
+  2. **Midground & Far Dandelion Sea (20,000–35,000 instanced plants)**:
+     - Instanced gracefully curving stems topped with luminous backlit
+       dandelion puff cores rendered in the **4x MSAA Opaque Pass** using
+       `fwidth`-antialiased stochastic/dithered alpha-tested (`discard`)
+       fluffy silhouettes + strong Fresnel golden rim glow and Mie forward
+       scattering. Rendering puff cores in the depth-tested opaque pass
+       completely eliminates alpha-sorting popping and prevents low-angle
+       additive overdraw whiteout across the hillside.
+     - Driven by a synchronized multi-octave 3D traveling wind-wave field so
+       visible waves of golden light ripple continuously across the slope.
+
+THE GPU WIND FIELD, FLYING SEEDS & SKY (WEBGPU COMPUTE-DRIVEN)
+- GPU-driven particle & seed system updated via WGSL compute shaders and
+  storage buffers (zero per-frame CPU uploads):
+  1. **18,000–30,000 Free-Flying Dandelion Seeds**: instanced miniature
+     parachuting seed silhouettes (tiny dark seed + radiant backlit white-
+     gold gossamer crown with tight quad bounds to minimize overdraw)
+     drifting through a 3D curl-noise wind field, catching upward thermals,
+     swirling in graceful golden ribbons above the hillside and across the
+     mirror lake, with gentle pendulum tilt aligned to local velocity.
+  2. **Sunlit Pollen & Starlight Dust Motes**: soft bokeh-like floating
+     golden motes drifting lazily in the foreground sunbeams.
+- Dreamlike Twilight Sky Dome:
+  - Smooth physical sunset-to-starlight gradient: warm honey-gold and soft
+    peach-rose along the low horizon transitioning into serene periwinkle
+    and deep twilight indigo overhead, adorned with soft painted-style
+    layered sunset clouds catching golden rim light, subtle volumetric sun
+    god rays, and emerging stars as the slider moves toward night.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, compute-shader
+  separable bloom with **soft-knee luminance thresholding and pre-bloom
+  firefly clamping** (tuned for dreamy, velvety golden halation around
+  backlit dandelion fluff and flying seeds—never harsh or blown out), ACES
+  filmic tone mapping, subtle warm vignette, and blue-noise / interleaved-
+  gradient dithering against sky banding.
+- Strict WebGPU-compliant 7-stage frame pipeline (zero MSAA sampleCount or
+  read/write validation errors):
+  0. Compute Simulation Pass: dispatch GPU compute shaders updating the
+     3D curl-noise wind field, interactive breeze impulse, unified hero
+     seed detachment states, and all free-flying dandelion seeds and dust
+     motes at the start of the frame.
+  1. Shadow Map Pass: render a soft PCF-filtered directional sun shadow map
+     fitted to the foreground hillside, hero stems, and meadow contours.
+  2. Planar Lake Reflection Pass: render a mirrored scene (camera flipped
+     across `y = 0`) into a 1x half-resolution HDR reflection texture—
+     explicitly including the sunset sky, hillside, **luminous dandelion
+     puffs**, and drifting seed ribbons so the lake truly mirrors the
+     golden dandelion sea. Clip submerged geometry universally with
+     `if (worldPos.y < -0.05) { discard; }` (do NOT rely on optional
+     `clip_distances`) and flip `frontFace` (or disable culling) so
+     reflections never render inside-out.
+  3. 4x MSAA Main Pass (Opaque + Alpha-Tested Puff Cores + Mirror Lake):
+     render the rolling hillside, instanced swaying grass, hero/distant
+     dandelion stems, receptacles, alpha-tested (`discard`) backlit
+     dandelion puff cores, sky dome, and the tranquil mirror lake (sampling
+     Pass 2 reflections with subtle ripple-perturbed UVs clamped to
+     `[0.002, 0.998]` and attenuated near screen edges/shoreline) into the
+     4x MSAA HDR color and MSAA depth targets, resolving MSAA color to a
+     1x HDR texture via `resolveTarget`.
+  4. WebGPU-Safe Depth Extraction Pass: do NOT use `resolveTarget` on depth
+     (unsupported in WebGPU). Extract a readable 1x `r32float` depth
+     texture via a lightweight compute or fullscreen pass reading
+     `texture_depth_multisampled_2d` with `textureLoad`.
+  5. 1x Translucent Gossamer Halo & Flying Seed Pass: render only the soft
+     outer backlit gossamer halos, hero detached seeds, free-flying seed
+     ribbons, and sunlit dust motes onto the resolved 1x HDR color target
+     WITHOUT binding a `depthStencilAttachment` (avoiding 4x vs 1x
+     sampleCount mismatch errors). Perform manual depth occlusion and
+     smooth soft depth-fading in the fragment shader using the extracted 1x
+     `r32float` depth texture.
+  6. Post-Process & Composite Pass: run soft-knee compute-shader separable
+     HDR bloom on the 1x HDR color texture, then composite bloom + ACES
+     filmic tone mapping + blue-noise dithering to the canvas swapchain
+     texture.
+- Anti-aliased gossamer micro-details using `fwidth` so fine dandelion
+  filaments and distant meadow blades remain silky smooth with zero
+  shimmering.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize a deeply soothing, ethereal soundscape in real time using
+  filtered noise, warm harmonic oscillators, and a Web Audio `ConvolverNode`
+  loaded with a procedurally generated open-meadow twilight reverb (free of
+  feedback howling):
+  - Meadow breeze: soft, velvety band-pass wind swelling organically with
+    wind gusts and interactive blows.
+  - Gentle lake shore: ultra-soft, distant water lapping along the
+    shoreline.
+  - Ethereal music-box / piano-like pentatonic chimes: sparse, delicate
+    warm bell-piano harmonic notes triggered gently when clusters of hero
+    dandelion seeds lift off into the air.
+- All audio layers respond smoothly to the "Twilight & Breeze" slider and
+  interactive wind gusts.
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting (peak <= 0.80) to prevent clipping or clicks.
+
+INTERACTION
+- Default opening shot: lock the initial camera to an unforgettable,
+  low-angle golden-hour hero frame (~1.2 m above the upper meadow slope),
+  looking right past a cluster of razor-sharp, golden-backlit foreground
+  hero dandelions across the undulating dandelion hillside down to the
+  mirror-like sunset lake and glowing ribbons of drifting seeds.
+- **Smart Interactive Breeze (Preserving Hero Puffs on Casual Hover)**:
+  - Gentle passive mouse hover softly bends and sways nearby stems without
+    stripping the hero dandelions bare.
+  - Holding `Space`, performing a brisk swipe, or clicking **"Blow a Wish"**
+    unleashes a dramatic, visible 3D wind gust that detaches glowing hero
+    seeds in a sweeping wave right into the sunset sky.
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth
+  damping, with terrain & lake camera clamping (`y >= groundHeight + 0.5 m`
+  and `y >= 1.0 m` over the lake) so orbiting never clips underground or
+  underwater.
+- A "Twilight & Breeze" slider smoothly morphing the entire world in real
+  time:
+  - `0%` (*Golden Morning Stillness*): warm sunlit honey-gold meadow, calm
+    breeze, full intact dandelion puffs, soft pale-blue sky.
+  - `~65%` (*Peach-Gold Magic Hour* — Default on load): iconic low sunset
+    backlighting, velvety golden fluff halos, mirror lake reflecting peach-
+    gold and lavender clouds, steady graceful ribbons of flying seeds.
+  - `100%` (*Starlit Bioluminescent Gale*): deep starry indigo night sky,
+    soft cyan-gold bioluminescent dandelion puffs glowing like lanterns on
+    the dark hill, brisk wind sending luminous rivers of seeds across the
+    star-reflecting mirror lake.
+- Buttons: Audio on/off, Blow a Wish, Regrow Dandelions, Auto-rotate,
+  Quality (Low/Medium/High/Ultra), Fullscreen, Hide UI. Keyboard shortcuts
+  for each.
+- Eight camera presets with smooth transitions: Hero Golden Meadow
+  (default), Macro Backlit Puff, Lake Mirror Reflection, Swirling Seed
+  River, Hillside Sunset Panorama, Low Grass-Level Dream, Starry Night
+  Overlook, High Floating Drift.
+- Automatic quality reduction (scaling resolution, reflection resolution,
+  and flying seed count) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation
+  status), and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- The very first frame on load must look breathtakingly beautiful—warm,
+  luminous, velvety, and emotionally resonant—with crisp backlit Fibonacci
+  dandelion heads in the foreground, an endless swaying sea of puffs on the
+  hill, flawless sunset lake reflections including the glowing puffs, and
+  silky-smooth flying seeds.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result from several
+  angles and across 0% / 65% / 100% slider states, and fix what looks wrong
+  (MSAA sampleCount mismatches, depth-resolve validation errors, low-angle
+  additive overdraw whiteout, alpha-sorting puff popping, inside-out or
+  missing-puff lake reflections, floating stems, blown-out bloom,
+  shimmering filaments, camera clipping into the hill or lake, or
+  harsh/clipping audio).
+
+Deliver the complete file.
