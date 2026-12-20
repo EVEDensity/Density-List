@@ -1,0 +1,215 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: a
+poetic, museum-grade "Living Ink-Wash Scroll" (宣纸上长出的 3D 水墨山水)—
+an antique dark rosewood tea desk in a softly sunlit study, where a warm
+aged Xuan rice-paper handscroll lies unrolled, weighted by carved jade
+paperweights beside a dark inkstone and resting calligraphy brush. Out of
+the flat 2D ink painting on the paper, a living, breathing 3D Chinese
+Shanshui landscape rises organically into mid-air: jagged ink-wash karst
+peaks, gnarled cliffside pines, a delicate stone arch bridge, a tiny
+pavilion, a solitary wooden skiff gliding along a glistening wet-ink
+river, and drifting mountain mist weaving through dark-ink valleys and
+spilling gently onto the dark rosewood desk. I want the highest artistic
+and technical quality you can achieve—it must look like a tactile,
+photorealistic macro film still of an enchanted classical masterpiece.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no Three.js/CDN, no image, model, or audio files, no
+  network requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All desk/scroll geometry, procedural Xuan paper fibers, ink-wash terrain,
+  pines, bridge, pavilion, ink-bleed ripples, and noise are generated
+  procedurally in code at load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English, styled with ultra-clean, restrained editorial
+  typography (strictly zero neon-green hacker/terminal UI).
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE SCHOLAR'S DESK & LIVING SHANSHUI SCROLL (TACTILE MACRO REALISM)
+- Antique Tea Desk & Scroll Staging (`y = 0` paper plane):
+  - A dark, satin-finished rosewood/walnut desk with procedural wood grain
+    and subtle warm window-light reflections.
+  - Unrolled traditional Chinese handscroll (`~1.8 m × 0.75 m` scene scale)
+    featuring wooden end-rollers with bone/jade caps, woven pale-gold silk
+    brocade borders (绫边), and a warm aged Xuan rice-paper interior
+    (`#EFE6D5` to `#E2D4BA`) with procedural mulberry-fiber micro-normal
+    detail and one crisp **vermilion artist seal stamp (朱红印章)** in the
+    lower corner as the sole vivid color accent.
+  - Flanking tactile desk props seated firmly on the wood/scroll edges
+    (zero floating): a pair of polished celadon-jade paperweights (镇纸),
+    a carved dark She-stone inkstone (砚台) holding glossy wet black ink,
+    and a bamboo calligraphy brush resting on a small ceramic bridge.
+- Seamless 2D-to-3D Rising Ink-Wash Landscape (ZERO Z-FIGHTING AT 0%):
+  - Drive the vertical relief of the entire landscape continuously via a
+    unified `reliefFactor` (`0.0` = completely flat 2D ink painting painted
+    onto the Xuan paper; `1.0` = full monumental 3D sculptural relief):
+    - **Anti-Z-Fighting Flat-Scroll Handoff**: NEVER flatten 3D meshes
+      coplanar onto `y = 0` where they fight the Xuan paper and river depth
+      buffer. Render a crisp procedural 2D ink-wash projection of the
+      entire Shanshui composition directly inside the Xuan paper fragment
+      shader; as `reliefFactor` drops below `0.08`, smoothly sink and fade
+      the 3D bridge, pavilion, pines, skiff, and mountain mesh cleanly
+      beneath the paper surface (with a tiny positive height-skirt depth
+      bias when elevated) so `0%` renders as a spotless, flicker-free
+      classical 2D painting.
+    - **Seamless *Liubai* (留白) Mountain-Base Dissolution**: constrain the
+      karst mountain heightfield strictly within the inner painting margin
+      (never touching the silk brocade border) with smooth radial/edge
+      height attenuation to `0`. In the mountain fragment shader, blend
+      color, ink density, and roughness seamlessly into the warm Xuan paper
+      albedo across `smoothstep(0.0, 0.04, worldPos.y)` so every peak
+      emerges organically out of blank paper with zero harsh base-cut
+      seams.
+    - **Gnarled Ink Pines & Tiny Architecture**: wind-swept procedural
+      cliffside pines with layered ink-dot foliage clusters, a delicate
+      arched stone bridge spanning the central river, a tiny upturned-eave
+      pavilion perched on a mid-ground crag, and a solitary wooden skiff
+      drifting slowly along the winding ink-wash river.
+    - **Wet-Ink River Channel (`y = 0.002`)**: a winding, glossy wet-ink
+      stream embedded on the paper surface that catches subtle mirror
+      reflections of the rising ink mountains and bridge, with dark
+      capillary ink-bleed edges soaking softly into the surrounding fibers.
+- Authentic WGSL Ink-Wash Shanshui Shader (NOT flat grey plastic):
+  - Combine soft directional studio lighting (so peaks cast real, tactile
+    shadows across the flat Xuan paper) with **view-dependent Fresnel dry-
+    brush ink contours** (mimicking classical *cunfa* 皴法 brushwork),
+    darkened sumi-ink pooling in rock crevices, subtle paper-fiber texture
+    blended across the 3D ink surfaces, and delicate indigo-cyan (*qinglü*
+    青绿) / mineral-ochre tinting at high relief values.
+
+THE GPU MIST, INK-BLEED & FLYING CRANES (WEBGPU COMPUTE-DRIVEN)
+- GPU-driven particle & ink-mist system updated via WGSL compute shaders
+  and storage buffers (zero per-frame CPU uploads):
+  1. **High-Contrast White-Ink Mountain Mist**: position billowing, soft
+     depth-faded calligraphic mist ribbons primarily weaving between the
+     **dark sumi-ink mountain mid-slopes** (so dark ink backs the pale mist
+     for unmistakable layered depth) and deliberately guide wispy tendrils
+     spilling over the scroll's silk border onto the **dark rosewood desk**
+     where bright mist pops dramatically against dark wood.
+  2. **Tiny Ink-Wash Cranes (水墨飞鹤)**: a small, graceful flock of
+     minimalist animated ink-stroke cranes circling slowly between the
+     tallest peaks.
+  3. **Interactive Capillary Ink-Bleed Ripples**: triggering "Drop Ink"
+     (or clicking the paper) drops a glossy black ink bead that expands
+     across the Xuan paper with organic FBM capillary tendrils, momentarily
+     pulsing the mountain relief and stirring the mist and cranes.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, ultra-restrained
+  compute-shader separable bloom (soft warm paper/sunlight sheen ONLY—
+  strictly zero neon glow), ACES filmic tone mapping, and blue-noise /
+  interleaved-gradient dithering against subtle paper-gradient banding.
+- Strict WebGPU-compliant 7-stage frame pipeline (zero MSAA sampleCount or
+  read/write validation errors):
+  0. Compute Simulation Pass: dispatch GPU compute shaders updating the
+     drifting mountain mist, circling ink cranes, falling ink drops, and
+     capillary ink-bleed ripple state at the start of the frame.
+  1. Shadow Map Pass: render a soft, high-resolution PCF-filtered
+     directional window-light shadow map fitted tightly to the scroll—so
+     the rising 3D mountains, pines, pavilion, and rollers cast crisp,
+     tactile shadows directly onto the flat Xuan paper and wood desk.
+  2. Planar Wet-Ink River Reflection Pass (ANTI-OCCLUSION FIX): render ONLY
+     the elevated 3D landscape elements (rising ink peaks, gnarled pines,
+     arch bridge, pavilion, and skiff) mirrored across `y = 0.002` into a
+     1x half-resolution HDR reflection texture—explicitly **skipping the
+     desk, Xuan paper, silk border, and river mesh** so the underside of
+     the paper NEVER occludes the mirrored reflections. Clip universally
+     with `if (worldPos.y < 0.003) { discard; }` (do NOT rely on optional
+     `clip_distances`) and flip `frontFace` (or disable culling) so
+     reflected peaks never render inside-out.
+  3. 4x MSAA Main Pass (Opaque Desk, Scroll, Rising 3D Shanshui & Wet
+     River): render the rosewood desk, scroll rollers, jade paperweights,
+     inkstone, brush, Xuan paper surface (with live 2D ink-wash base,
+     capillary ink-bleed mask, and vermilion seal), rising 3D ink-wash
+     peaks, gnarled pines, arch bridge, pavilion, skiff, and glossy wet-ink
+     river (sampling Pass 2 reflections with clamped UVs `[0.002, 0.998]`)
+     into the 4x MSAA HDR color and MSAA depth targets, resolving MSAA
+     color to a 1x HDR texture via `resolveTarget`.
+  4. WebGPU-Safe Depth Extraction Pass: do NOT use `resolveTarget` on depth
+     (unsupported in WebGPU). Extract a readable 1x `r32float` depth
+     texture via a lightweight compute or fullscreen pass reading
+     `texture_depth_multisampled_2d` with `textureLoad`.
+  5. 1x Translucent Ink-Mist & Crane Pass: render billowing mountain mist
+     ribbons, falling ink droplets, and circling ink cranes onto the
+     resolved 1x HDR color target WITHOUT binding a `depthStencilAttachment`
+     (avoiding 4x vs 1x sampleCount mismatch errors). Perform manual depth
+     occlusion and smooth soft depth-fading in the fragment shader using
+     the extracted 1x `r32float` depth texture.
+  6. Post-Process & Composite Pass: run restrained compute-shader separable
+     bloom on the 1x HDR color texture, then composite + ACES filmic tone
+     mapping + blue-noise dithering to the canvas swapchain texture.
+- Anti-aliased procedural micro-details using `fwidth` so Xuan paper
+  fibers, fine dry-brush ink strokes, and distant pine needles never
+  shimmer.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize a serene, meditative Eastern scholar-study soundscape in real
+  time using filtered noise, physical-modeling Karplus-Strong / harmonic
+  oscillators, and a Web Audio `ConvolverNode` loaded with a procedurally
+  generated warm wooden-study & distant-valley reverb (free of feedback
+  howling):
+  - Distant mountain breeze & subtle Xuan paper rustle when relief shifts.
+  - Sparse, deeply resonant **Guqin (古琴) pentatonic harmonics** and
+    ultra-soft bamboo flute (箫) breath tones drifting gently in space.
+  - Delicate water-drop & brush-dip ink sound synced whenever the user
+    triggers "Drop Ink".
+- All audio layers respond smoothly to the "Ink Bloom & Relief" slider.
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting (peak <= 0.80) to prevent clipping or clicks.
+
+INTERACTION
+- Default opening shot: lock the initial camera to an exquisite, low-angle
+  3/4 macro view hovering slightly above the right corner of the unrolled
+  scroll, framing the jade paperweight and vermilion seal in the foreground
+  while looking across the glossy wet-ink river and arched bridge up at the
+  jagged 3D ink-wash peaks casting soft shadows onto the warm Xuan paper.
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth
+  damping, with desk/paper camera clamping (`y >= 0.08` above desk) so
+  orbiting never clips below the table.
+- An **"Ink Bloom & Relief"** slider that smoothly transforms the painting
+  in real time:
+  - `0%` (*Flat Classical Scroll*): spotless, Z-fighting-free 2D ink-wash
+    painting resting flat on the Xuan paper, quiet and minimal.
+  - `~75%` (*Living 3D Shanshui* — Default on load): majestic 3D ink-wash
+    peaks, pines, bridge, and pavilion risen cleanly from the scroll with
+    tactile paper shadows, high-contrast mountain mist, and circling cranes.
+  - `100%` (*Overflowing Ink-Rain & Qinglü*): peak mountain relief infused
+    with subtle mineral blue-green (*qinglü*) washes, lush white mist
+    spilling over the silk border onto the dark rosewood desk, and gentle
+    ink-rain.
+- Buttons: Audio on/off, Drop Ink (spawns a live ink droplet & capillary
+  bleed ripple on the scroll), Auto-rotate, Quality (Low/Medium/High/Ultra),
+  Fullscreen, Hide UI. Keyboard shortcuts for each.
+- Eight camera presets with smooth transitions: Hero Scroll Overview
+  (default), Low River & Arch Bridge, Vermilion Seal & Paperweight Macro,
+  Cliffside Pavilion & Pines, Top-Down Painting View, Inkstone & Brush
+  Detail, Through the Mist Peaks, Side Relief Silhouette.
+- Automatic quality reduction (scaling resolution, reflection resolution,
+  and mist particle count) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation status),
+  and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- It should look and feel like an astonishing, tactile museum piece come
+  to life—warm fibrous Xuan paper, crisp vermilion seal, unmistakable 3D
+  shadows cast onto the 2D scroll, expressive dry-brush ink contours,
+  seamless mountain-base *liubai* blending, and crisp dark-backed mist with
+  zero visual glitches.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result from several
+  angles and across 0% / 75% / 100% slider states, and fix what looks wrong
+  (MSAA sampleCount mismatches, depth-resolve validation errors, Z-fighting
+  at 0% flat scroll state, paper-occluded or inside-out river reflections,
+  harsh mountain-base intersection seams, missing shadows on the paper,
+  flat grey plastic mountains lacking ink-wash brushwork, floating
+  paperweights/inkstone, washed-out mist on pale paper, shimmering fibers,
+  camera clipping below the desk, or harsh/clipping audio).
+
+Deliver the complete file.

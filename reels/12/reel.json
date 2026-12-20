@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "title": {
+    "zh": "立体水墨长卷",
+    "en": "Living Ink-Wash Scroll"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "展卷",
+        "en": "Unrolling"
+      },
+      "text": {
+        "zh": "俯看案上的宣纸，山峰、拱桥和小舟都藏在墨色里。",
+        "en": "Seen from above, the mountains, arched bridge and a small boat lie flat in ink."
+      }
+    },
+    {
+      "t": 3,
+      "slug": {
+        "zh": "落墨",
+        "en": "Ink drop"
+      },
+      "text": {
+        "zh": "一滴墨在纸上洇开。镜头压低，山脊从笔触里升起。",
+        "en": "Ink spreads across the paper. As the camera lowers, ridges rise out of the brushwork."
+      }
+    },
+    {
+      "t": 9,
+      "slug": {
+        "zh": "桥下",
+        "en": "Under the bridge"
+      },
+      "text": {
+        "zh": "视线贴近水面，红桥横跨两岸，一叶小舟缓缓漂移。",
+        "en": "At water level, a boat drifts beneath the span of a red bridge."
+      }
+    },
+    {
+      "t": 13,
+      "slug": {
+        "zh": "山亭",
+        "en": "Cliff pavilion"
+      },
+      "text": {
+        "zh": "镜头绕向山腰，松枝间露出亭子的飞檐。",
+        "en": "The camera circles the hillside, revealing the upswept roof among the pines."
+      }
+    },
+    {
+      "t": 17,
+      "slug": {
+        "zh": "朱印",
+        "en": "Vermilion seal"
+      },
+      "text": {
+        "zh": "视线落到画卷一角，朱印和镇纸映着窗光。",
+        "en": "Light catches the seal and paperweight at the edge of the scroll."
+      }
+    },
+    {
+      "t": 20,
+      "slug": {
+        "zh": "青绿山水",
+        "en": "Blue-green landscape"
+      },
+      "text": {
+        "zh": "镜头拉远，青绿山水与案上笔砚同框。",
+        "en": "The camera pulls back to frame the blue-green peaks, brush and inkstone together."
+      }
+    },
+    {
+      "t": 23.1,
+      "slug": {
+        "zh": "配乐《流水》",
+        "en": "Music · Liu Shui"
+      },
+      "text": {
+        "zh": "古琴演奏 Charlie Huang。录音节选，做了均衡及淡入淡出处理。来源 Wikimedia Commons，File:Liu Shui.ogg，CC BY 2.5。",
+        "en": "Guqin by Charlie Huang. Excerpt with EQ and fades. Wikimedia Commons, File:Liu Shui.ogg, CC BY 2.5."
+      }
+    }
+  ]
+}

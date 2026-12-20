@@ -45,6 +45,7 @@ async function loadReel(id) {
   const videoName = await exists(new URL(`../reels/${id}/video.mp4`, import.meta.url)) ? 'video.mp4' : 'video.webm';
   const original = {
     version: 'original',
+    musicCredit: await exists(new URL(`../docs/music/${id}.md`, import.meta.url)) ? `docs/music/${id}.md` : null,
     reelTitle: manifest.title,
     author: manifest.author,
     promptIdea: promptIdea(manifest.promptIdeaX),
@@ -159,6 +160,7 @@ function render(lang, id, champion, asset) {
     '',
     ...(idea ? [zh ? `提示词思路由 ${ideaLink} 老师提供。` : `Prompt idea by ${ideaLink}.`, ''] : []),
     ...(asset ? [asset, ''] : []),
+    ...(champion.musicCredit ? [`[${zh ? '配乐署名与许可' : 'Music credit and license'}](${champion.musicCredit})`, ''] : []),
     `[${videoLabel}](${champion.videoPath}) · [${promptLabel}](${champion.promptPath})`,
     '',
   ].join('\n');
