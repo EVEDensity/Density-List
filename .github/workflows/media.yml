@@ -1,0 +1,23 @@
+name: Verify archive media
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish missing videos and check original bytes and range support
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/publish-media.js
