@@ -201,9 +201,9 @@ https://github.com/user-attachments/assets/1eb18ebf-d1bb-42ff-87fb-436c7ec3be23
 
 ### 13 · Folded Paris
 
-24 seconds · 1080p at 30 fps · GPT 6.3 Astra · [Density](https://github.com/EVEDensity)
+26 seconds · 1080p at 30 fps · GPT 6.3 Astra · [Density](https://github.com/EVEDensity)
 
-https://github.com/user-attachments/assets/baa8151d-ec9d-463e-bf39-88489d72f728
+https://github.com/user-attachments/assets/416d12f7-6373-4aad-b07c-49ab0f65a47a
 
 [Original MP4](reels/13/video.mp4) · [Original prompt](reels/13/prompt.txt)
 
