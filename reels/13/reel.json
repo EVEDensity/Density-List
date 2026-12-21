@@ -1,0 +1,95 @@
+{
+  "published": true,
+  "title": {
+    "zh": "折叠巴黎",
+    "en": "Folded Paris"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "林荫大道",
+        "en": "Boulevard"
+      },
+      "text": {
+        "zh": "日光落在石板路上，咖啡馆的条纹遮篷沿街排开。",
+        "en": "Sunlight falls across the paving stones. Striped café awnings line the boulevard."
+      }
+    },
+    {
+      "t": 1,
+      "slug": {
+        "zh": "起折",
+        "en": "First bend"
+      },
+      "text": {
+        "zh": "远处的路面缓缓抬升，路灯和停靠的汽车随街道一同倾斜。",
+        "en": "The far end of the street begins to rise, carrying lamps and parked cars with it."
+      }
+    },
+    {
+      "t": 7.5,
+      "slug": {
+        "zh": "直角街口",
+        "en": "Right angle"
+      },
+      "text": {
+        "zh": "街道弯到 90°，斑马线像梯级一样向上延伸。",
+        "en": "At 90°, the crossings climb the vertical street like rungs on a ladder."
+      }
+    },
+    {
+      "t": 11,
+      "slug": {
+        "zh": "越过屋顶",
+        "en": "Above the roofs"
+      },
+      "text": {
+        "zh": "街区向镜头上方卷来，两侧铁艺阳台围出一线天空。",
+        "en": "The block curls overhead. Wrought-iron balconies frame a narrowing strip of sky."
+      }
+    },
+    {
+      "t": 14,
+      "slug": {
+        "zh": "倒悬",
+        "en": "Inversion"
+      },
+      "text": {
+        "zh": "折叠达到 180°，头顶的街道与地面平行，天色渐暖。",
+        "en": "At 180°, the inverted street runs parallel to the one below as daylight turns amber."
+      }
+    },
+    {
+      "t": 17,
+      "slug": {
+        "zh": "暮色回落",
+        "en": "Unfolding at dusk"
+      },
+      "text": {
+        "zh": "街道从头顶向远处展开，橱窗渐亮，最后停在 110°。",
+        "en": "The street unfolds into the distance. Shop windows glow as the bend settles at 110°."
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: an
+Inception-inspired folding Parisian street—a sunlit European cobblestone
+boulevard lined with Haussmannian stone buildings, wrought-iron balconies,
+vintage streetlamps, and sidewalk cafes that smoothly bends upward 90 to 180
+degrees until the distant city hangs upside-down overhead. I want the highest
+visual quality you can achieve, and the architectural craftsmanship, golden
+afternoon light, and surreal gravity-defying geometry must look like a frame
+from a big-budget sci-fi film.
+
+HARD CONSTRAINTS
+- A single .html file with inline CSS, JavaScript, and WGSL shaders. No
+  external libraries, no CDN, no image, model, or audio files, no network
+  requests. It must work offline by double-clicking the file.
+- Raw WebGPU (`navigator.gpu`) with inline WGSL compute and render shaders.
+  All geometry, procedural stone/cobblestone textures, sky, and noise are
+  generated procedurally in code at load time.
+- Raw Web Audio API. All sound effects and ambience are synthesized
+  procedurally in code with zero external audio assets.
+- All UI text in English.
+- Must run in current WebGPU-enabled Chrome, Edge, Firefox, and Safari, on
+  desktop and phone. Handle `device.lost` gracefully and show a clear,
+  helpful message if WebGPU is unavailable or blocked.
+
+THE FOLDING PARISIAN STREET (original Haussmannian-inspired boulevard, about
+160 m long before folding, not a copy of any specific real-world block)
+- A classic European cobblestone street with raised granite curbs, wide
+  stone sidewalks, crosswalk markings, and drainage grates.
+- Flanking 5-story cream-limestone Haussmannian buildings (~18 m tall) with
+  mansard zinc roofs, dormer windows, cornice moldings, recessed tall French
+  windows with glass reflections, and ornate dark wrought-iron balconies.
+- Ground-floor street life details: vintage corner cafes with striped fabric
+  awnings, sidewalk bistro tables and chairs, cast-iron Parisian streetlamps
+  with warm glowing glass globes, classic green newsstands/kiosks, and
+  several stylized vintage European cars parked neatly along the curb.
+- Sufficient longitudinal mesh subdivision: subdivide the road, sidewalks,
+  curbs, and long building facades densely along the street's forward axis
+  (Z-axis, e.g., <= 1.5 m per segment) so that when the city bends upward,
+  the curve is silky-smooth with zero jagged kinks or flat polygonal faceting.
+- No part may intersect another part in the flat state. Check clearances on
+  balconies, awnings, streetlamps, and parked cars.
+
+THE FOLDING MECHANISM & ENVIRONMENT (WEBGPU COMPUTE-DRIVEN)
+- Exact piecewise arc-length space folding in WGSL (no parabolic stretching):
+  - Keep the foreground street flat for `z <= z_hinge`.
+  - For the curved transition zone (`z_hinge < z <= z_hinge + R * theta`),
+    bend the street upward along a true circular arc of radius `R >= 45 m`
+    (at least 2.5x the ~18 m building height so inner-curve rooftops never
+    pinch, compress, or self-intersect even at 180°).
+  - For `z > z_hinge + R * theta`, extend the remaining street straight along
+    the arc's exit tangent so at 180° the distant boulevard hangs cleanly
+    upside-down parallel to the ground below.
+- Exact normal, tangent, and rigid-prop handling:
+  - Rotate every vertex's surface normal and tangent by the exact local fold
+    angle `phi(z)` in the vertex shader so lighting and reflections stay
+    physically accurate on upside-down facades.
+  - Transform rigid small props (vintage cars, streetlamps, bistro tables)
+    using the fold position and local rotation evaluated at each prop's
+    pivot Z coordinate so they hug the curved street without rubbery warping.
+- GPU-driven drifting particles updated via WGSL compute shaders and storage
+  buffers (zero per-frame CPU uploads): warm sunlit dust motes and drifting
+  autumn leaves gently swirling through the canyon and curving along the
+  folded street space.
+- A luminous late-afternoon sky dome with physically based Rayleigh + Mie
+  scattering, soft warm cumulus clouds, and a low golden sun casting long,
+  dramatic shadows across the curved facades.
+
+LIGHTING AND RENDERING (WGSL PIPELINE)
+- `rgba16float` HDR offscreen render pipeline with 4x MSAA, compute-shader
+  separable bloom (tuned for warm golden sunlight halation on window glass,
+  streetlamps, and sky gaps), ACES filmic tone mapping, and blue-noise /
+  interleaved-gradient dithering against banding.
+- Strict multi-pass rendering order and fold-consistent shadows:
+  1. Dynamic Shadow Map Pass: MUST execute the exact same WGSL folding
+     function as the main pass. Dynamically fit the orthographic shadow
+     frustum each frame to the current folded bounding volume (from flat
+     160 m at 0° to the overhead ~90 m canopy at 180°) with tuned slope-scale
+     bias so upside-down buildings cast crisp, artifact-free shadows onto
+     the street below.
+  2. Opaque Main Pass: render the folded street, buildings, cars, and sky
+     into the 4x MSAA HDR color and depth targets. Disable naive flat-space
+     CPU frustum culling (or expand bounds) so overhead folded buildings
+     never pop out of view.
+  3. Resolve opaque color and single-sampled depth into readable textures.
+  4. Transparent & Volumetric Pass: render window glass reflections,
+     jittered volumetric sunbeams sampling the single-sampled folded shadow
+     map and resolved depth, and GPU dust/leaf particles over the resolved
+     scene without MSAA depth-sampling validation errors.
+- Anti-aliased procedural micro-details in WGSL: use screen-space
+  derivatives (`fwidth`) on the procedural cobblestone grid, limestone block
+  seams, and wrought-iron railings so curved distant surfaces never shimmer
+  or produce moire noise.
+- Physically based materials in WGSL: warm weathered Parisian limestone,
+  glossy dark cobblestones, matte zinc mansard roofs, reflective window
+  glass, painted car enamel, and warm emissive cafe interiors/streetlamps.
+
+PROCEDURAL AUDIO (Web Audio API)
+- Synthesize the entire cinematic soundscape in real time using generated
+  noise buffers, biquad filters, resonant oscillators, and a Web Audio
+  `ConvolverNode` loaded with a procedurally generated urban-canyon impulse
+  response (free of feedback howling):
+  - Quiet Parisian boulevard ambience: soft, warm afternoon breeze, faint
+    distant city murmur, and subtle street-canyon acoustics.
+  - Deep architectural folding rumble: dynamically triggered whenever the
+    "Fold" slider moves or Auto-Fold is active—combining a massive,
+    sub-bass seismic rumble with deep, restrained stone-and-steel groaning
+    resonances that swell smoothly with folding speed and fade to stillness
+    when the fold stops.
+  - Subtle atmospheric chime: a very faint, low-volume deep brass-like
+    harmonic drone that swells gently when the city is folded past 90°.
+- Respect browser autoplay policies: initialize and fade in smoothly on the
+  first user interaction or when the Audio button is toggled, with master
+  limiting to prevent clipping or clicks.
+
+INTERACTION
+- Mouse drag to orbit, wheel to zoom, right-drag or Shift+drag to pan,
+  double-click to reset. Touch: one finger orbit, pinch zoom. Smooth damping.
+- Street corridor camera clamping: keep the camera above the cobblestone
+  road (minimum ~1.2 m) and safely inside the street corridor (preventing
+  clipping through building walls or into the folded overhead road).
+- A "Fold" slider (0° to 180°) that smoothly bends the entire city in real
+  time from a normal flat Parisian boulevard (0°) through a vertical wall
+  (90°) to a completely inverted city canopy hanging overhead (180°),
+  updating geometry, normals, shadows, and seismic audio live. Default to
+  ~110° on load (dramatically curved overhead with a bright wedge of golden
+  sky still framing the horizon) so the opening frame is immediately iconic
+  while leaving headroom in both directions.
+- Buttons: Audio on/off, Auto-Fold (smooth cinematic breathing/folding
+  cycle), Golden Hour / Dusk toggle, Auto-rotate, Quality
+  (Low/Medium/High/Ultra), Fullscreen, Hide UI. Keyboard shortcuts for each.
+- Eight camera presets with smooth transitions: Hero boulevard, Low
+  cobblestone angle, Cafe terrace, Looking straight up (overhead city),
+  Balcony level, Hinge curve close-up, Wide canyon vista, Inverted horizon.
+- Automatic quality reduction (scaling resolution, shadow map size, and
+  particle count) if the frame rate is low.
+- A loading screen with progress text (pipeline & shader compilation status),
+  and a clear fallback message if WebGPU is missing.
+
+QUALITY BAR
+- It should look and sound like a frame from a high-end sci-fi cinema shot,
+  from every camera angle and at every Fold angle from 0° to 180°, with
+  seamless curvature, crisp architectural shadows, and zero popping.
+- Before you finish: render it, check the browser console for any WGSL
+  validation or WebGPU pipeline errors, inspect the result at 0°, 110°, and
+  180° from several angles, and fix what looks wrong (pinched or intersecting
+  inner-curve rooftops, kinked/faceted fold curves, warped cars/lamps,
+  broken normals on upside-down walls, clipped shadows, buildings popping
+  out of view, shimmering cobblestones, blown-out bloom, or harsh/clipping
+  audio).
+
+Deliver the complete file.
