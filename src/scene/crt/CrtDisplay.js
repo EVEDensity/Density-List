@@ -356,12 +356,15 @@ export class CrtDisplay {
 
   loadMedia(entry) {
     const token = ++this.mediaToken;
-    const url = this.localUrl || entry.videoUrl;
+    const media = this.localUrl || entry.videoUrl;
+    const url = media?.src ?? media;
+    let backup = media?.backup;
     return new Promise((resolve) => {
       let settled = false;
       const video = this.videoEl;
       const cleanup = () => {
         clearTimeout(timer);
+        clearTimeout(retryTimer);
         video.removeEventListener('error', onError);
         video.removeEventListener('loadeddata', onReady);
         if (this.cancelLoad === cancel) this.cancelLoad = null;
@@ -383,7 +386,13 @@ export class CrtDisplay {
       };
       const cancel = () => finish('cancelled');
       this.cancelLoad = cancel;
-      const onError = () => finish('fallback');
+      const onError = () => {
+        if (settled || token !== this.mediaToken) return;
+        if (!backup) return finish('fallback');
+        video.src = backup;
+        backup = null;
+        video.load();
+      };
       const onReady = () => {
         if (settled || token !== this.mediaToken) return;
         video.muted = true;
@@ -411,6 +420,9 @@ export class CrtDisplay {
             .catch(() => finish('fallback'));
         } else ready();
       };
+      const retryTimer = setTimeout(() => {
+        if (backup && video.readyState < 2) onError();
+      }, 12000);
       const timer = setTimeout(() => {
         if (settled || token !== this.mediaToken) return;
         this.mediaMode = 'loading';

@@ -1,3 +1,4 @@
+import { mediaInfo } from './media-info.js';
 import { championFor } from '../src/data/versionRanking.js';
 import { access, readFile, readdir, writeFile } from 'node:fs/promises';
 import { execFileSync, spawn } from 'node:child_process';
@@ -213,7 +214,9 @@ for (const reel of reels) {
   });
   // The attachment service may reject workflow tokens. The repository film
   // and prompt links should remain available even when embedding fails.
-  let asset = saved?.version === champion.version ? saved.asset : undefined;
+  const { digest } = await mediaInfo(champion.videoPath);
+  const reusable = saved?.version === champion.version && (!saved.digest || saved.digest === digest);
+  let asset = reusable ? saved.asset : undefined;
   if (!asset && process.env.GITHUB_TOKEN && process.env.REPOSITORY_ID) {
     try {
       asset = await upload(reel, champion.version, fileURLToPath(new URL(`../${champion.videoPath}`, import.meta.url)));
@@ -223,8 +226,8 @@ for (const reel of reels) {
     }
   }
   asset ??= null;
-  if (saved?.version !== champion.version || saved?.asset !== asset) changed = true;
-  next[reel] = { version: champion.version, asset };
+  if (saved?.version !== champion.version || saved?.asset !== asset || saved?.digest !== digest) changed = true;
+  next[reel] = { version: champion.version, asset, digest };
   for (const page of pages) rendered[page.lang].push(render(page.lang, reel, champion, asset));
 }
 

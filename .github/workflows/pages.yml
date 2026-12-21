@@ -14,10 +14,16 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  media:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/media.yml
+
   build:
+    needs: media
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +36,7 @@ jobs:
       - run: npm run webgl:check
       - run: npm run build
         env:
+          ARCHIVE_MEDIA: release
           VITE_BASE: /${{ github.event.repository.name }}/
           VITE_VOTING_URL: ${{ vars.DENSITY_VOTING_URL }}
       - uses: actions/upload-pages-artifact@v3
