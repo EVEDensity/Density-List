@@ -1,54 +1,67 @@
 {
   "10": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/011fa975-128d-483e-bb27-b3ea6ea0747a"
+    "asset": "https://github.com/user-attachments/assets/011fa975-128d-483e-bb27-b3ea6ea0747a",
+    "digest": "a70f0c1d89d581adf349dacd937ad36df742842de18a02283f2291a006cf543f"
   },
   "11": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/af616764-21d9-4c92-b850-ac7d309c6067"
+    "asset": "https://github.com/user-attachments/assets/af616764-21d9-4c92-b850-ac7d309c6067",
+    "digest": "c3791260b67755bccf915aa922df7d423800b31b38c535ffcb4eae4e104fcc1d"
   },
   "12": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/1eb18ebf-d1bb-42ff-87fb-436c7ec3be23"
+    "asset": "https://github.com/user-attachments/assets/1eb18ebf-d1bb-42ff-87fb-436c7ec3be23",
+    "digest": "453465554ba3e81c870f9543c26a533837c001c5362e7ac869d5f2b89d43fe16"
   },
   "13": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/416d12f7-6373-4aad-b07c-49ab0f65a47a"
+    "asset": "https://github.com/user-attachments/assets/416d12f7-6373-4aad-b07c-49ab0f65a47a",
+    "digest": "074656f2d6c164ccedde05bea23679a9907f2714511f309ce184299d418a0507"
   },
   "01": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97"
+    "asset": "https://github.com/user-attachments/assets/2d1dbc3c-cc43-4450-aaa2-07243abfeb97",
+    "digest": "588f5dd5b531f90fee495579fb1fda7c69df311bb2e4bc56765350e5e2babbf7"
   },
   "02": {
     "version": "auraunii-v1",
-    "asset": "https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668"
+    "asset": "https://github.com/user-attachments/assets/a26ef24b-8932-40c5-b0d6-eeaa6fffc668",
+    "digest": "26451f4ce21b15f14b14b3e058376b9cbb3eed2bf3efe7e6b7a7b63ef79de4f8"
   },
   "03": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a"
+    "asset": "https://github.com/user-attachments/assets/e0514b38-22df-4134-9ded-f73bc285426a",
+    "digest": "849735348b70ed54bea5fcd6ce2866c13445df004021539ebf6882c0920572fd"
   },
   "04": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/c1003218-36e1-4517-b35e-8bce29a70697"
+    "asset": "https://github.com/user-attachments/assets/c1003218-36e1-4517-b35e-8bce29a70697",
+    "digest": "11a67a002d604aafce44889641f706cd1a1af5f265b22c2ce336f804956e3225"
   },
   "05": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/37c5ded9-5829-420b-96aa-70cf6b486a90"
+    "asset": "https://github.com/user-attachments/assets/37c5ded9-5829-420b-96aa-70cf6b486a90",
+    "digest": "4ca28bd3a7f5b2491b5ee9391bb2efef7fe8f56ae116dc273832cd31a880424a"
   },
   "06": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/0f0ffd82-afab-469b-932e-35bbb993f3e3"
+    "asset": "https://github.com/user-attachments/assets/0f0ffd82-afab-469b-932e-35bbb993f3e3",
+    "digest": "58aad2446e411b4ab67aa06d77900f33f5de062361457f50c1979b41456e3de6"
   },
   "07": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/e54b2fb9-82be-46ed-bf7b-f4cda75cbe26"
+    "asset": "https://github.com/user-attachments/assets/e54b2fb9-82be-46ed-bf7b-f4cda75cbe26",
+    "digest": "5fe2628e1c68f88e091f76cefbda2c5b9ca07ce3b1d83a818a8bb0447f0a7936"
   },
   "08": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/fa3ee5ea-639a-48a8-9ccc-60308adee2e9"
+    "asset": "https://github.com/user-attachments/assets/fa3ee5ea-639a-48a8-9ccc-60308adee2e9",
+    "digest": "adb35beaac897b4a55235a9a2398fed885ada963ecd565c132894ff870aa5d86"
   },
   "09": {
     "version": "original",
-    "asset": "https://github.com/user-attachments/assets/e798c46a-807a-42ed-8f1b-13d7d6d6a5f2"
+    "asset": "https://github.com/user-attachments/assets/e798c46a-807a-42ed-8f1b-13d7d6d6a5f2",
+    "digest": "12956a8c9b041bc29c6ba98c5d1f2b222458ca8afa639786d6919b132cc7c5a4"
   }
 }
