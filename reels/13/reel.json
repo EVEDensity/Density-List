@@ -28,67 +28,67 @@
     {
       "t": 0,
       "slug": {
-        "zh": "林荫大道",
-        "en": "Boulevard"
+        "zh": "街心推进",
+        "en": "Along the boulevard"
       },
       "text": {
-        "zh": "日光落在石板路上，咖啡馆的条纹遮篷沿街排开。",
-        "en": "Sunlight falls across the paving stones. Striped café awnings line the boulevard."
+        "zh": "镜头贴近路面向前推进。远处的石板路开始抬升。",
+        "en": "The camera moves forward just above the paving stones as the far end of the street begins to rise."
       }
     },
     {
-      "t": 1,
+      "t": 4.5,
       "slug": {
-        "zh": "起折",
-        "en": "First bend"
+        "zh": "街边侧望",
+        "en": "From the pavement"
       },
       "text": {
-        "zh": "远处的路面缓缓抬升，路灯和停靠的汽车随街道一同倾斜。",
-        "en": "The far end of the street begins to rise, carrying lamps and parked cars with it."
+        "zh": "视角移向街边，沿着遮篷与阳台望向逐渐弯起的街道。",
+        "en": "From the pavement, the view follows the awnings and balconies toward the rising street."
       }
     },
     {
-      "t": 7.5,
+      "t": 9,
       "slug": {
         "zh": "直角街口",
         "en": "Right angle"
       },
       "text": {
-        "zh": "街道弯到 90°，斑马线像梯级一样向上延伸。",
-        "en": "At 90°, the crossings climb the vertical street like rungs on a ladder."
+        "zh": "街道弯到约 90°，镜头升高，沿弧面向上看。",
+        "en": "The street reaches a right angle. The camera rises and tilts up along the curve."
       }
     },
     {
-      "t": 11,
+      "t": 14.5,
       "slug": {
-        "zh": "越过屋顶",
-        "en": "Above the roofs"
+        "zh": "仰望",
+        "en": "Looking up"
       },
       "text": {
-        "zh": "街区向镜头上方卷来，两侧铁艺阳台围出一线天空。",
-        "en": "The block curls overhead. Wrought-iron balconies frame a narrowing strip of sky."
+        "zh": "镜头继续仰起，街区越过屋顶，向头顶翻转。",
+        "en": "The camera tilts higher as the boulevard curls over the rooftops."
       }
     },
     {
-      "t": 14,
+      "t": 17.2,
       "slug": {
         "zh": "倒悬",
         "en": "Inversion"
       },
       "text": {
-        "zh": "折叠达到 180°，头顶的街道与地面平行，天色渐暖。",
-        "en": "At 180°, the inverted street runs parallel to the one below as daylight turns amber."
+        "zh": "街道折叠到 180°，上下两段路面遥遥相对。日光渐渐转暖。",
+        "en": "At 180°, the two stretches of road face each other. Daylight begins to warm."
       }
     },
     {
-      "t": 17,
+      "t": 20.5,
       "slug": {
-        "zh": "暮色回落",
-        "en": "Unfolding at dusk"
+        "zh": "黄昏全景",
+        "en": "Dusk panorama"
       },
       "text": {
-        "zh": "街道从头顶向远处展开，橱窗渐亮，最后停在 110°。",
-        "en": "The street unfolds into the distance. Shop windows glow as the bend settles at 110°."
+        "zh": "镜头切回广角，沿街后退。暮色中，倒悬的街区依旧停在头顶。",
+        "en": "A wide shot pulls back along the boulevard. The inverted street hangs overhead at dusk."
       }
     }
   ]
