@@ -1,0 +1,384 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: a
+jaw-dropping, emotionally haunting Van Gogh cosmic optical illusion—"The
+Parallax Self-Portrait" (十万光年外的凝视：视差自画像). Upon opening the
+page, the viewer floats inside an awe-inspiring, seemingly chaotic expanse
+of deep space: 100,000 sculptural 3D impasto oil-paint brushstrokes and
+luminous stars in cobalt blue, pale turquoise, viridian, fiery copper-red,
+and cadmium gold suspended across tens of thousands of light-years of
+depth like shattered nebula debris. Yet as the user orbits the camera—or
+drags the Alignment slider / presses Space—and converges upon ONE hidden
+golden coordinate in the cosmos, all 100,000 unrelated stars and 3D paint
+shards snap seamlessly into perspective alignment, coalescing into Vincent
+van Gogh's iconic, deeply intense 1889 Saint-Rémy *Self-Portrait* gazing
+straight across the light-years with burning eyes. Nudge the camera by
+even a few degrees, and his face shatters back into a boundless swirling
+galaxy.
+
+===========================================================================
+0. HARD CONSTRAINTS & ARTISTIC COLOR BIBLE
+===========================================================================
+- **Single Self-Contained File**: ONE `.html` file with all inline CSS,
+  JavaScript, and WGSL compute/render shaders. ZERO external libraries
+  (no Three.js, no CDN math libs, no external fonts, no external image
+  files, no `.glb` models, no audio files, zero network requests). Must
+  work 100% offline simply by double-clicking the file.
+- **Raw WebGPU (`navigator.gpu`) + Inline WGSL**: Write your own clean,
+  compact `vec3`/`mat4`/quaternion math utilities, orbital camera with
+  magnetic alignment assist, procedural portrait synthesizer, anamorphic
+  3D ray-projection generator, and render graph directly in JS and WGSL.
+- **Raw Web Audio API**: Synthesize 100% of the soundscape procedurally in
+  code with zero external audio assets.
+- **Cross-Browser & Resilience**: Must run cleanly in current WebGPU-
+  enabled Chrome, Edge, Firefox, and Safari on desktop and mobile. Handle
+  `device.lost` gracefully with an informative banner, and display a clean
+  helpful fallback message if WebGPU is unavailable or blocked.
+- **1889 Saint-Rémy *Self-Portrait* Linear-Space Color Bible** (rich oil-
+  pigment harmony; zero cheap digital neon):
+  - Deep Space Void: `rgb(0.005, 0.010, 0.024)`
+  - Saint-Rémy Swirling Cerulean / Pale Turquoise (background eddies):
+    `rgb(0.14, 0.42, 0.50)` & `rgb(0.32, 0.64, 0.66)`
+  - Deep Ultramarine / Cobalt Jacket & Shadows: `rgb(0.025, 0.085, 0.240)`
+    & `rgb(0.065, 0.195, 0.420)`
+  - Gaunt Pale Ochre / Warm Sage Skin Planes: `rgb(0.68, 0.56, 0.36)`
+    with cool olive-teal shadow planes `rgb(0.22, 0.31, 0.27)`
+  - Fiery Ginger-Copper Beard, Hair & Brow: `rgb(0.76, 0.24, 0.055)` &
+    `rgb(0.95, 0.46, 0.11)`
+  - Piercing Emerald-Amber Iris & Catchlight: `rgb(0.18, 0.68, 0.46)` &
+    `rgb(1.00, 0.88, 0.52)`
+  - Luminous Naples Yellow / Starlight Gold: `rgb(1.00, 0.90, 0.58)`
+
+===========================================================================
+1. MEMORY LAYOUT, UNIFORMS & GPU RESOURCE ARCHITECTURE
+===========================================================================
+Enforce strict 16-byte alignment on every WGSL uniform and storage struct
+(zero `minBindingSize` or stride validation errors):
+- **`FrameUniforms` (256-byte aligned uniform buffer, updated once/frame)**:
+  - `viewProj: mat4x4<f32>`, `invViewProj: mat4x4<f32>`
+  - `cameraPos: vec4<f32>` (`xyz` = world pos, `w` = time in seconds)
+  - `sweetSpotPos: vec4<f32>` (`xyz` = golden alignment pos `P_sweet`, `w` = alignment factor `0.0 .. 1.0`)
+  - `sweetBasisRight: vec4<f32>`, `sweetBasisUp: vec4<f32>`, `sweetBasisFwd: vec4<f32>`
+  - `simParams: vec4<f32>` (`x` = dt clamped `<= 0.033`, `y` = cosmicDriftAmplitude, `z` = gazeGlowBoost, `w` = explosionScatter `0..1`)
+  - `viewport: vec4<f32>` (`xy` = canvas width/height, `zw` = aspect ratio, fovY)
+- **Unified 3D Impasto Brushstroke Storage Buffer (80 bytes per instance,
+  16-byte aligned)**:
+  - `struct Stroke { basePosDepth: vec4<f32>, curPosScale: vec4<f32>, tangentRot: vec4<f32>, colorLayer: vec4<f32>, phaseWeight: vec4<f32> };`
+    - `basePosDepth.xyz` = exact anamorphic 3D world anchor `Pos_3D`; `.w` = `z_depth`
+    - `curPosScale.xyz` = animated 3D world pos (drifts gracefully when unaligned, locks strictly to `basePosDepth.xyz` as `alignment -> 1.0`); `.w` = perspective-compensated 3D scale
+    - `tangentRot.xyz` = unit 3D brushstroke flow direction; `.w` = twist/seed
+    - `colorLayer.rgb` = linear Van Gogh oil pigment; `.w` = semantic layer ID (`0` = eyes/gaze, `1` = face/beard, `2` = jacket, `3` = swirling turquoise cosmos)
+    - `phaseWeight.x` = animation phase; `.y` = emissive starlight boost; `.z` = brushstroke aspect ratio; `.w` = stroke relief thickness
+  - Instance count scales cleanly by quality tier: Low `45,000`, Medium
+    `75,000`, High `100,000` (Default), Ultra `125,000`.
+- **Luminous Hero Star & Dust Storage Buffer (48 bytes per instance)**:
+  - `16,000–24,000` glowing stars & cosmic motes (including key constellation
+    stars aligned along the eyes' catchlights, brow ridge, and swirling
+    background eddies).
+
+===========================================================================
+2. NODE 1: PROCEDURAL 1889 SELF-PORTRAIT SYNTHESIZER (ZERO EXTERNAL IMAGES)
+===========================================================================
+Do NOT draw a crude cartoon or vague blob. At load time, synthesize a high-
+fidelity, unmistakable painterly reference map (`512x512` RGBA + Flow Angle
++ Layer ID buffers) entirely in JavaScript using an offscreen `Canvas2D` +
+analytical anatomical painting pass modeled faithfully on Van Gogh's 1889
+Saint-Rémy *Self-Portrait* (3/4 turned head, gaze locked directly forward
+at the viewer):
+
+1. **Iconic Swirling Turquoise-Cerulean Background (Layer 3)**:
+   - Paint sweeping, rhythmic double-spiral arabesque streamlines behind
+     the head and shoulders using curl/vortex field curves in alternating
+     pale turquoise, cerulean, and deep Prussian-blue impasto bands.
+2. **High-Collared Cobalt Jacket & Lapels (Layer 2)**:
+   - Lower third bust silhouette: sloped shoulders (`u ∈ [0.18, 0.82]`,
+     `v ∈ [0.68, 1.0]`), crisp dark ultramarine lapels, lighter cerulean
+     jacket folds, and a pale cream-blue shirt collar beneath the beard.
+3. **Anatomically Proportioned 3/4 Head, Gaunt Cheekbones & Fiery Beard (Layer 1)**:
+   - Sculpt the unmistakable narrow, bony Van Gogh skull silhouette turned
+     ~20° to the viewer's left: high prominent forehead with subtle
+     horizontal furrow lines, gaunt recessed left cheek in cool sage-olive
+     shadow, warm lit ochre right cheekbone and temple, straight angular
+     nose bridge with subtle nostril shadow, and intense thin mouth tucked
+     inside a **full, textured fiery copper-orange & burnt-sienna beard
+     and mustache**.
+   - Paint short, briskly swept fiery reddish-brown hair parting cleanly
+     above the high brow and wrapping the ear/temples.
+4. **The Haunting, Piercing Gaze (Layer 0 — Highest Importance)**:
+   - Place both eyes accurately on the anatomical eye line (`v ~ 0.43`):
+     deeply shadowed furrowed brow ridges (copper-red/umber), sharp dark
+     upper eyelids, pale sclera shaded naturally, **intense emerald-amber
+     irises** with dark pupils locked dead-center on the viewer, and two
+     razor-sharp Naples-yellow **specular catchlights** that act as twin
+     stars when aligned.
+5. **Local Brushstroke Flow Field (`tangentAngle(u, v)`)**:
+   - Compute a continuous painterly flow angle at every pixel: concentric
+     vortex tangents in the background, contour-hugging arcs around the
+     cheeks/brow/eyes, downward-sweeping strokes along the beard and jacket
+     lapels—so every single 3D paint shard follows Van Gogh's authentic
+     gestural rhythm.
+
+===========================================================================
+3. NODE 2: EXACT ANAMORPHIC 3D RAY-PROJECTION & STRATIFIED DEPTH ENGINE
+===========================================================================
+Define the ONE hidden Golden Sweet-Spot Camera in world space:
+- `P_sweet = vec3(0.0, 0.0, 120.0)`
+- `T_sweet = vec3(0.0, 0.0, 0.0)` (looking along `-Z`, `Forward = (0, 0, -1)`,
+  `Right = (1, 0, 0)`, `Up = (0, 1, 0)`)
+- Reference vertical FOV `FOV_sweet = 45.0°`, portrait framing height
+  `~78%` of the viewport height (`d_ref = 120.0 m`).
+
+Sample `N` (`100,000` default) portrait points using **Importance-Weighted
+Stratified Sampling** (allocating ~14% of strokes to the high-detail eyes,
+brow, nose & mouth; ~38% to face planes, beard & hair; ~18% to the cobalt
+jacket; ~30% to the swirling turquoise cosmic background) and project each
+sample `(u, v)` into deep 3D space:
+
+1. **Exact Perspective Ray Construction**:
+   - Map `(u, v) ∈ [0, 1]^2` to normalized portrait plane coordinates
+     `(px, py)` preserving a 4:5 portrait aspect ratio centered in frame.
+   - Compute ray direction from `P_sweet`:
+     `rayDir = normalize(Forward + px * tan(FOV_sweet * 0.5) * Right + py * tan(FOV_sweet * 0.5) * Up)`.
+2. **CRITICAL ANTI-OCCLUSION STRATIFIED DEPTH LAYERING**:
+   - Never assign completely uniform random depth across all layers, or a
+     near background stroke could occlude a far eye stroke at `P_sweet`!
+   - Assign `z_depth` with wide cosmic spread within strictly stratified
+     bands (nearly 10x total depth span so off-axis views shatter into
+     pure 3D cosmic chaos, yet aligned views NEVER occlude the gaze):
+     - **Layer 0 (Eyes, pupils, catchlights, brow ridge)**: `z_depth ∈ [34 m, 76 m]`
+     - **Layer 1 (Face planes, nose, fiery beard & hair)**: `z_depth ∈ [68 m, 152 m]`
+     - **Layer 2 (Cobalt jacket & shoulders)**: `z_depth ∈ [115 m, 205 m]`
+     - **Layer 3 (Swirling turquoise background eddies)**: `z_depth ∈ [135 m, 275 m]`
+   - Compute exact 3D anchor: `Pos_3D = P_sweet + rayDir * z_depth`.
+3. **CRITICAL LINEAR PERSPECTIVE SCALE COMPENSATION**:
+   - Scale every brushstroke's physical 3D size strictly proportionally to
+     its distance from `P_sweet`:
+     `worldScale = baseStrokeSize(layer) * (z_depth / d_ref)`.
+   - Smaller `baseStrokeSize` on Layer 0 (eyes/features) for razor-sharp
+     clarity; bolder, wider impasto slabs on Layer 2/3 for dramatic
+     sculptural presence in deep space.
+4. **3D Brushstroke Orientation**:
+   - Build a local orthonormal frame perpendicular to `rayDir` and rotate
+     the stroke's long axis by `tangentAngle(u, v)` from Node 1. Add a
+     subtle depth-tilt jitter (`±14°`) that smoothly flattens to `0°` as
+     `alignment -> 1.0`, so off-axis views look richly volumetric and
+     aligned views lock into a crisp, breathtaking painting.
+
+===========================================================================
+4. NODE 3: 100,000 SCULPTED 3D IMPASTO BRUSHSTROKES & COMPUTE COSMIC DRIFT
+===========================================================================
+- **Tactile 3D Impasto Stroke Geometry (Instanced Opaque Mesh)**:
+  - Build a compact, sculptural 3D paint-daub mesh (12–16 triangles per
+    instance): a gently arched, tapered rectangular slab with **raised
+    thick paint edges (beveled impasto side-walls)** and subtle central
+    bristle-ridge curvature—NOT a flat 2D billboard quad.
+  - Because all 100,000 strokes render in the **4x MSAA Opaque Pass** with
+    real hardware depth testing, there is ZERO alpha-sorting flicker, ZERO
+    overdraw whiteout, and silky 60 FPS performance.
+- **Wet Oil-Paint & Cosmic Starlight BRDF (WGSL Fragment Shader)**:
+  - Evaluate procedural fine bristle micro-grooves along the stroke's local
+    UV length (strictly attenuated with `fwidth` so distant strokes never
+    shimmer).
+  - Shade each 3D paint slab with rich oil-pigment diffuse + subtle wet
+    impasto **clearcoat specular rim light** (`roughness ~0.22`) driven by
+    two cosmic directional rim lights (warm golden starlight from upper-
+    right, cool cerulean nebula fill from lower-left), giving every
+    floating paint shard unmistakable physical thickness and painterly glow.
+- **Compute Cosmic Drift & Alignment Lock (`Pass 0`, `@workgroup_size(64)`)**:
+  - Compute smooth `alignment = smoothstep(cos(14°), cos(1.2°), dot(normalize(camPos - T_sweet), normalize(P_sweet - T_sweet))) * smoothstep(45.0, 2.5, abs(length(camPos - T_sweet) - length(P_sweet - T_sweet)))`.
+  - When unaligned (`alignment ~ 0`), each stroke gently orbits and breathes
+    along a slow 3D curl-noise cosmic drift (`amplitude ~ 1.5–4.5 m` scaled
+    by `z_depth` and the user's `Cosmic Drift` control), making the deep
+    space scene feel alive like a drifting galaxy.
+  - As the camera approaches `P_sweet` (`alignment -> 1.0`), the compute
+    shader smoothly damps cosmic drift to **exact `0.000`** (`curPos =
+    basePosDepth.xyz`), snapping all 100,000 strokes into razor-sharp
+    anamorphic convergence—while softly igniting the twin golden star-
+    catchlights and emerald fire inside Van Gogh's eyes!
+
+===========================================================================
+5. NODE 4: 20,000 LUMINOUS STARS, NEBULA WISPS & BACKGROUND COSMOS
+===========================================================================
+- **Deep Space Background Dome**:
+  - Subtle, ultra-dark Prussian-indigo cosmic void with faint distant
+    Milky Way dust bands and pinpoint micro-stars so the 100,000 foreground
+    impasto strokes command 100% of visual contrast.
+- **20,000 Glowing Hero Stars & Cosmic Dust (1x Translucent Pass)**:
+  - Distribute 20,000 glowing star billboards and tiny golden stardust
+    motes throughout the `30 m – 320 m` volume:
+    - ~25% are anamorphically aligned along the swirling Saint-Rémy eddies
+      and the **eyes' golden catchlights** (glowing softly with concentric
+      Van Gogh *Starry Night* dashed rings when aligned).
+    - ~75% form a sprawling, deep-field 3D galaxy halo around the portrait
+      volume, giving intense parallax rush as the user orbits through space.
+- **Optional Subtle Sightline Dust Beams (At High Alignment)**:
+  - As `alignment` crosses `0.85`, ultra-delicate golden stardust filaments
+    shimmer faintly around the portrait perimeter, amplifying the emotional
+    chill of the "gaze across 100,000 light-years" without ever obscuring
+    the face.
+
+===========================================================================
+6. NODE 5: STRICT 6-STAGE WEBGPU RENDER GRAPH (ZERO VALIDATION ERRORS)
+===========================================================================
+Maintain an `rgba16float` HDR offscreen render pipeline with 4x MSAA, soft-
+knee pre-clamped separable HDR bloom, ACES filmic tone mapping, and
+interleaved-gradient / blue-noise dithering:
+
+- **Pass 0 — Compute Simulation Pass (`@workgroup_size(64, 1, 1)`)**:
+  - Update all 100,000 3D impasto brushstrokes (applying 3D curl-noise
+    cosmic drift scaled by `(1.0 - alignment)`, optional "Shatter into
+    Galaxy" impulse, and alignment lock) and update the 20,000 glowing
+    stars' twinkle & subtle orbital shimmer. End compute pass cleanly.
+- **Pass 1 — 4x MSAA Main Opaque Pass (`rgba16float` 4x + `depth32float` 4x)**:
+  - Render (a) Deep Cosmic Void Sky Dome (`depthWriteEnabled: false`), and
+    (b) all **100,000 sculpted 3D impasto brushstrokes** via a single
+    hardware-instanced draw call (`depthWriteEnabled: true`,
+    `depthCompare: 'less'`).
+  - Resolve 4x MSAA HDR color directly into a 1x `rgba16float` texture
+    (`sceneColor1x`) via `resolveTarget`. Keep `depthMSAA4x` stored for
+    Pass 2.
+- **Pass 2 — WebGPU-Safe Depth Extraction Pass (`depthMSAA4x` -> `sceneDepth1x: r32float`)**:
+  - NEVER use `resolveTarget` on a depth attachment (unsupported in
+    WebGPU). Run a lightweight compute pass (`@workgroup_size(8, 8, 1)`)
+    reading `texture_depth_multisampled_2d` via `textureLoad` (taking the
+    closest sample across the 4 MSAA subsamples) and writing to a 1x
+    `r32float` storage texture `sceneDepth1x`.
+- **Pass 3 — 1x Translucent Stars, Concentric Halos & Gaze Ignition (`sceneColor1x`, NO `depthStencilAttachment`)**:
+  - Bind ONLY `sceneColor1x` (`loadOp: 'load'`, `storeOp: 'store'`,
+    `sampleCount: 1`). Do NOT bind a `depthStencilAttachment` (prevents 4x
+    vs 1x `sampleCount` validation mismatches).
+  - Render the 20,000 glowing stars, subtle Van Gogh concentric star halos,
+    and alignment gaze-catchlight flares using additive/premultiplied
+    blending.
+  - In the fragment shader, read `sceneDepth = textureLoad(sceneDepth1x,
+    vec2<i32>(fragCoord.xy), 0).r` and smoothly occlude stars behind solid
+    3D impasto strokes (`smoothstep` soft depth fade so glowing stars never
+    poke awkwardly through the front of the face when aligned!).
+- **Pass 4 — Compute Separable Soft-Knee HDR Bloom**:
+  - Extract HDR highlights from `sceneColor1x` with **soft-knee threshold
+    (`1.10`, knee `0.50`) and pre-bloom firefly clamp (`<= 7.0`)** so
+    glowing stars and eye catchlights get a silky, cinematic halation
+    without ever washing out the oil-paint portrait details.
+  - Run 2-pass separable horizontal + vertical Gaussian blur at half/
+    quarter resolution in compute shaders.
+- **Pass 5 — Swapchain Composite & Tone Mapping**:
+  - Fullscreen pass combining `sceneColor1x + bloom * 0.38`, subtle dark-
+    space vignette, **ACES filmic tone mapping**, explicit sRGB gamma
+    handling matching the configured canvas format (never double-gamma),
+    and interleaved-gradient dithering to eliminate deep-indigo sky
+    banding.
+
+===========================================================================
+7. NODE 6: ALIGNMENT-COUPLED PROCEDURAL WEB AUDIO ENGINE (EXACT DSP GRAPH)
+===========================================================================
+Initialize and fade in smoothly (`0 -> 1` over `1.2 s`) on first user
+interaction or Audio toggle (100% browser autoplay compliant). Route all
+buses through a master `DynamicsCompressorNode` (threshold `-10 dB`, ratio
+`6:1`) and master gain (`peak <= 0.80`, `RMS ~0.07–0.14`) with zero
+clipping, clicks, or feedback howling:
+
+1. **Procedural Vast Space Convolution Reverb (`ConvolverNode`)**:
+   - Synthesize a 4.0-second stereo ethereal space impulse response at load
+     time (smoothly decaying filtered noise with gentle shimmer tail).
+2. **Bus A — Deep Cosmic Chaos & Radio-Wind Bed (Dominant when `alignment ~ 0`)**:
+   - Filtered pink/brown noise swept slowly by dual LFOs + subtle detuned
+     cluster of distant dissonant sine overtones (`C#2, G2, D#3`) evoking
+     vast, lonely, unaligned deep space. Fades smoothly downward as
+     `alignment -> 1.0`.
+3. **Bus B — The Alignment Resonance Chord (Blooms dramatically as `alignment -> 1.0`)**:
+   - A deeply moving, warm **bowed cello + glass-harp harmonic chord** in
+     D-minor / A-major bittersweet suspension (`D2, A2, F3, A3, C#4, E4`)
+     built from low-passed sawtooth/triangle pairs with slow organic
+     vibrato (`5.2 Hz`, `±4 cents`) and shimmering sine harmonics.
+   - As the user drags closer to `P_sweet`, filter cutoff opens smoothly
+     from `180 Hz -> 3,200 Hz` and dissonant detuning pulls seamlessly into
+     pure harmonic lock—giving an unmistakable, spine-tingling auditory
+     "click" the exact moment Van Gogh's eyes lock onto the viewer!
+4. **Bus C — Star-Shard Crystalline Chimes (Triggered on Orbit / Shatter)**:
+   - Sparse, delicate high-register pentatonic glass-bell pings triggered
+     gently when orbiting briskly through dense clusters of floating paint
+     strokes or clicking "Shatter into Galaxy".
+
+===========================================================================
+8. NODE 7: EDITORIAL UI, MAGNETIC ALIGNMENT COMPASS & 8 CAMERA PRESETS
+===========================================================================
+- **Minimalist Editorial HUD (Zero Neon-Green Hacker UI)**:
+  - Refined serif title top-left (*The Parallax Self-Portrait*) with a
+    subtle, poetic subtitle (*Orbit to align 100,000 light-years of
+    starlight · Press Space to Lock the Gaze*).
+  - **Minimalist Alignment Resonance Compass (Bottom-Center)**: a sleek,
+    ultra-thin circular brass/ivory astronomical ring indicator showing
+    live angular distance to the Golden Coordinate (`0% – 100% Aligned`).
+    As alignment approaches `100%`, the two hairlines smoothly merge into
+    a single softly glowing golden ring.
+- **Default Opening Shot (Immediate Wonder + Instant Discovery)**:
+  - Open at `(-68.0, 22.0, 96.0)` looking at `(0, 0, 0)` (~`38°` off-axis
+    from `P_sweet`): the viewer immediately beholds a breathtaking,
+    swirling 3D nebula of 100,000 sculptural cobalt, turquoise, and copper-
+    gold oil-paint shards suspended in deep space—with just enough haunting
+    order to invite a drag, OR one tap of `Space` / the Alignment slider
+    to witness the entire galaxy snap into Van Gogh's burning gaze!
+- **Effortless Orbit + Gentle Magnetic Sweet-Spot Assist**:
+  - Left-drag to orbit freely around `(0, 0, 0)`, wheel/pinch to zoom
+    (`dist ∈ [22 m, 240 m]`), Right-drag or Shift+drag to pan slightly,
+    double-click to snap smoothly to the exact Golden Gaze (`P_sweet`).
+  - **Tactile Magnetic Assist**: when the user manually orbits within
+    `9°` of `P_sweet` and slows their drag, apply a subtle, silky magnetic
+    gravity pull toward exact alignment (can be broken out of effortlessly
+    with any deliberate drag, so it feels magical rather than sticky).
+- **Master "Alignment / Cosmic Drift" Slider (`0% – 100%`)**:
+  - Smoothly pilots the camera along a dramatic curved orbital arc from
+    deep 90° chaotic side-profile (`0%`) straight into exact `P_sweet`
+    anamorphic lock (`100%`), allowing effortless one-finger / one-drag
+    demonstration of the entire optical magic trick!
+- **Interactive Buttons & Keyboard Shortcuts**:
+  - **Lock the Gaze (`Space`)**: cinematic 2.8-second eased orbital sweep
+    from any camera angle directly into exact `P_sweet` alignment.
+  - **Shatter into Galaxy (`E`)**: smoothly orbits out 55° while injecting
+    a gentle radial cosmic drift wave that dissolves the portrait back into
+    a sprawling nebula.
+  - Audio On/Off (`M`), Toggle Magnetic Assist (`G`), Auto-Orbit Reveal
+    (`R` — slowly orbits through chaos, pauses gracefully for 4 seconds at
+    the exact Gaze Alignment, then drifts back into space), Quality
+    `Low / Medium / High / Ultra` (`Q`), Fullscreen (`F`), Hide UI (`H`).
+- **Eight Smoothly Interpolated Camera Presets (`1`–`8`)**:
+  1. `Cosmic Chaos (Default)`: `(-68.0, 22.0, 96.0) -> (0, 0, 0)` (38° off-axis)
+  2. `The Golden Gaze (100% Lock)`: `(0.0, 0.0, 120.0) -> (0, 0, 0)` (Exact `P_sweet`)
+  3. `Near-Miss Illusion (12° Off)`: `(24.5, 5.0, 117.4) -> (0, 0, 0)` (Eerie almost-formed face)
+  4. `90° Pure Galaxy Profile`: `(135.0, 0.0, 0.0) -> (0, 0, 0)` (Reveals the massive 240 m depth spread!)
+  5. `Inside the Starry Nebula`: `(12.0, -8.0, 48.0) -> (0, 2.0, -60.0)` (Flying directly between floating paint shards)
+  6. `Overhead Depth Stratification`: `(0.0, 145.0, 18.0) -> (0, 0, 0)` (Top-down cone of rays)
+  7. `Emerald Eye Macro Drift`: `(-18.0, 9.0, 62.0) -> (-4.0, 6.0, 45.0)` (Close-up of sculpted 3D impasto slabs)
+  8. `Reverse Cosmos (Backside)`: `(0.0, 0.0, -165.0) -> (0, 0, 0)` (Mirrored, inside-out perspective from behind)
+- **Adaptive Performance & Loading Screen**:
+  - Display a clean dark-indigo loading overlay reporting real-time init
+    stages (synthesizing 1889 Self-Portrait flow map, ray-projecting
+    100,000 stratified 3D brushstrokes, compiling WGSL pipelines).
+  - Auto-step quality tier if rolling FPS drops below `35 fps` for 3 s.
+
+===========================================================================
+9. MANDATORY FINAL QA & SELF-AUDIT CHECKLIST
+===========================================================================
+Before finishing and delivering the file, run and visually verify it in a
+real WebGPU-enabled browser:
+1. **Zero Console / Validation Errors**: Confirm 0 WGSL compilation errors,
+   0 WebGPU validation warnings (no MSAA `sampleCount` mismatch, no depth
+   `resolveTarget` misuse, no uniform/storage alignment mismatches).
+2. **Portrait Legibility Audit at Preset `2` (`P_sweet`, 100% Lock)**:
+   Inspect the aligned frame carefully! Van Gogh's 1889 Saint-Rémy
+   *Self-Portrait* MUST be immediately, unmistakably recognizable—clear
+   piercing eyes with catchlights (ZERO background strokes occluding the
+   eyes!), distinct fiery copper beard, gaunt cheekbones, cobalt jacket,
+   and iconic swirling turquoise background. If it looks vague or muddy,
+   refine the Node 1 procedural portrait contrast, stroke scale, and Layer
+   0 sampling density until it is breathtaking.
+3. **Depth-Shatter Audit at Presets `1`, `4`, and `6`**: Confirm that
+   rotating 35°–90° away completely shatters the portrait into a rich,
+   deeply three-dimensional galaxy of sculptural beveled 3D oil-paint
+   slabs and twinkling stars—NOT a flat card or thin pancake!
+4. **Bloom & Audio Check**: Verify soft-knee bloom enhances stars and eye
+   catchlights without washing out facial detail, and confirm the Web
+   Audio smoothly morphs from lonely cosmic wind in chaos into a spine-
+   tingling resonant chord upon alignment with zero clipping.
+
+Deliver the complete, ready-to-run single `.html` file.

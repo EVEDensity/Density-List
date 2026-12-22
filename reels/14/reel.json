@@ -1,0 +1,95 @@
+{
+  "published": true,
+  "title": {
+    "zh": "视差自画像",
+    "en": "The Parallax Self-Portrait"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "星云",
+        "en": "Spiral arms"
+      },
+      "text": {
+        "zh": "蓝色和金色的油画笔触在深空中盘旋，像两条相互缠绕的旋臂。",
+        "en": "Blue and gold brushstrokes curl around one another like the arms of a galaxy."
+      }
+    },
+    {
+      "t": 2,
+      "slug": {
+        "zh": "视差",
+        "en": "Parallax"
+      },
+      "text": {
+        "zh": "镜头绕向正面。远近不同的笔触彼此错开，金色旋臂渐渐显出脸的轮廓。",
+        "en": "As the camera arcs toward the front, strokes at different depths slide past each other. A face emerges from the gold."
+      }
+    },
+    {
+      "t": 7,
+      "slug": {
+        "zh": "凝视",
+        "en": "The gaze"
+      },
+      "text": {
+        "zh": "视线对齐，散落的橙色笔触连成红发与胡须，身后的星云成了蓝色的油彩。",
+        "en": "The strokes align. Orange flecks become hair and beard, and the spiral behind the sitter becomes a field of blue paint."
+      }
+    },
+    {
+      "t": 11,
+      "slug": {
+        "zh": "碎裂",
+        "en": "Shatter"
+      },
+      "text": {
+        "zh": "镜头偏离对齐点，面孔散开，笔触向四周飞出。",
+        "en": "The camera leaves the alignment point. The portrait breaks apart as the strokes fly outward."
+      }
+    },
+    {
+      "t": 16,
+      "slug": {
+        "zh": "回旋",
+        "en": "Return orbit"
+      },
+      "text": {
+        "zh": "从星系另一侧转回，蓝色笔触重新勾出肩膀和衣领。",
+        "en": "Swinging back from the far side of the spiral, the camera brings the blue coat and collar into focus."
+      }
+    },
+    {
+      "t": 21,
+      "slug": {
+        "zh": "再次相遇",
+        "en": "Eye to eye"
+      },
+      "text": {
+        "zh": "镜头停在正面，梵高的目光再次穿过星河。",
+        "en": "The camera comes to rest in front of the portrait. Van Gogh looks out through the stars again."
+      }
+    }
+  ]
+}
