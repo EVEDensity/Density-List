@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "title": {
+    "zh": "在液态颜料星海里划桨",
+    "en": "Rowing Through Liquid Starlight"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "随船",
+        "en": "Alongside"
+      },
+      "text": {
+        "zh": "小船划过蓝色油彩，船头的一盏灯照亮木板。",
+        "en": "A small boat cuts through blue oil paint. A lantern lights the planks at the bow."
+      }
+    },
+    {
+      "t": 6,
+      "slug": {
+        "zh": "靠近",
+        "en": "Closing in"
+      },
+      "text": {
+        "zh": "镜头贴近船舷，两支桨交替着明暗，桨尖带起金线。",
+        "en": "The camera draws alongside the hull. The blades catch the light and trail threads of gold."
+      }
+    },
+    {
+      "t": 9.2,
+      "slug": {
+        "zh": "灯火",
+        "en": "Lantern"
+      },
+      "text": {
+        "zh": "灯笼在船头轻晃，暖光随船身起伏。",
+        "en": "The lantern swings at the bow as the hull rises and falls."
+      }
+    },
+    {
+      "t": 12.6,
+      "slug": {
+        "zh": "升空",
+        "en": "Ascent"
+      },
+      "text": {
+        "zh": "视角升高，船尾拖出的两道波纹渐渐展开。",
+        "en": "As the camera climbs, two ripples spread out behind the stern."
+      }
+    },
+    {
+      "t": 17.7,
+      "slug": {
+        "zh": "俯瞰",
+        "en": "Overhead"
+      },
+      "text": {
+        "zh": "从上方看，金色颜料被船桨卷进深蓝的旋涡。",
+        "en": "Seen from above, the oars fold gold pigment into deep blue eddies."
+      }
+    },
+    {
+      "t": 22.9,
+      "slug": {
+        "zh": "回落",
+        "en": "Descent"
+      },
+      "text": {
+        "zh": "镜头重新落向水面，桨声靠近。",
+        "en": "The camera drops back toward the surface and the strokes sound closer."
+      }
+    },
+    {
+      "t": 25.7,
+      "slug": {
+        "zh": "远航",
+        "en": "Drifting away"
+      },
+      "text": {
+        "zh": "视野拉开，灯火缩成星海里的一点暖色。",
+        "en": "The view widens until the lantern is a single warm point in a sea of stars."
+      }
+    }
+  ]
+}

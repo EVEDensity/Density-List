@@ -1,0 +1,439 @@
+PROMPT
+
+Build an interactive real-time 3D scene as ONE self-contained HTML file: a
+surreal, hypnotic Van Gogh-inspired cosmic dreamscape—"Rowing Through
+Liquid Starlight" (在液态颜料星海里划桨). Inspired by Vincent van Gogh's
+*Starry Night Over the Rhône* and *The Starry Night* pushed into tactile,
+physically simulated 3D surrealism, a lone weathered dark wooden rowboat
+carrying a warm glowing brass oil lantern floats upon an endless, viscous
+3D sea of wet cobalt, Prussian blue, ultramarine, and molten-gold oil
+paint. Beneath the thick glossy paint glaze, luminous constellations,
+nebula filaments, and slowly rotating spiral galaxies drift in deep
+parallax. Moving or dragging across the sea physically stirs the viscous
+oil paint like a palette knife or oar—carving sculptural 3D impasto ridges
+with wet clearcoat specular sheen, parting the dark top glaze to swirl
+submerged starlight up to the surface, and launching tens of thousands of
+glowing, tactile 3D impasto brushstrokes spiraling upward into a starry
+painterly night sky.
+
+===========================================================================
+0. HARD CONSTRAINTS & ARTISTIC COLOR BIBLE
+===========================================================================
+- **Single Self-Contained File**: ONE `.html` file containing all inline
+  CSS, JavaScript, and WGSL compute/render shaders. ZERO external
+  libraries (no Three.js, no gl-matrix CDN, no external fonts, no images,
+  no `.glb` models, no audio files, zero network requests). Must run 100%
+  offline simply by double-clicking the file.
+- **Raw WebGPU (`navigator.gpu`) + Inline WGSL**: Implement your own clean,
+  compact `vec3`/`mat4` math utilities, camera controller, procedural mesh
+  builders, procedural noise/FBM/curl-noise functions, fluid solver, and
+  render graph directly in JavaScript and WGSL.
+- **Raw Web Audio API**: Synthesize 100% of the soundscape procedurally in
+  code with zero external audio assets.
+- **Cross-Browser & Resilience**: Must run cleanly in current WebGPU-
+  enabled Chrome, Edge, Firefox, and Safari on desktop and mobile. Handle
+  `device.lost` gracefully with an informative banner, and display a clean,
+  helpful fallback screen if `navigator.gpu` or an adapter is unavailable.
+- **Curated Van Gogh Linear-Space Color Palette** (avoid garish digital
+  neon; maintain rich oil-pigment depth):
+  - Abyssal Prussian Blue (base sea troughs): `rgb(0.012, 0.028, 0.075)`
+  - Deep Ultramarine / Cobalt (mid paint glaze): `rgb(0.035, 0.095, 0.260)`
+  - Viridian / Cerulean Turquoise (eddy highlights): `rgb(0.060, 0.340, 0.420)`
+  - Molten Cadmium Gold (stirred starlight & lantern): `rgb(1.00, 0.68, 0.16)`
+  - Pale Naples Yellow / Ivory (star cores & bright ridge crests): `rgb(1.00, 0.91, 0.65)`
+  - Weathered Burnt Umber Timber (rowboat hull): `rgb(0.065, 0.038, 0.022)`
+  - Aged Antique Brass (lantern frame & oarlocks): `rgb(0.72, 0.52, 0.22)`
+
+===========================================================================
+1. MEMORY LAYOUT, UNIFORMS & GPU RESOURCE ARCHITECTURE
+===========================================================================
+Ensure strict 16-byte alignment on all WGSL uniform and storage structs
+(never trigger WebGPU `minBindingSize` or stride validation errors):
+- **`FrameUniforms` (256-byte aligned uniform buffer, updated once/frame)**:
+  - `viewProj: mat4x4<f32>`, `invViewProj: mat4x4<f32>`,
+    `reflViewProj: mat4x4<f32>`, `lightViewProj: mat4x4<f32>`
+  - `cameraPos: vec4<f32>` (`xyz` = pos, `w` = time in seconds)
+  - `lanternPos: vec4<f32>` (`xyz` = dynamic world lantern pos, `w` = flicker intensity)
+  - `cursorData: vec4<f32>` (`xy` = world XZ hit on `y = 0`, `zw` = world XZ velocity)
+  - `simParams: vec4<f32>` (`x` = dt clamped to `<= 0.033`, `y` = slider `0..1`, `z` = cursorActive `0/1`, `w` = pulseTrigger `0..1`)
+  - `viewport: vec4<f32>` (`xy` = canvas width/height, `zw` = fluid grid width/height)
+- **Fluid Ping-Pong Textures (`rgba16float`, `TEXTURE_BINDING | STORAGE_BINDING | COPY_DST`)**:
+  - Default resolution `256x256` (Low `192x192`, Medium `256x256`, High `384x384`, Ultra `512x512`).
+  - `velA / velB` (`rg` = velocity `(vx, vz)`, `b` = scalar curl/vorticity, `a` = spare/wake mask)
+  - `divTex` (`r` = velocity divergence)
+  - `pressA / pressB` (`r` = pressure scalar)
+  - `dyeA / dyeB` (`rgb` = stirred luminous pigment color, `a` = **Impasto Thickness Height `H`**, initialized to `0.15` resting glaze with gentle pre-seeded swirls at load time so Frame 0 already looks sculptural and alive).
+- **Unified Brushstroke Particle Storage Buffer (64 bytes per instance)**:
+  - `struct Stroke { posLife: vec4<f32>, velMaxLife: vec4<f32>, colorScale: vec4<f32>, axisPhase: vec4<f32> };`
+  - Count scales with quality tier: Low `10,000`, Medium `18,000`, High `24,000`, Ultra `32,000`.
+
+===========================================================================
+2. NODE 1: EULERIAN FLUID & IMPASTO COMPUTE SOLVER (EXACT 6 SUB-PASSES)
+===========================================================================
+Map the fluid simulation grid onto a world-space square `[-45.0 m, +45.0 m]`
+in X and Z centered at `(0, 0)` (UV `(0.5, 0.5)` = world `(0, 0)`). Dispatch
+the following 6 compute passes (`@workgroup_size(8, 8, 1)`) sequentially at
+the start of Pass 0 every frame:
+
+1. **Sub-pass 1A — Force Splat, Boat Wake & Ambient Van Gogh Eddies**:
+   - **Cursor/Oar Stirring**: When `cursorActive > 0.5` (or during gentle
+     passive hover at 25% strength), compute distance `d` from texel world
+     position to `cursorData.xy`. Apply a smooth Gaussian splat
+     `w = exp(-d*d / (2.0 * radius*radius))` (`radius ~ 1.8–3.2 m` scaling
+     with stir speed):
+     - Add directional velocity `vel += cursorVel * w * strength`.
+     - Inject luminous pigment cycling organically between Molten Cadmium
+       Gold, Pale Naples Yellow, and Cerulean Turquoise based on stir angle
+       and time, blended into `dye.rgb`.
+     - Sculpt **impasto ridge thickness**: push `H` slightly down along the
+       exact center of the oar/knife furrow while raising thick paint walls
+       on both sides of the stroke (classic palette-knife ridge profile:
+       `ridge = (1.0 - 2.0 * dNorm^2) * exp(-dNorm^2)` inverted/offset so
+       paint piles up along stroke flanks!).
+   - **Golden Eddy Pulse (`Space` button)**: When `pulseTrigger > 0.0`,
+     inject a sweeping tangential ring vortex around the boat (`r ~ 4–14 m`)
+     that launches a dramatic circular wave of golden starlight.
+   - **Continuous Ambient Swirls**: Inject 3–4 slow-drifting low-amplitude
+     rotational eddies scaled by the `Viscosity & Starlight` slider so the
+     sea always breathes with painterly motion even hands-off.
+   - **Boat Hull Micro-Wake**: Gently push fluid outward along the perimeter
+     of the `4.2 m x 1.55 m` boat footprint so paint visibly parts around
+     the hull.
+   - **NaN & Stability Guard**: Explicitly sanitize every velocity/dye write
+     (`vel = clamp(select(vec2(0.0), vel, vel == vel), vec2(-12.0), vec2(12.0))`,
+     `H = clamp(select(0.15, H, H == H), 0.0, 1.6)`).
+2. **Sub-pass 1B — Curl & Vorticity Confinement**:
+   - Compute central-difference curl `c = 0.5 * ((vR.y - vL.y) - (vT.x - vB.x))`.
+   - Store `c` in `vel.z` for fragment shader glaze-thinning.
+   - Compute gradient of `|curl|`, normalize with `+ 1e-5` epsilon guard,
+     and apply confinement force `N x curl * vorticityStrength * dt`
+     (`vorticityStrength` scales smoothly from `1.2` at 0% slider to `6.5`
+     at 100% slider, creating signature curling Van Gogh spirals).
+3. **Sub-pass 1C — Divergence**:
+   - `div = 0.5 * ((vR.x - vL.x) + (vT.y - vB.y))`. Zero out velocity flux
+     crossing the outer grid boundary (Neumann wall / smooth damping near
+     outer 4 texels to avoid edge artifacts).
+4. **Sub-pass 1D — Jacobi Pressure Projection (18–20 Ping-Pong Iterations)**:
+   - Solve `p_new = 0.25 * (pL + pR + pB + pT - div)` alternating
+     `pressA <-> pressB`.
+5. **Sub-pass 1E — Gradient Subtraction & High-Viscosity Paint Damping**:
+   - Subtract pressure gradient `vel -= 0.5 * vec2(pR - pL, pT - pB)`.
+   - Multiply `vel` by thick oil-paint viscous damping
+     `pow(mix(0.45, 0.88, slider), dt)` (clamped per-frame multiplier) so
+     swirls feel syrupy, weighty, and sculptural rather than watery.
+6. **Sub-pass 1F — Semi-Lagrangian Advection (Velocity & Pigment/Height)**:
+   - Trace backward `prevUV = uv - vel * dt / domainSize`, perform manual
+     bilinear interpolation (since storage textures use `textureLoad`), and
+     advect both `vel` and `dye`.
+   - Gently relax `dye.rgb` back toward dark Prussian/Cobalt base glaze and
+     `dye.a` (`H`) back toward `0.15` over ~8–14 seconds so stirred impasto
+     sculptures hold their ridges visibly before slowly settling.
+
+===========================================================================
+3. NODE 2: SEAMLESS TWO-ZONE PAINT SEA, IMPASTO BRDF & SUBMERGED COSMOS
+===========================================================================
+- **Two-Zone Stitched Sea Mesh (Zero Horizon Seam, Zero T-Junctions)**:
+  - **Inner Interactive Zone (`[-45 m, +45 m]`)**: high-resolution
+    `256x256` subdivided grid mesh. In the vertex shader, sample `dye.a`
+    (`H`) and displace `worldPos.y = (H - 0.15) * 0.52 * edgeFade`, where
+    `edgeFade = 1.0 - smoothstep(37.0, 44.5, max(abs(x), abs(z)))` so the
+    perimeter sits flush at `y = 0.0`.
+  - **Outer Infinite Horizon Skirt (`45 m` -> `1400 m`)**: stitched outer
+    quad strips radiating outward from the inner square border to `1400 m`
+    at `y = 0.0`, shaded with procedural large-scale swirling Van Gogh
+    currents and seamlessly blended into deep indigo-gold horizon mist
+    (`exp(-dist * fogDensity)`) so NO geometric edge is ever visible.
+- **Tactile Wet Oil-Paint Normals & Bristle Micro-Grooves (Fragment Shader)**:
+  - Sample `dye.a` at 4 neighboring texels to reconstruct the macro impasto
+    slope normal `N_impasto = normalize(vec3(-dHdx * reliefScale, 1.0, -dHdz * reliefScale))`.
+  - Synthesize **flow-aligned paintbrush bristle grooves**: evaluate a high-
+    frequency ridged directional noise stretched along the local fluid flow
+    tangent `normalize(vel + ambientFlow)` and perturb `N_impasto` with it.
+    Attenuate bristle normal amplitude by `smoothstep(0.0, 1.0, 1.0 / (1.0 + length(fwidth(uv)) * 180.0))`
+    so distant oil strokes remain silky smooth with ZERO aliasing shimmer.
+- **Multi-Layer Submerged Parallax Cosmos**:
+  - Beneath the glossy paint glaze, compute refracted view-ray offset into
+    two virtual abyssal planes (`depth1 = 3.5 m`, `depth2 = 11.0 m`):
+    `parallaxUV = worldPos.xz * freq - (V.xz / max(V.y, 0.22)) * depth + N_impasto.xz * 0.35`.
+  - **Shallow Abyss Layer (`depth1`)**: drifting golden constellation lines,
+    crisp sparkling star clusters, and soft cerulean nebula wisps gently
+    warped by local fluid velocity.
+  - **Deep Abyss Layer (`depth2`)**: 2–3 slowly rotating procedural
+    logarithmic spiral galaxies (golden core + cobalt/cyan spiral arms)
+    drifting gracefully beneath the boat.
+  - **Glaze-Thinning Reveal Mask**: compute `reveal = clamp(abs(curl) * 0.55 + length(vel) * 0.18 + smoothstep(0.28, 0.95, H) * 0.65 + slider * 0.25, 0.08, 1.0)`.
+    In undisturbed deep paint (`reveal ~ 0.1`), the cosmos glows dimly and
+    mysteriously beneath dark Prussian blue glaze; wherever the user stirs
+    or ridges rise, the glaze thins and erupts with submerged golden
+    galaxies and luminous paint edges.
+- **Wet Oil-Paint Clearcoat BRDF**:
+  - Combine deep oil-pigment diffuse/subsurface scattering + Pass 2 planar
+    sky/lantern reflection (UVs perturbed by `N_impasto.xz * 0.045`,
+    clamped strictly to `[0.002, 0.998]`, attenuated near screen edges and
+    scaled by Fresnel Schlick `F0 = 0.045`) + crisp wet **GGX clearcoat
+    specular** (`roughness = mix(0.32, 0.11, smoothstep(0.18, 0.75, H))`)
+    catching the flickering amber bow lantern, overhead moon/starlight, and
+    bright impasto ridge rim highlights.
+
+===========================================================================
+4. NODE 3: PROCEDURAL ROWBOAT, BOW LANTERN & ZERO-READBACK GPU BUOYANCY
+===========================================================================
+- **Hero Procedural Dark Wooden Rowboat (`4.2 m` long, `1.55 m` beam)**:
+  - Construct cleanly in JS procedural geometry builders with proper smooth/
+    hard normals and UVs:
+    - **Clinker / Lapstrake Hull**: lofted tapered wooden hull with subtle
+      plank ridges, curved stem & stern posts, recessed interior floor
+      planks, 7 curved interior ribs, gunwale trim rails, and 2 solid wood
+      bench thwarts.
+    - **Oars & Brass Oarlocks**: two turned wooden oars with flat paddle
+      blades resting naturally in brass oarlocks on port and starboard,
+      gently rocking with a subtle phase offset relative to the hull.
+    - **Wrought-Iron Bow Post & Hanging Brass Oil Lantern**: graceful
+      curved iron hook rising at the bow (`+1.35 m` above waterline)
+      suspending a detailed hexagonal antique brass lantern with beveled
+      glass panes, top chimney cap, and a warm glowing, softly flickering
+      candle/oil flame core inside.
+- **Procedural Wood & Aged Brass PBR Materials**:
+  - Timber hull: procedural stretched wood-grain FBM albedo + bump normal,
+    darker glossy **wet waterline band** along the lower 0.22 m of the hull
+    stained faintly with luminous cobalt/gold paint splashes.
+  - Brass lantern: metallic `0.90`, roughness `0.22–0.42`, subtle dark
+    patina in frame crevices, warm internal amber emissive glow on the
+    glass panes.
+- **Zero-Readback GPU Buoyancy (100% in Vertex Shader, ZERO `mapAsync`)**:
+  - Pass `dyeA` (`H` in `.a`) into the rowboat's vertex shader. Sample `H`
+    at 4 hull anchor points (`bow (0, +1.8)`, `stern (0, -1.8)`,
+    `port (-0.65, 0)`, `starboard (+0.65, 0)`):
+    - `heave = 0.25 * (hBow + hStern + hPort + hStarboard) * 0.45 - 0.08`
+    - `pitch = atan2((hBow - hStern) * 0.45, 3.6)` (clamped to `±0.22 rad`)
+    - `roll  = atan2((hStarboard - hPort) * 0.45, 1.3)` (clamped to `±0.25 rad`)
+  - Construct the exact `pitch * roll` rotation matrix + `heave` Y offset
+    in WGSL and transform both vertex positions and normals (plus apply a
+    gentle secondary pendulum swing to the hanging lantern mesh!). Also
+    compute the approximate world lantern position on CPU/uniforms (or a
+    matching gentle wave formula) for accurate dynamic point lighting.
+
+===========================================================================
+5. NODE 4: 24,000 ASCENDING 3D BRUSHSTROKES & VAN GOGH COSMIC SKY DOME
+===========================================================================
+- **Tactile 3D Impasto Brushstroke Ribbons (NOT Flat Square Sprites)**:
+  - Build a compact procedural 3D brushstroke ribbon mesh (6 segments along
+    length, 3 vertices across width forming a subtly convex, beveled paint-
+    ridge cross-section with tapered rounded ends and sculpted side
+    normals). Each stroke is ~`0.25–0.75 m` long and catches warm lantern
+    light and starlight along its thick beveled edges.
+  - **Compute Particle Update (`@workgroup_size(64, 1, 1)`)**:
+    - Advect live strokes upward (`vy ~ 0.6–2.4 m/s`) through a 3D curl-
+      noise cosmic wind field + gentle helical swirl around the boat.
+    - Orient each stroke smoothly along `normalize(vel)` so the ribbon
+      flows like a painted brushstroke in mid-air.
+    - **Fluid-Coupled Respawn (Zero CPU Readback)**: When `life <= 0`,
+      hash `instanceIdx + frameCount` to pick a candidate fluid UV (50%
+      biased within `6 m` of active cursor stir coordinates when stirring,
+      50% across the `[-32 m, +32 m]` active sea). Sample `dye` and `vel`
+      at that UV: if `abs(curl) + H > spawnThreshold` (or on forced random
+      fallback so the sky always has graceful rising strokes), spawn right
+      at the displaced paint crest `(x, (H - 0.15)*0.52, z)`, inherit the
+      stirred Molten Gold / Turquoise / Naples Yellow pigment, and lift off
+      smoothly (`scale` eases in over `0.35 s` and fades gracefully near
+      `maxLife`).
+- **Van Gogh Cosmic Sky Dome (Procedural WGSL Fragment Shader)**:
+  - Deep Prussian-blue zenith transitioning to glowing cobalt-indigo and a
+    subtle warm golden *Rhône* horizon glow.
+  - Layered domain-warped FBM **swirling painterly nebula ribbons** that
+    drift slowly across the upper vault, textured with subtle directional
+    oil-stroke hatching (`fwidth`-antialiased).
+  - **12–15 Iconic Hero Stars & Crescent/Full Cosmic Moon**: glowing
+    Naples-yellow cores encircled by multi-ringed concentric dashed
+    painterly halos (*The Starry Night* style) plus hundreds of twinkling
+    fine background stars.
+
+===========================================================================
+6. NODE 5: STRICT 7-STAGE WEBGPU RENDER GRAPH (ZERO VALIDATION ERRORS)
+===========================================================================
+Use an `rgba16float` HDR offscreen pipeline with 4x MSAA, pre-clamped
+soft-knee HDR bloom, ACES filmic tone mapping, and interleaved-gradient /
+blue-noise dithering:
+
+- **Pass 0 — Compute Simulation Pass**:
+  - Dispatch Sub-passes `1A -> 1F` (Navier-Stokes fluid & impasto solver)
+    and the 3D ascending brushstroke particle compute shader. End compute
+    pass cleanly before any render pass begins.
+- **Pass 1 — Shadow Map Pass (`depth32float`, 1x, `1024x1024`)**:
+  - Render the rowboat and lantern frame from a soft directional cosmic
+    moonlight camera into a `depth32float` shadow map (sampled with 3x3 PCF
+    in Pass 3).
+- **Pass 2 — Planar Sky & Boat Reflection Pass (`rgba16float`, 1x, half-res + `depth24plus`, 1x)**:
+  - Mirror the camera across `y = 0` (`pos.y = -pos.y`, `target.y = -target.y`).
+  - Render the starry sky dome, concentric halo stars, and the rowboat +
+    glowing bow lantern into the 1x half-res reflection texture.
+  - Clip geometry below the paint plane universally in WGSL with
+    `if (worldPos.y < -0.05) { discard; }` (NEVER rely on optional
+    `clip_distances`), and flip `frontFace` (`'cw'` instead of `'ccw'`, or
+    `cullMode: 'none'`) so reflections never render inside-out.
+- **Pass 3 — 4x MSAA Main Render Pass (`rgba16float` 4x + `depth32float` 4x)**:
+  - Render: (a) Van Gogh Cosmic Sky Dome, (b) GPU-buoyant Rowboat & Brass
+    Lantern (sampling Pass 1 shadows), (c) Two-Zone Viscous Oil-Paint Sea
+    (sampling `dyeA`, `velA`, Pass 1 shadows, and Pass 2 planar reflections
+    with UV clamping `[0.002, 0.998]`).
+  - Resolve 4x MSAA HDR color directly into a 1x `rgba16float` texture
+    (`sceneColor1x`) via `resolveTarget`. Keep `depthMSAA4x` stored for
+    Pass 4.
+- **Pass 4 — WebGPU-Safe Depth Extraction Pass (`depthMSAA4x` -> `sceneDepth1x: r32float`)**:
+  - NEVER use `resolveTarget` on a depth attachment (invalid in WebGPU).
+  - Run a lightweight compute pass (`@workgroup_size(8, 8, 1)`) reading
+    `texture_depth_multisampled_2d` via `textureLoad(depthMSAA, coord, 0)`
+    (or `min` across 4 samples for clean silhouette occlusion) and writing
+    to a 1x `r32float` storage texture `sceneDepth1x`.
+- **Pass 5 — 1x Translucent 3D Brushstrokes, Lantern Glow & Sea Mist (`sceneColor1x`, NO `depthStencilAttachment`)**:
+  - Bind ONLY `sceneColor1x` (`loadOp: 'load'`, `storeOp: 'store'`,
+    `sampleCount: 1`). Do NOT bind a `depthStencilAttachment` (prevents 4x
+    vs 1x `sampleCount` validation mismatches).
+  - Render all 24,000 ascending 3D brushstrokes, the soft volumetric amber
+    halo around the bow lantern, and subtle drifting starlight sea-mist
+    wisps.
+  - In each fragment shader, read `sceneDepth = textureLoad(sceneDepth1x, vec2<i32>(fragCoord.xy), 0).r`,
+    discard if `fragCoord.z >= sceneDepth`, and apply smooth soft-particle
+    depth fade `smoothstep(0.0, 0.004, sceneDepth - fragCoord.z)` so
+    strokes and mist emerge organically from the paint surface with zero
+    hard intersection lines.
+- **Pass 6 — Compute Bloom & Swapchain Composite**:
+  - Run a **soft-knee pre-clamped separable HDR bloom** in compute shaders
+    on `sceneColor1x` (threshold `1.15`, soft knee `0.55`, pre-clamp max
+    luminance `<= 8.0` to prevent firefly explosions, 2-pass separable H+V
+    Gaussian blur at half/quarter resolution).
+  - Final fullscreen composite pass to canvas swapchain: add controlled
+    bloom (`intensity ~ 0.42`), apply subtle warm vignette, **ACES filmic
+    tone mapping**, gamma encoding (if swapchain is non-sRGB, or linear if
+    `bgra8unorm-srgb` — handle swapchain format explicitly so colors are
+    never double-gamma washed out!), and interleaved-gradient dithering to
+    eliminate dark-blue sky banding.
+
+===========================================================================
+7. NODE 6: PROCEDURAL WEB AUDIO ENGINE (EXACT DSP GRAPH)
+===========================================================================
+Initialize and smoothly fade in (`0 -> 1` over `1.2 s`) on the first user
+gesture or Audio toggle click (100% browser autoplay compliant). Route all
+buses through a master `DynamicsCompressorNode` (threshold `-10 dB`, ratio
+`6:1`, attack `0.005 s`, release `0.15 s`) and master gain (`peak <= 0.80`,
+`RMS ~0.07–0.14`) to guarantee zero clipping, clicks, or feedback howling:
+
+1. **Procedural Night-Sea Convolution Reverb (`ConvolverNode`)**:
+   - Generate a 3.2-second stereo impulse response buffer at load time
+     (exponentially decaying stereo white noise passed through a soft
+     low-pass rolloff so tails sound like a vast open starry sea).
+2. **Bus A — Viscous Oil-Paint Stirring & Subtle Oar Creak**:
+   - Looping 4-second procedural pink-noise buffer -> two parallel resonant
+     `BiquadFilterNode`s (`lowpass 220–950 Hz`, `Q = 2.4`; `bandpass 450–1200 Hz`,
+     `Q = 1.6`).
+   - Modulate filter cutoff and bus gain smoothly (`setTargetAtTime`,
+     `tau = 0.06 s`) by real-time cursor stir velocity and active eddy
+     energy—creating an unmistakable thick, velvety, tactile oil-paint
+     swirl sound under the user's fingers.
+3. **Bus B — Starlight Celesta / Harp Chimes**:
+   - Polyphonic voice pool (max 6 concurrent voices) tuned to a dreamy
+     pentatonic D-major / B-minor night scale (`B3, D4, E4, F#4, A4, B4,
+     D5, F#5, A5`).
+   - Each voice mixes a pure sine fundamental + subtle 2x triangle
+     overtone (`-14 dB`) with a crisp `12 ms` attack and `2.4 s`
+     exponential decay sent heavily into the reverb bus.
+   - Trigger delicately (rate-limited to `>= 180 ms` interval) when brisk
+     stirring or a Golden Eddy Pulse launches fresh clusters of golden
+     brushstrokes.
+4. **Bus C — Deep Cosmic Night Pad & Gentle Hull Lapping**:
+   - Warm, ultra-soft detuned dual-sine/triangle low harmonic drone (`D2` +
+     `A2`, low-passed at `260 Hz`) + slow LFO-modulated filtered noise
+     evoking gentle thick swells lapping against the wooden boat planks.
+   - Responds smoothly to the `Viscosity & Starlight` slider (quieter and
+     more intimate at `0%`; fuller shimmer and deeper swirling turbulence
+     at `100%`).
+
+===========================================================================
+8. NODE 7: EDITORIAL UI, CONFLICT-FREE CONTROLS & 8 CAMERA PRESETS
+===========================================================================
+- **Refined Editorial HUD (Zero Neon-Green Hacker UI)**:
+  - Translucent deep Prussian-indigo glass panels (`backdrop-filter: blur(12px)`,
+    `1px solid rgba(255, 224, 150, 0.16)`), refined serif display title
+    (*Rowing Through Liquid Starlight*) in the top-left with a subtle
+    one-line interaction hint (*Drag sea to stir paint · Right-drag or
+    drag sky to orbit*), and a sleek collapsible bottom/right control bar.
+- **Default Opening Shot (Frame 0 Hero Composition)**:
+  - Camera position `(-6.8, 2.75, 7.2)`, target `(0.2, 0.65, -0.4)`,
+    vertical FOV `46°`.
+  - Frames the lone dark wooden rowboat and its glowing amber bow lantern
+    in the lower-third foreground, surrounded by pre-seeded sculptural
+    cobalt-and-gold impasto swirls reflecting the towering starry sky and
+    rising golden brushstrokes.
+- **Conflict-Free Dual-Mode Input**:
+  - **Left-Drag on Sea (`y = 0` plane hit in front of horizon)**: stirs the
+    viscous oil paint directly (injecting velocity, golden pigment, impasto
+    ridges, and launching brushstrokes). Passive mouse movement across the
+    sea leaves a soft, silky 25%-strength wake.
+  - **Orbit & Zoom**: Right-drag, `Shift + Left-drag`, or Left-dragging
+    above the horizon (on the sky) smoothly orbits the camera around the
+    boat; mouse wheel / pinch zooms (`dist` clamped `3.2 m .. 42.0 m`);
+    double-click resets to Hero shot.
+  - Provide a clear `Mode: Stir / Orbit` toggle button (`Tab`) for touch /
+    trackpad convenience.
+  - Smooth exponential camera damping (`1 - exp(-8.0 * dt)`) and strict
+    clamping (`camera.y >= 0.85 m` above sea, and outside the boat hull
+    bounding ellipsoid so the camera never clips underwater or inside
+    planks).
+- **"Viscosity & Starlight" Master Slider (`0% – 100%`, Default `55%`)**:
+  - `0%` (*Quiet Rhône Midnight*): high viscosity, calm deep Prussian-blue
+    oil glaze, crisp warm bow-lantern reflection, subtle mysterious
+    constellations glowing softly beneath.
+  - `55%` (*Liquid Starlight* — Default on load): lush cobalt & molten-gold
+    impasto swirls, vivid parallax spiral galaxies peeking through stirred
+    glaze, steady poetic streams of ascending 3D brushstrokes.
+  - `100%` (*Turbulent Starry Night*): energetic self-sustaining Van Gogh
+    vorticity eddies across the entire sea, brilliant turquoise-and-gold
+    impasto ridges, intense submerged galaxy glow, and a soaring luminous
+    cyclone of ascending 3D paint strokes.
+- **Interactive Buttons & Keyboard Shortcuts**:
+  - Audio On/Off (`M`), Stir / Orbit Mode (`Tab`), Golden Eddy Pulse
+    (`Space`), Calm Canvas (`C` — smoothly damps velocity & settles ridges),
+    Auto-Rotate (`R`), Quality `Low / Medium / High / Ultra` (`Q`),
+    Fullscreen (`F`), Hide UI (`H`).
+- **Eight Smoothly Interpolated Camera Presets (`1`–`8`)**:
+  1. `Hero Rhône Boat` (Default): `(-6.8, 2.75, 7.2) -> (0.2, 0.65, -0.4)`
+  2. `Bow Lantern Macro`: `(-1.9, 1.85, 3.2) -> (0.0, 1.15, 1.7)`
+  3. `Overhead Impasto Vortex`: `(0.0, 18.5, 4.5) -> (0.0, 0.0, 0.0)`
+  4. `Submerged Galaxy Gaze`: `(4.2, 5.4, 5.8) -> (-1.0, -0.4, -1.0)`
+  5. `Low Paint-Crest Skim`: `(7.5, 1.05, 3.8) -> (-0.5, 0.9, 0.0)`
+  6. `Ascending Brushstroke Sky`: `(-4.8, 1.4, 5.2) -> (0.5, 6.2, -4.0)`
+  7. `Distant Lone Vessel`: `(-19.0, 6.5, 22.0) -> (0.0, 1.0, 0.0)`
+  8. `Cinematic Drift`: slow orbital drift smoothly circling the boat at
+     mid-low elevation while stirring gentle golden trails.
+- **Adaptive Performance & Loading Screen**:
+  - Display a clean dark-indigo loading overlay reporting real-time init
+    stages (WebGPU device init, procedural mesh build, WGSL pipeline
+    compilation, initial fluid pre-warming).
+  - Monitor rolling frame time; if FPS stays below `35 fps` for 3 seconds,
+    automatically step down quality tier (resolution scale, fluid grid,
+    stroke count) with a subtle non-intrusive status update.
+
+===========================================================================
+9. MANDATORY FINAL QA & SELF-AUDIT CHECKLIST
+===========================================================================
+Before finishing and delivering the file, run and visually verify it in a
+real WebGPU-enabled browser:
+1. **Zero Console / Validation Errors**: Confirm 0 WGSL compilation errors,
+   0 WebGPU validation warnings (no MSAA `sampleCount` mismatch, no depth
+   `resolveTarget` misuse, no uniform alignment/stride errors).
+2. **Vigorous Stirring Stress Test**: Drag rapidly in tight circles across
+   the sea and spam `Space` (Golden Eddy Pulse) to confirm zero `NaN`
+   black/white blocks, zero fluid explosion, and rich sculptural impasto
+   ridges with clearcoat specular sheen.
+3. **Slider Sweep (`0%`, `55%`, `100%`)**: Verify all three atmospheres
+   maintain balanced exposure, legible cobalt shadows, vibrant golden
+   starlight, and zero blown-out whiteout bloom.
+4. **Reflection & Seam Check**: Confirm the outer horizon blends smoothly
+   with zero visible sea-mesh edge, planar sky/boat reflections are right-
+   side-up with zero UV streaking, and the GPU-buoyant boat rocks naturally
+   without clipping underwater.
+5. **Audio & UX Check**: Confirm audio unlocks cleanly on click/stir with
+   silky paint-swirl response, gentle pentatonic starlight chimes, and zero
+   clipping or distortion.
+
+Deliver the complete, ready-to-run single `.html` file.
