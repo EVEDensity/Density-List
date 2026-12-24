@@ -70,6 +70,8 @@ const dict = {
     paused: '[ PAUSED ]',
     ejectShort: '[ Eject ]',
     procedural: 'PROCEDURAL SIGNAL',
+    filmInfo: 'FILM DETAILS',
+    filmTab: '[ DETAILS ]',
     meta: 'META_SCRIPT',
     metaKeys: {
       lens: 'LENS',
@@ -154,6 +156,8 @@ const dict = {
     paused: '[ 已暂停 ]',
     ejectShort: '[ 退带 ]',
     procedural: '程序信号',
+    filmInfo: '作品信息',
+    filmTab: '[ 作品信息 ]',
     meta: '提示词脚本',
     metaKeys: {
       lens: '镜头',

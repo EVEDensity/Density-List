@@ -48,3 +48,19 @@ test('无票及并列最高时保留维护者选择，严格领先时换擂主',
   assert.equal(championFor(reel, { original: 2, a: 2 }).version, 'a');
   assert.equal(championFor(reel, { original: 1, a: 2, b: 3 }).version, 'b');
 });
+
+test('仅场景和视频的磁带须明确声明，不能误收提示词', async t => {
+  const { folder, put } = await fixture(t);
+  const data = { published: true, title, author, metadata: { model: 'Example' }, mediaOnly: true };
+  await put('video.mp4', 'fixture');
+  await put('reel.json', data);
+  assert.match((await validatePublishedReel(folder)).join(), /不应包含 prompt/);
+  await rm(join(folder, 'prompt.txt'));
+  assert.match((await validatePublishedReel(folder)).join(), /需要 experience/);
+  await put('experience.html', '<canvas></canvas>');
+  assert.deepEqual(await validatePublishedReel(folder), []);
+  await put('reel.json', { ...data, mediaOnly: false });
+  const errors = (await validatePublishedReel(folder)).join();
+  assert.match(errors, /缺少 prompt/);
+  assert.match(errors, /notes/);
+});

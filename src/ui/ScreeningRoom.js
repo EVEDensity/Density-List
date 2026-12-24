@@ -301,6 +301,8 @@ export class ScreeningRoom {
     this.returnStatus = undefined;
     renderVersions(this.root.querySelector('.work-versions'), this.reel, entry.version,
       version => this.selectVersion(version), returnStatus);
+    this.metaLabel.textContent = i18n.t(entry.promptUrl ? 'meta' : 'filmInfo');
+    this.tab.textContent = i18n.t(entry.promptUrl ? 'script' : 'filmTab');
     this.idEl.textContent = entry.id;
     this.titleEl.textContent = titleOf(entry);
     this.metaEl.replaceChildren();

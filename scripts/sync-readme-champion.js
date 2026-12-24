@@ -54,7 +54,7 @@ async function loadReel(id) {
     fps: manifest.metadata?.fps,
     gate: manifest.metadata?.gate,
     videoPath: `reels/${id}/${videoName}`,
-    promptPath: `reels/${id}/prompt.txt`,
+    promptPath: manifest.mediaOnly === true ? null : `reels/${id}/prompt.txt`,
   };
   const versions = [original];
   const root = new URL(`../challenges/${id}/`, import.meta.url);
@@ -162,7 +162,7 @@ function render(lang, id, champion, asset) {
     ...(idea ? [zh ? `提示词思路由 ${ideaLink} 老师提供。` : `Prompt idea by ${ideaLink}.`, ''] : []),
     ...(asset ? [asset, ''] : []),
     ...(champion.musicCredit ? [`[${zh ? '配乐署名与许可' : 'Music credit and license'}](${champion.musicCredit})`, ''] : []),
-    `[${videoLabel}](${champion.videoPath}) · [${promptLabel}](${champion.promptPath})`,
+    `[${videoLabel}](${champion.videoPath})` + (champion.promptPath ? ` · [${promptLabel}](${champion.promptPath})` : ''),
     '',
   ].join('\n');
 }

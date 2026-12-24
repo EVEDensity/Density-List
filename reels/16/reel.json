@@ -1,0 +1,29 @@
+{
+  "published": true,
+  "title": {
+    "zh": "平安夜 · 树上的十颗心愿",
+    "en": "Christmas Eve · Ten Wishes on the Tree"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 30,
+    "gate": "1080p",
+    "process": "Three.js / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [],
+  "mediaOnly": true
+}

@@ -41,7 +41,7 @@ async function validateDetails(folder, entries, data, challenge, problems) {
     problems.push('metadata.model 与 model 不一致');
   }
   const notes = data.notes;
-  if (videos.length && !notes?.length) problems.push('视频需配套至少一条分段注记 notes');
+  if (videos.length && !notes?.length && (challenge || data.mediaOnly !== true)) problems.push('视频需配套至少一条分段注记 notes');
   if (notes == null) return;
   if (!Array.isArray(notes)) {
     problems.push('notes 必须是数组');
@@ -116,9 +116,7 @@ export async function validatePublishedReel(folder) {
     if (!entry.isFile()) problems.push(`${name} 必须是普通文件`);
     else if (!reelFiles.has(name)) problems.push(`${name} 不是新磁带允许的文件`);
   }
-  for (const file of ['reel.json', 'prompt.txt']) {
-    if (!entries.get(file)?.isFile()) problems.push(`缺少 ${file}`);
-  }
+  if (!entries.get('reel.json')?.isFile()) problems.push('缺少 reel.json');
   const hasVideo = entries.has('video.mp4') || entries.has('video.webm');
   if (!hasVideo) problems.push('缺少 video.mp4 或 video.webm');
   const read = file => readFile(path.join(folder, file), 'utf8');
@@ -132,6 +130,10 @@ export async function validatePublishedReel(folder) {
     return [...problems, 'reel.json 的 JSON 格式无效'];
   }
   if (!isObject(manifest)) return [...problems, 'reel.json 必须是一个 JSON 对象'];
+  if (manifest.mediaOnly === true) {
+    if (!entries.get('experience.html')?.isFile()) problems.push('mediaOnly 需要 experience.html');
+    if (entries.has('prompt.txt')) problems.push('mediaOnly 不应包含 prompt.txt');
+  } else if (!entries.get('prompt.txt')?.isFile()) problems.push('缺少 prompt.txt');
   if (manifest.published !== true) problems.push('reel.json 的 published 必须为 true');
   if (!isText(manifest.title?.zh) || !isText(manifest.title?.en)) {
     problems.push('reel.json 的 title.zh 和 title.en 都必须填写');

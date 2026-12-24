@@ -35,11 +35,11 @@ async function check(folder, challenge) {
     const [n, d] = (stream?.avg_frame_rate ?? '').split('/').map(Number);
     const fps = n / d;
     if (!stream?.width || !stream.height || !(duration > 0) || !Number.isFinite(fps) || !(fps > 0)) errors.push('无法读取视频参数');
-    if (manifest.notes.some(note => note.t >= duration)) errors.push('分段时间超出片长');
+    if (manifest.notes?.some(note => note.t >= duration)) errors.push('分段时间超出片长');
     const { gate, fps: declared } = manifest.metadata ?? {};
     if (gate && gate.toLowerCase() !== stream?.height + 'p') errors.push('gate 与视频高度不符');
     if (declared && Math.abs(declared - fps) > 0.1) errors.push('fps 与视频平均帧率不符');
-    console.log(folder, duration.toFixed(2) + 's', stream?.width + '×' + stream?.height, fps.toFixed(2) + 'fps', manifest.notes.length + ' 段');
+    console.log(folder, duration.toFixed(2) + 's', stream?.width + '×' + stream?.height, fps.toFixed(2) + 'fps', (manifest.notes?.length ?? 0) + ' 段');
   }
   issues.push(...errors.map(error => folder + ' · ' + error));
   return files;
