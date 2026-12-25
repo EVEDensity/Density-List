@@ -1,0 +1,117 @@
+{
+  "published": true,
+  "title": {
+    "zh": "守铃人的松树",
+    "en": "The Bell-Keeper’s Pine"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Blender 5.2 · EEVEE",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "雪坡",
+        "en": "The climb"
+      },
+      "text": {
+        "zh": "守铃人拖着一橇灯火上山。石缝里冒出一小团白气。",
+        "en": "The bell-keeper pulls a sled of lights uphill. A puff of breath escapes a gap in the rocks."
+      }
+    },
+    {
+      "t": 3.5,
+      "slug": {
+        "zh": "折枝",
+        "en": "A broken branch"
+      },
+      "text": {
+        "zh": "金铃刚挂上，松枝就断了。守铃人接住铃铛，却一头栽进雪堆，金铃又脱了手。",
+        "en": "The pine branch snaps under the golden bell. The keeper catches it, tumbles into a snowbank and loses it again."
+      }
+    },
+    {
+      "t": 7.5,
+      "slug": {
+        "zh": "追铃",
+        "en": "The chase"
+      },
+      "text": {
+        "zh": "镜头紧跟金铃一路弹跳，拨弦和铃声越来越快，直到它落上冰面。",
+        "en": "The camera follows the bell from bounce to bounce. Plucked strings and chimes gather speed until it lands on the ice."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "冰下的倒影",
+        "en": "Beneath the ice"
+      },
+      "text": {
+        "zh": "冰面裂开，金铃的倒影挣脱出来，碎成一百枚向上飞旋的小铃。",
+        "en": "The ice cracks. The bell’s reflection breaks free and scatters into a hundred tiny bells spiraling upward."
+      }
+    },
+    {
+      "t": 15.5,
+      "slug": {
+        "zh": "冬鹿苏醒",
+        "en": "The winter stag"
+      },
+      "text": {
+        "zh": "金雾从石洞涌出。镜头从屋顶拉远，整座村庄正随冬鹿起身，铃群飞向鹿角。",
+        "en": "Gold mist pours from the cave. As the camera draws back, the village rises on the back of a winter stag. Bells flock to its antlers."
+      }
+    },
+    {
+      "t": 18.9,
+      "slug": {
+        "zh": "暖息",
+        "en": "A warm breath"
+      },
+      "text": {
+        "zh": "冬鹿呼出暖气，吹散银须上的霜。星星升到双角之间，一圈光向谷底荡开。",
+        "en": "Warm breath lifts the frost from silver whiskers. A star rises between the antlers and a ring of light spreads across the valley."
+      }
+    },
+    {
+      "t": 22,
+      "slug": {
+        "zh": "归谷",
+        "en": "Back to sleep"
+      },
+      "text": {
+        "zh": "冬鹿闭上双眼，缓缓沉回雪谷。极光下飘起金色的雪。",
+        "en": "The stag closes its eyes and sinks into the valley. Golden snow falls beneath the aurora."
+      }
+    },
+    {
+      "t": 25.2,
+      "slug": {
+        "zh": "橡果铃",
+        "en": "The acorn bell"
+      },
+      "text": {
+        "zh": "一枚橡果铃在雪里亮起。薄荷色的霜蛾又一次掠过眼前的松针。",
+        "en": "An acorn bell lights up in the snow. Once more, a mint-green frost moth flutters past the pine needles."
+      }
+    }
+  ]
+}

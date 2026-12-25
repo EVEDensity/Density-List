@@ -1,0 +1,194 @@
+PROMPT
+
+You are the director, 3D technical artist, animator, and sound designer of
+one theatrical 3D short film. Make it entirely in code as a **TRUE 3D
+RENDERED CGI FILM** (1080p, 60 fps, ~28 s, MP4 with rich stereo cinema
+audio). S tier only.
+
+===========================================================================
+0. IRONCLAD 3D RENDERING MANDATE (ZERO 2D SHORTCUTS, ZERO PRIMITIVE SOUP)
+===========================================================================
+- **STRICTLY 3D ONLY — ZERO 2D ILLUSTRATION**:
+  - Do NOT render a 2D picture-book, 2D vector, flat SVG, Cairo, Pillow/PIL,
+    Matplotlib, or HTML5 Canvas 2D animation! Any flat 2D output is an
+    immediate failure.
+  - **Environment Probe First**: before coding, check what 3D engines are
+    installed (`blender`, headless Chromium/Playwright for Three.js WebGL2/
+    WebGPU, `moderngl`, `pyrender`, `wgpu`).
+    - Prefer **Blender Python (`bpy`)** using **EEVEE Next** (with Xvfb/EGL
+      if headless) or **Cycles with OpenImageDenoise (OIDN)** and smart
+      sample budgets so 1,680 frames finish reliably without timing out.
+    - If Blender is unavailable, use **headless Three.js (WebGL2/WebGPU)**
+      or **ModernGL** with real 3D triangle meshes, PBR materials, real-
+      time 3D shadow maps, volumetric light cones, post-processing bloom,
+      and physical depth of field.
+- **No Raw Primitive Soup**:
+  - NEVER build characters, cottages, pines, or the Winter Stag out of raw
+    unsmoothed spheres, boxes, or cones!
+  - Use **subdivided/lofted spline meshes, organic displacement noise,
+    beveled timber planks, tapered branching splines for pine boughs and
+    antlers, and sculpted draped folds** for the Bell-Keeper's cloak.
+- **Visual Style — Tactile 3D Stop-Motion / Laika & Pixar Miniature**:
+  - Think *Coraline / Kubo* handcrafted 3D stop-motion miniatures meets
+    Pixar 3D CGI lighting: real 3D wool-felt cloak with micro-fuzz rim
+    light, weathered 3D wood grain, hand-blown refractive glass baubles
+    holding real 3D point lights, sculpted snow with **subsurface
+    scattering (SSS)** and sparkling ice speculars, volumetric cold night
+    mist, and a real 3D physical camera with **shallow Depth of Field (real
+    optical bokeh)**, ACES filmic tone mapping, and soft-knee HDR bloom.
+  - Palette (rich, cinematic, never muddy grey or dead black): deep
+    **Prussian indigo & frost-plum** shadows, **lavender-rose** shaded
+    snow catching **molten honey-gold** warm practical light, midnight
+    spruce-teal pines, vivid **vermilion-scarlet wool cloak** on the tiny
+    Bell-Keeper, and **ice-mint** frost-moths as a cool counterpoint.
+
+===========================================================================
+1. PREMISE & WORLD (THE BELL-KEEPER'S PINE — 28 s, 1080p, 60 fps)
+===========================================================================
+Premise: on the coldest, pitch-dark Christmas Eve, a terraced snowy
+mountain valley sleeps frozen and unlit. A tiny, hunched 3D Bell-Keeper—
+with a frost-encrusted silver beard, an oversized **vermilion-scarlet wool
+cloak and pointed hood**, and a creaking wooden sled—hauls his last hand-
+blown glowing **Heart-Bells** (glass star-baubles holding living amber
+flames) up the curved stone terraces to light the lone barren pine on the
+summit.
+
+Hidden Foreshadowing Detail (pays off at THE TURN): halfway up the slope,
+a mossy 3D stone hollow exhales a slow, rhythmic volumetric plume of warm
+white steam into the freezing indigo night—looking like a cellar vent or
+hot spring, though it is secretly the sleeping breath of a mountain-sized
+creature.
+
+World & Layered 3D Life (zero bare planes; 5+ things alive at every moment):
+- Curved 3D snow-draped stone terraces, crooked timber cottages with
+  recessed leaded windows and smoking chimneys, wooden ladders, snow-
+  buried wooden crates of unlit glass bells in hay, a frozen millpond
+  whose dark refractive ice impossibly reflects a glowing warm autumn
+  canopy beneath, hanging brass bell strings, a curious 3D red fox on a
+  stone wall, tiny plump robins on icicles, glowing ice-mint frost-moths
+  orbiting the warm baubles, spinning brass weathervane, and real 3D
+  depressed footprints + sled-runner tracks carved into the snow.
+
+===========================================================================
+2. CAUSAL CHAIN OF EVENTS (28 s — TIGHT CAUSE & EFFECT + EMOTIONAL PAYOFF)
+===========================================================================
+Keep all exact event timestamps in ONE shared timeline config used by BOTH
+the 3D animation and the audio engine so sound and picture are frame-
+accurately locked:
+
+- **0.0–3.5 s (Opening Beat — Cold, Weight & Hidden Clue)**:
+  Softly out-of-focus 3D foreground frosted pine needles and glowing ice-
+  mint frost-moths drift close to the long lens. The tiny scarlet-cloaked
+  Bell-Keeper trudges into sharp focus, leaning heavily into his creaking
+  3D sled up the snow terrace; each step stamps a real 3D footprint and
+  kicks up backlit snow-dust while his pile of glowing baubles casts
+  sweeping golden light and moving shadows across passing stone walls. He
+  passes the mossy stone hollow as it puffs a slow, rhythmic volumetric
+  cloud of warm steam, briefly swaying his scarf.
+- **3.5–7.5 s (Effort, Brittle Weight & The Slip)**:
+  At the summit's lone gnarled, frost-locked pine, he plants a rickety
+  wooden ladder, climbs up, and strains to hook the heaviest, brightest
+  **Crown-Star Bell** onto the highest branch. The frozen 3D branch
+  groans, bends under real physical weight, and **snaps**! He lunges,
+  catches the blazing orb as the ladder tilts, staggers backward into a
+  snowdrift, and loses his grip—sending the Crown-Star tumbling downhill.
+- **7.5–12.0 s (Unbroken 3D Downhill Chase & Awakening the Dark Village)**:
+  The 3D camera sweeps smoothly into an **unbroken downhill tracking
+  chase** following the bouncing golden orb down the curved terraces.
+  Every bounce rings with a resonant bell note, carves a brief glowing
+  melt-track in the snow, and **flash-thaws the frosted windows of dark
+  cottages** as it passes—each window bursting into warm interior amber
+  light while robins take flight and snow-rabbits leap in pursuit.
+- **12.0–15.5 s (Surreal Mirror Pond & Reverse Snowfall)**:
+  The runaway Crown-Star skids onto the frozen millpond and cracks the
+  dark 3D ice in a radiating golden fracture web with a splash of glowing
+  ice shards. Instead of sinking, **its own reflection climbs impossibly
+  out of the ice as a luminous twin**, shattering into a hundred chiming
+  golden star-bells that rise skyward on warm spiraling currents—lifting
+  loose pine needles, snow-dust, brass bells, and the Bell-Keeper's hood
+  in a weightless reverse snowfall.
+- **15.5–22.0 s (THE TURN — The Sleeping Giant & The Gentle Touch)**:
+  The mossy "steam hollow" exhales a vast golden mist plume. A deep
+  rumble shakes the valley, snow cascades off the stone terraces, and
+  **the entire 3D terraced snow-hill rises!** The hill was never a hill:
+  it is a **colossal, anatomically noble 3D Winter Stag**, and the
+  summit's sprawling pine forest *is* its towering symmetrical antlers,
+  with tiny lit cottages perched safely along its broad snowy back. As it
+  lifts its majestic head in slow, weighty grandeur, the hundred rising
+  golden star-bells weave themselves across its pine-antlers like living
+  Christmas ornaments. **Emotional Peak**: the giant Stag gently lowers
+  its velvet muzzle to the tiny trembling Bell-Keeper—a soft volumetric
+  puff of warm golden breath melts the frost off his silver beard—before
+  lifting the Crown-Star smoothly to the very crown of its antlers,
+  unleashing an aurora-gold and ice-mint light wave that floods the entire
+  3D valley in radiant warmth.
+- **22.0–25.2 s (The Settle)**:
+  Golden snow drifts down like warm embers. The colossal Stag settles
+  peacefully back into the valley to sleep, leaving its towering lit pine-
+  antlers blazing like the grandest living Christmas tree on earth while
+  every cottage chimney curls with cozy smoke.
+- **25.2–28.0 s (Closing Beat — Rhymes with the Opening)**:
+  Down on the quiet terrace, the tiny scarlet-cloaked Bell-Keeper—no
+  longer hunched—tucks one last tiny unlit glass acorn-bell into the snow
+  beside the Stag's warm, rhythmic steaming breath; the little bell softly
+  flickers to golden life. Blurred 3D foreground frosted pine needles and
+  an ice-mint moth drift back across the lens, rhyming with the opening.
+
+===========================================================================
+3. CINEMA-GRADE PROCEDURAL SOUND & SCORE (RICH DSP — ZERO BEEPY CHIPTUNE)
+===========================================================================
+Synthesize a genuinely moving, theatrical **48 kHz stereo soundtrack**
+synced mathematically to the shared event timeline and muxed cleanly into
+the final MP4 (AAC 320 kbps stereo):
+- **DSP Quality (Warm & Organic, Never Raw Beeping Sine Waves)**:
+  - Use **FM metallic bell synthesis** (inharmonic partials + exponential
+    decay) for the celesta, cathedral chimes, and bouncing glass baubles.
+  - Use **multi-oscillator detuned warm string/cello pads** with subtle
+    vibrato, smooth ADSR envelopes, and warm low-pass filtering (`800–
+    3,500 Hz`) routed through a **stereo convolution reverb**.
+  - Use shaped pink/brown noise + resonant filters for freezing night wind,
+    crunchy snow footsteps, creaking oak sled runners, snapping frozen
+    branch, cracking pond ice, deep sub-bass earth rumble (`35–85 Hz`) as
+    the Stag rises, and a soft warm exhale melting the frost.
+- **Musical Arc**:
+  - Act 1 (0–7.5 s): intimate D-minor celesta motif over a hushed cello
+    drone.
+  - Act 2 (7.5–15.5 s): accelerating pizzicato & pitched crystal-bell
+    harmonics locked to every downhill bounce and the pond ice fracture.
+  - THE TURN (15.5–22.0 s): swells into a breathtaking **full warm string
+    ensemble + brass horn + cathedral chimes + harp glissando** as the
+    Winter Stag rises and lights the valley.
+  - Closing (22.0–28.0 s): resolves into a tender D-major celesta lullaby.
+- **Mandatory Audio Verification**: verify numerically (`Peak <= -1.0 dBFS`,
+  audible `RMS`, zero DC offset/clicks) AND run `ffprobe` on the final MP4
+  to prove the stereo audio stream is properly muxed and non-silent.
+
+===========================================================================
+4. SMART ITERATIVE WORKFLOW (FAST 5-ROUND AUDIT -> ONE FINAL 1080p60 RENDER)
+===========================================================================
+To guarantee S-tier 3D quality without timing out on 1,680 full-res frames:
+1. **Environment Probe, Plan & 3D Look-Dev Still**:
+   - Report the chosen 3D engine, exact shared timeline, camera spline,
+     palette hexes, and 8+ hidden 3D details.
+   - Render ONE full-res 1080p **3D Look-Dev still** first to prove real
+     3D depth, sculpted non-primitive geometry, PBR wool/wood/glass/snow
+     SSS materials, moving warm point lights, coloured indigo shadows, and
+     optical bokeh. If it looks flat or 2D in any way, fix it immediately.
+2. **Fast 3D Blockout & Motion Preview**:
+   - Render a fast low-res (`540p`, `15 fps`) motion preview + contact
+     sheet across the full 28 s to verify 3D perspective, scale, Stag
+     anatomy, and unbroken downhill chase flow.
+3. **FIVE Harsh Critique-and-Fix Rounds (On Keyframes & Fast Previews)**:
+   - Execute **at least 5 iterative detail/lighting/animation passes**.
+     After each pass, inspect full-size 1080p keyframes AND 0.1 s action
+     slices (branch snap, downhill bounce, pond crack, Stag rise & muzzle
+     touch). Explicitly **name the three weakest things** and fix them
+     before the next round.
+4. **Single Final 1080p 60 fps Render + Audio Mux & Final MP4 Inspection**:
+   - Only AFTER Round 5 passes the S-tier bar, render the full 1,680-frame
+     1080p 60 fps sequence, mux the verified 48 kHz stereo soundtrack into
+     the final H.264 MP4, and inspect the final MP4 file itself (full-size
+     frames across all acts + `ffprobe` audio check) before delivering.
+
+Report back: the 3D engine used, exact length, event timeline, hidden 3D
+details, audio verification metrics, and honestly what is still weakest.
