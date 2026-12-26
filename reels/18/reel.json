@@ -1,0 +1,100 @@
+{
+  "published": true,
+  "title": {
+    "zh": "巨构大坝：2099",
+    "en": "The Megastructure Dam: 2099"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Blender · ModernGL / OpenGL 4.3",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "雨中巡检",
+        "en": "On the deck"
+      },
+      "text": {
+        "zh": "镜头贴着钢制栈桥向前，探照灯扫过闸门。第一声警笛响起，巡检员抬头仰望。",
+        "en": "The camera skims the steel walkway as searchlights sweep the gates. The inspector looks up at the first two-tone horn."
+      }
+    },
+    {
+      "t": 4.5,
+      "slug": {
+        "zh": "闸门预警",
+        "en": "Warning sequence"
+      },
+      "text": {
+        "zh": "九声继电器响动依次传来。压力阀排气，第二声警笛响起，液压装置开始加压。",
+        "en": "Nine relays click in sequence. Pressure vents open, a second horn sounds and the hydraulics begin to load."
+      }
+    },
+    {
+      "t": 9.5,
+      "slug": {
+        "zh": "开闸",
+        "en": "Gates rising"
+      },
+      "text": {
+        "zh": "三道闸门相隔0.18 秒先后升起。水雾先从缝隙喷出，紧接着三股洪流冲出坝体。",
+        "en": "Three gates rise 0.18 seconds apart. Mist jets through the gaps just before three torrents break free."
+      }
+    },
+    {
+      "t": 14.65,
+      "slug": {
+        "zh": "撞池",
+        "en": "Impact"
+      },
+      "text": {
+        "zh": "水柱接连砸入下方的消力池。镜头穿过水雾向上拉远，敲在栏杆上的雨声渐渐退去。",
+        "en": "The torrents hit the stilling basin in quick succession. The camera pulls up through the spray and rain on the railings fades."
+      }
+    },
+    {
+      "t": 18.5,
+      "slug": {
+        "zh": "闪电",
+        "en": "Lightning"
+      },
+      "text": {
+        "zh": "一道闪电照亮峡谷。片刻之后，雷声越过泄洪的轰鸣。",
+        "en": "Lightning lights up the canyon. A moment later thunder rises above the roar of the spillways."
+      }
+    },
+    {
+      "t": 22,
+      "slug": {
+        "zh": "全坝",
+        "en": "High above"
+      },
+      "text": {
+        "zh": "俯瞰大坝，三道白色瀑布仍在奔涌。栈桥上那一点青色仪表灯，标出了巡检员的位置。",
+        "en": "From high above, three white falls pour into the gorge. A pinpoint of cyan on the bridge marks the inspector’s instrument."
+      }
+    }
+  ],
+  "releaseMaster": {
+    "sha256": "29a016a3257075fe92674a58f5545d9e81697366da43a49623d3d7de3f6e4474",
+    "bytes": 141768767,
+    "backupSha256": "63903974012a4af38bfe198d69af6d493ca0e1ec2305c40c3387a6da19b77acc"
+  }
+}

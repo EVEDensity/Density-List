@@ -13,7 +13,7 @@ const tags = new Map();
 const temp = await mkdtemp(join(tmpdir(), 'archive-media-'));
 try {
   for (const file of files) {
-    const { name, digest, tag } = await mediaInfo(file);
+    const { name, digest, tag, masterBytes } = await mediaInfo(file);
     if (!tags.has(tag)) {
       const releases = gh('release','list','--limit','1000','--json','tagName','--jq','.[].tagName').split('\n');
       if (!releases.includes(tag)) {
@@ -26,6 +26,7 @@ try {
     const list = tags.get(tag);
     list.items ??= list();
     let asset = list.items.find(a => a.name === name);
+    if (masterBytes && asset?.state !== 'uploaded') throw Error('Upload the full master first: '+name);
     // Only remove incomplete uploads from an interrupted earlier run.
     if (asset?.state === 'starter' && Date.now() - Date.parse(asset.created_at) > 900000) {
       const endpoint = 'repos/'+repo+'/releases/assets/'+asset.id;
@@ -46,7 +47,7 @@ try {
       }
       await rm(path);
     }
-    const size = (await stat(file)).size;
+    const size = masterBytes ?? (await stat(file)).size;
     if (asset?.state !== 'uploaded' || asset.size !== size || asset.digest !== 'sha256:'+digest)
       throw Error('Release checksum mismatch: '+file);
     for (let attempt = 1; ; attempt++) {

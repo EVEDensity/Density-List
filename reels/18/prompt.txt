@@ -1,0 +1,179 @@
+PROMPT
+
+You are the director, 3D technical artist, animator, and sound designer of
+one theatrical 3D sci-fi short film. Make it entirely in code as a **TRUE
+3D RENDERED CGI FILM** (1080p, 60 fps, ~28 s, MP4 with thunderous stereo
+cinema audio). S tier only.
+
+FILM: "THE MEGASTRUCTURE DAM: 2099" (about 28 s, 1080p, 60 fps, with sound)
+
+===========================================================================
+0. IRONCLAD 3D RENDERING MANDATE (ZERO 2D SHORTCUTS, ZERO PRIMITIVE SOUP)
+===========================================================================
+- **STRICTLY 3D ONLY — ZERO 2D ILLUSTRATION**:
+  - Do NOT render a 2D illustration, 2D vector, flat SVG, Cairo, Pillow/PIL,
+    Matplotlib, or HTML5 Canvas 2D animation! Any flat 2D output is an
+    immediate failure.
+  - **Environment Probe First**: before coding, check available 3D engines
+    (`blender`, headless Chromium/Playwright for Three.js WebGL2/WebGPU,
+    `moderngl`, `wgpu`).
+    - Prefer **Blender Python (`bpy`)** using **EEVEE Next** (with Xvfb/EGL
+      if headless) or **Cycles with OpenImageDenoise (OIDN)** and balanced
+      sample budgets so all 1,680 frames render cleanly without timing out.
+    - If Blender is unavailable, use **headless Three.js (WebGL2/WebGPU)**
+      or **ModernGL** with real 3D triangle meshes, PBR wet-concrete/metal
+      shaders, real-time 3D shadow maps, volumetric light cones, GPU
+      particle systems, ACES tone mapping, and soft-knee HDR bloom.
+- **Brutalist Megastructure Detail (Zero Raw Primitive Soup)**:
+  - NEVER build the dam out of a flat grey box!
+  - Model true monumental brutalist architecture: a towering **500-meter-
+    tall curved monolithic concrete dam** with sloped trapezoidal buttress
+    piers, recessed horizontal maintenance galleries, vertical concrete
+    formwork seams, dark wet water-runoff streaks, weathered rust stains,
+    giant stenciled industrial sector markings (`01`, `02`, `03`), three
+    recessed 100-meter steel spillway bays with heavy hydraulic pistons and
+    counterweights, a foreground rain-slicked **steel-truss catwalk** with
+    guardrails, safety cages, and puddle reflections, and a massive lower
+    spillway basin.
+- **Visual Style — Denis Villeneuve (*Blade Runner 2049* / *Dune*) Cinema**:
+  - Heavy, oppressive atmospheric perspective, torrential rain streaks,
+    dense backlit volumetric mist, razor-sharp wet concrete & steel
+    specular highlights (`roughness 0.15–0.38` on rain-soaked surfaces),
+    sweeping cold-white and sodium-amber volumetric searchlight cones,
+    physical camera shallow depth of field (rain-blurred foreground metal
+    rails), ACES filmic tone mapping, and subtle anamorphic lens flare.
+  - Palette (disciplined, moody, ultra-cinematic): storm-slate & wet
+    obsidian concrete, cold steel-cyan atmospheric mist, piercing **sodium-
+    amber industrial warning beacons**, cold-white **volumetric
+    searchlights**, and one tiny vivid **safety-yellow rain slicker** on
+    the human scale anchor.
+
+===========================================================================
+1. PREMISE, SCALE ANCHOR & LAYERED 3D LIFE
+===========================================================================
+Premise: in the year 2099, during a century-scale monsoon, a lone human
+inspector in a vivid **matte safety-yellow rain slicker** stands on a
+wet steel catwalk at the foot of a colossal 500-meter brutalist
+hydroelectric megastructure dam. As the reservoir hits critical capacity,
+the titan awakens—firing sequential warning beacons, grinding open three
+100-meter floodgates, and unleashing millions of liters of roaring,
+backlit whitewater into the abyssal canyon below.
+
+Layered 3D Life (at every moment 5+ elements move at different scales):
+- Foreground: torrential rain droplets splashing off the wet steel
+  catwalk grating and handrails, swaying overhead hazard cables, the tiny
+  inspector's rain slicker whipping in the wind, holding a small glowing
+  cyan diagnostic tablet/flare.
+- Midground: towering wet concrete buttresses, slowly sweeping volumetric
+  searchlights slicing through the rain, venting steam plumes from turbine
+  pipes, tiny distant maintenance drones with blinking red tail-lights
+  patrolling the dam face.
+- Macro/Background: colossal churning storm clouds swallowing the upper
+  crest of the dam, massive churning whitewater cascades, rising walls of
+  backlit spray-mist, and sheet lightning illuminating the storm canopy.
+
+===========================================================================
+2. CAUSAL CHAIN OF EVENTS (28 s — RELENTLESS ESCALATION & MEGALOPHOBIA)
+===========================================================================
+Keep all exact timestamps in ONE shared timeline config used by BOTH the
+3D animation and the procedural audio engine:
+
+- **0.0–4.5 s (Opening Beat — Oppressive Scale & Calm Before Release)**:
+  Low-angle wide cinematic lens (24–28 mm equivalent) looking past rain-
+  blurred foreground steel handrails along the wet catwalk toward the tiny
+  safety-yellow inspector, with the colossal dark 500 m concrete wall
+  looming vertically into the storm clouds behind them. Heavy rain lashes
+  the metal; two massive cold-white searchlights sweep slowly across the
+  wet concrete. The inspector looks up as a deep, resonant industrial
+  klaxon echoes across the canyon.
+- **4.5–9.5 s (Sequential Awakening — Warning Beacons & Steam Venting)**:
+  Starting from the dam's upper crest and cascading downward in heavy
+  mechanical rhythm, rows of **sodium-amber warning beacons** ignite along
+  Sectors `01`, `02`, and `03`, casting warm orange specular reflections
+  down the rain-streaked concrete. Huge pressurized white steam jets blast
+  outward from the lower turbine vents; the massive hydraulic pistons above
+  the three 100 m steel floodgates begin to shudder and groan under load.
+- **9.5–15.5 s (The Floodgate Release — Millions of Liters Unleashed)**:
+  The three colossal steel spillway gates grind slowly upward. First, a
+  blinding pressurized curtain of mist shoots through the widening gap—
+  then **three monumental columns of foaming, backlit whitewater erupt**
+  and plummet 300 meters down the concrete chutes, slamming violently into
+  the dark basin below and sending a roaring shockwave of illuminated
+  spray billowing outward.
+- **15.5–22.0 s (THE TURN — Sweeping Crane-Up & Lightning Scale Reveal)**:
+  The camera detaches from the catwalk into a **sweeping, weighted
+  cinematic crane-up and pull-back**, soaring straight through the rising
+  backlit mist while the tiny inspector braces against the railing below.
+  At `18.5 s`, a **blinding fork of cold-white storm lightning** tears
+  across the sky behind the dam—briefly silhouetting the entire 500-meter
+  curved megastructure, its towering upper intake towers, patrolling
+  drones, and the three roaring waterfalls in stark, breathtaking contrast
+  against the storm clouds.
+- **22.0–28.0 s (Monumental Aftermath)**:
+  Thunder rolls away into the canyon. The camera settles into an awe-
+  inspiring high-scale vista: the three illuminated waterfalls pour
+  steadily through thick glowing mist, sweeping searchlights carve crisp
+  volumetric cones across the rain, and far below on the wet steel
+  catwalk, the tiny yellow-slickered inspector and their faint cyan light
+  remain a solitary human spark at the foot of the titan.
+
+===========================================================================
+3. CINEMA-GRADE PROCEDURAL SOUND & SCORE (48 kHz STEREO — MUXED & VERIFIED)
+===========================================================================
+Synthesize a genuinely heavy, theatrical **48 kHz stereo soundtrack**
+inspired by *Blade Runner 2049* (dark analog brass, sub-bass dread,
+monumental industrial foley) synced mathematically to the shared timeline
+and muxed cleanly into the final MP4 (AAC 320 kbps stereo):
+- **Dark Industrial Score**:
+  - Deep, evolving **sub-bass & detuned analog brass drone** (`32–90 Hz`
+    low-passed sawtooth stacks with slow filter sweeps and stereo canyon
+    convolution reverb) that swells relentlessly as the floodgates open.
+  - Haunting, distant **two-tone industrial klaxon horn** echoing off the
+    concrete canyon walls at `3.2 s` and `7.0 s`.
+- **Frame-Accurate Monumental Foley**:
+  - Dense torrential rain (layered high-frequency hiss on steel catwalk +
+    mid-frequency concrete splatter).
+  - Rhythmic relay clunks as the sodium-amber warning beacons ignite.
+  - Pressurized high-velocity steam vent blasts (`6.5 s`) and heavy
+    metallic hydraulic groans (`9.5 s`).
+  - **Thunderous broadband waterfall roar** building from `10.5 s` onward
+    (shaped pink/brown noise + deep low-end rumble `40–120 Hz` modulated
+    by slow turbulent swells).
+  - Sharp, realistic **lightning crack & rolling canyon thunderclap**
+    locked precisely to the `18.5 s` lightning flash (with a realistic
+    0.35 s speed-of-sound delay for the main crack!).
+- **Mandatory Audio Verification**: verify numerically (`Peak <= -1.0 dBFS`,
+  rich audible `RMS`, zero DC offset/clicks) AND run `ffprobe` on the final
+  MP4 to confirm the stereo audio stream is muxed and non-silent.
+
+===========================================================================
+4. SMART ITERATIVE WORKFLOW (FAST 5-ROUND AUDIT -> ONE FINAL 1080p60 RENDER)
+===========================================================================
+To guarantee S-tier 3D quality without timing out on 1,680 full-res frames:
+1. **Environment Probe, Plan & 3D Look-Dev Still**:
+   - Report the chosen 3D engine, exact shared timeline, camera spline,
+     palette hexes, and 8+ brutalist micro-details.
+   - Render ONE full-res 1080p **3D Look-Dev still** first to prove real
+     3D megalophobia scale, wet concrete specular streaks, volumetric
+     searchlight cones, rain streaks, and the tiny yellow-slicker scale
+     anchor. If it looks flat, plastic, or primitive in any way, fix it
+     BEFORE animating.
+2. **Fast 3D Blockout & Motion Preview**:
+   - Render a fast low-res (`540p`, `15 fps`) motion preview + contact
+     sheet across the full 28 s to verify scale, camera crane momentum,
+     floodgate timing, and waterfall trajectory.
+3. **FIVE Harsh Critique-and-Fix Rounds (On Keyframes & Fast Previews)**:
+   - Execute **at least 5 iterative detail/lighting/fx passes**. After each
+     pass, inspect full-size 1080p keyframes AND 0.1 s action slices
+     (beacon ignition, floodgate lift, waterfall impact, 18.5 s lightning
+     flash). Explicitly **name the three weakest things** and fix them
+     before the next round.
+4. **Single Final 1080p 60 fps Render + Audio Mux & Final MP4 Inspection**:
+   - Only AFTER Round 5 passes the S-tier bar, render the full 1,680-frame
+     1080p 60 fps sequence, mux the verified 48 kHz stereo soundtrack into
+     the final H.264 MP4, and inspect the final MP4 file itself (full-size
+     frames across all acts + `ffprobe` audio check) before delivering.
+
+Report back: the 3D engine used, exact length, event timeline, brutalist
+micro-details, audio verification metrics, and honestly what is still
+weakest.

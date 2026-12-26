@@ -162,7 +162,7 @@ function render(lang, id, champion, asset) {
     ...(idea ? [zh ? `提示词思路由 ${ideaLink} 老师提供。` : `Prompt idea by ${ideaLink}.`, ''] : []),
     ...(asset ? [asset, ''] : []),
     ...(champion.musicCredit ? [`[${zh ? '配乐署名与许可' : 'Music credit and license'}](${champion.musicCredit})`, ''] : []),
-    `[${videoLabel}](${champion.videoPath})` + (champion.promptPath ? ` · [${promptLabel}](${champion.promptPath})` : ''),
+    `[${videoLabel}](${champion.masterUrl ?? champion.videoPath})` + (champion.promptPath ? ` · [${promptLabel}](${champion.promptPath})` : ''),
     '',
   ].join('\n');
 }
@@ -214,7 +214,11 @@ for (const reel of reels) {
   });
   // The attachment service may reject workflow tokens. The repository film
   // and prompt links should remain available even when embedding fails.
-  const { digest } = await mediaInfo(champion.videoPath);
+  const { digest, masterBytes, tag, name } = await mediaInfo(champion.videoPath);
+  if (masterBytes) {
+    const repo = process.env.GITHUB_REPOSITORY || 'EVEDensity/Density-List';
+    champion.masterUrl = `https://github.com/${repo}/releases/download/${tag}/${name}`;
+  }
   const reusable = saved?.version === champion.version && (!saved.digest || saved.digest === digest);
   let asset = reusable ? saved.asset : undefined;
   if (!asset && process.env.GITHUB_TOKEN && process.env.REPOSITORY_ID) {
