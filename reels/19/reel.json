@@ -21,7 +21,7 @@
     "ratio": "16:9",
     "fps": 60,
     "gate": "1080p",
-    "process": "Web Audio / Canvas 2D",
+    "process": "Web Audio / WebGL 2 + Canvas 2D",
     "model": "GPT 6.3 Astra"
   },
   "notes": [
