@@ -1,0 +1,95 @@
+{
+  "published": true,
+  "title": {
+    "zh": "PHOSPHOR-XY · 声控三维矢量示波器",
+    "en": "PHOSPHOR-XY · Audio-Driven 3D Vector Oscilloscope"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Web Audio / Canvas 2D",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "鹈鹕骑行",
+        "en": "Pedaling pelican"
+      },
+      "text": {
+        "zh": "荧光线条勾出一只骑车的鹈鹕。脚踏转动，前后轮一起滚起来。",
+        "en": "A glowing trace sketches a pelican on a bicycle. The pedals turn and both wheels roll."
+      }
+    },
+    {
+      "t": 4,
+      "slug": {
+        "zh": "轨道圆环",
+        "en": "Orbital ring"
+      },
+      "text": {
+        "zh": "左声道控制横向偏移，右声道控制纵向偏移。两路信号在屏幕上合成旋转的圆环。",
+        "en": "The left channel moves the beam horizontally and the right moves it vertically. Together they trace a rotating ring."
+      }
+    },
+    {
+      "t": 8,
+      "slug": {
+        "zh": "超立方体",
+        "en": "Hypercube"
+      },
+      "text": {
+        "zh": "内外两层方框随旋转错开，连线从彼此之间穿过。",
+        "en": "The inner and outer cubes shift out of alignment as their connecting edges cross."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "星际拦截机",
+        "en": "Interceptor"
+      },
+      "text": {
+        "zh": "光束折出机身和两侧机翼的轮廓，转动时能看清机翼的角度。",
+        "en": "The beam outlines a fuselage and a pair of wings. As the craft turns, the angle of the wings comes into view."
+      }
+    },
+    {
+      "t": 16,
+      "slug": {
+        "zh": "DNA 螺旋塔",
+        "en": "Helix spire"
+      },
+      "text": {
+        "zh": "两股线条沿同一根轴盘旋上升，交替绕到前方。",
+        "en": "Two strands wind up a shared axis, taking turns passing in front of each other."
+      }
+    },
+    {
+      "t": 20,
+      "slug": {
+        "zh": "利萨如结",
+        "en": "Lissajous knot"
+      },
+      "text": {
+        "zh": "曲线来回交叠，绕出一枚闭合的光结。",
+        "en": "The trace loops back across itself to form a closed knot of light."
+      }
+    }
+  ]
+}

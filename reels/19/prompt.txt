@@ -1,0 +1,155 @@
+PROMPT
+
+Build a single, completely self-contained HTML file (`phosphor-xy.html`,
+zero external CDNs, zero external libraries, zero external audio/image
+assets) for a landscape (`100vw x 100vh`, `overflow: hidden`) industrial
+hardware instrument:
+
+TITLE: "PHOSPHOR-XY // AUDIO-DRIVEN 3D VECTOR OSCILLOSCOPE"
+
+===========================================================================
+0. CORE ARCHITECTURAL TRUTH: ZERO 3D MESHES — 100% REAL STEREO AUDIO XY
+===========================================================================
+This is NOT a fake Canvas 3D wireframe with unrelated sound! The visual on
+the CRT MUST be drawn strictly from the live **Left (X) and Right (Y)
+stereo audio channels** produced by the Web Audio API:
+1. **Inline AudioWorklet DSP Engine (48 kHz Stereo)**:
+   - Load a custom `AudioWorkletProcessor` via `Blob` URL (with clean
+     fallback if needed) running at full audio sample rate.
+   - Inside the DSP processor, synthesize parametric 3D wireframe paths
+     $(x(\phi), y(\phi), z(\phi))$ traced continuously at the fundamental
+     oscillator pitch (`40 Hz – 220 Hz`), apply real-time 3D Euler rotation
+     matrices + perspective projection directly per sample, and output:
+     - **Left Channel** = projected $X(t)$
+     - **Right Channel** = projected $Y(t)$
+   - Include **5 selectable 3D audio-synthesized vector sculptures**:
+     1. `01 ORBITAL RING` (rotating double-ring space station / torus)
+     2. `02 HYPERCUBE` (4D-to-3D rotating tesseract wireframe)
+     3. `03 INTERCEPTOR` (angular retro sci-fi spacecraft silhouette)
+     4. `04 HELIX SPIRE` (twisted architectural tower / DNA lattice)
+     5. `05 LISSAJOUS KNOT` (harmonic 3D trefoil / knot oscillator)
+2. **Real Stereo Audio Effects Chain (Distorting Sound = Shredding 3D)**:
+   - Route the AudioWorklet stereo output through real Web Audio nodes:
+     - **Wavefolder / Soft-Hard Saturation Distortion** (`WaveShaperNode`
+       with selectable asymmetric & folding curves — cranking `DISTORT`
+       tears the sound into gritty analog overdrive AND physically shreds
+       the 3D vector beam on screen!).
+     - **Analog Resonant Lowpass Filter** (`BiquadFilterNode` — rolling
+       down cutoff smoothly rounds and melts sharp 3D corners into organic
+       curves!).
+     - **Stereo Detune / Phase Drift & Sub-Bass Harmonic Layer**.
+   - Tap the **POST-FX** stereo signal via `ChannelSplitterNode` -> two
+     `AnalyserNode`s (`fftSize = 2048` each, `smoothingTimeConstant = 0`)
+     every animation frame to obtain raw `Float32Array` `L[i]` and `R[i]`
+     samples for the WebGL2 CRT renderer.
+   - Also output to `audioCtx.destination` through a safe master limiter
+     (`DynamicsCompressorNode`) so audio is lush, punchy, and never clips.
+
+===========================================================================
+1. LANDSCAPE INDUSTRIAL HARDWARE LAYOUT (16:9 DESKTOP, NO NEON SLOP)
+===========================================================================
+Design an authentic, museum-grade **vintage laboratory rack instrument**
+inspired by classic Tektronix XY oscilloscopes, Sony PVM bezels, and
+Dieter Rams / Braun industrial minimalism. Strictly NO generic cyberpunk
+neon borders, NO purple/cyan gradients, NO web-app cards.
+
+- **Full-Viewport Landscape Chassis (`100vw x 100vh`, `display: grid`)**:
+  - **Left Bay (~58% width) — Recessed CRT Oscilloscope**:
+    - Heavy matte anodized charcoal-black chassis (`#111315`) with beveled
+      recessed CRT housing, subtle corner hex screws, and an etched dark
+      optical graticule (`10 x 8` divisions with fine center-axis ticks).
+    - **Top Micro Telemetry Strip (inside bezel)**: ultra-crisp monospace
+      readouts showing live `48.0 kHz STEREO`, `ZERO MESHES // 100% AUDIO
+      XY`, `60 FPS`, and twin slim horizontal L/R dB bar meters.
+    - **Bottom CRT Hardware Controls**: tactile toggle switches for
+      Phosphor Type (**P31 GREEN `#39FF88`**, **P3 AMBER `#FFB020`**,
+      **P4 ICE `#D8F0FF`**), `FOCUS`, `INTENSITY`, and `DECAY` (persistence).
+  - **Right Bay (~42% width) — Tactile Modular Synthesizer & Patch Bay**:
+    - Brushed dark gunmetal aluminum panel (`#17191C`) with subtle brushed
+      metal texture, crisp off-white silkscreened technical labels, and
+      recessed section dividers (`OSCILLATOR`, `3D TRANSFORM`, `ANALOG FX`,
+      `PATCH MATRIX`).
+    - **Tactile Knurled Rotary Knobs** (mouse vertical-drag with smooth
+      spring inertia, double-click to reset, subtle mechanical tick audio
+      on detents):
+      - `FREQ` (pitch), `SPIN` (3D rotation speed), `PERSP` (FOV/depth),
+      - `FOLD` (wavefolder), `DISTORT` (analog overdrive/shred),
+      - `CUTOFF` (resonant filter), `LFO RATE` (modulation speed).
+    - **Illuminated Mechanical Shape Buttons** (`01`–`05`) with warm recessed
+      LED indicators.
+    - **Interactive Physical Patch Bay (Catenary Gravity Cables)**:
+      - 4 `MOD OUT` metal 3.5mm jacks (`LFO SIN`, `S&H STEP`, `AUDIO ENV`,
+        `NOISE`) and 4 `CV IN` jacks (`DISTORT`, `FOLD`, `SPIN`, `Z-WARP`).
+      - Users click and drag from any `OUT` jack to any `IN` jack (or unplug
+        by dragging off) to patch live modulation!
+      - Render every cable on an overlay canvas using **real damped
+        catenary / Verlet hanging-rope physics** with rubberized cable
+        shading, metallic 3.5mm plugs, soft drop shadow onto the metal
+        panel, and a synthesized **crisp metallic jack plug-in "clack"**
+        sound effect!
+
+===========================================================================
+2. AUTHENTIC WEBGL2 CRT PHOSPHOR RENDERING PIPELINE (60 FPS)
+===========================================================================
+Do NOT draw plain `Canvas2D` green lines! Implement a dedicated **WebGL2**
+multi-pass phosphor renderer on the CRT canvas:
+1. **Velocity-Sensitive Electron Beam Splatting**:
+   - Render the `2048` consecutive `(L[i], R[i]) -> (L[i+1], R[i+1])`
+     audio sample segments as anti-aliased extruded quads with Gaussian
+     cross-section falloff.
+   - **Real Physics**: beam intensity MUST be inversely proportional to
+     segment length (beam velocity) — slower corners/nodes burn bright
+     white-hot, fast sweeps dim naturally, exactly like a real CRT gun!
+2. **True Ping-Pong FBO Phosphor Persistence**:
+   - Maintain a dual floating-point/RGBA framebuffer pair where each frame
+     decays the previous frame exponentially (`DECAY` knob) before
+     additively accumulating the new audio beam — producing silky,
+     authentic phosphor afterglow trails as the 3D object rotates.
+3. **Multi-Pass Optical Bloom, Subtle Scanlines & Curved Glass**:
+   - Wide soft phosphor halation bloom + tight hot core.
+   - Subtle barrel glass curvature, faint ambient studio reflection on the
+     CRT glass, delicate vignette, and etched graticule overlay.
+4. **CRT Power-On Boot Sequence**:
+   - Because browsers require a user gesture for Web Audio, launch in a
+     sleek **STANDBY** state with a prominent, tactile red/amber guarded
+     **`POWER ON`** toggle switch (or click anywhere).
+   - Flipping `POWER ON` triggers a synthesized **heavy mechanical relay
+     click + brief high-voltage CRT whine**, while the CRT screen flashes
+     a razor-thin bright horizontal line that expands vertically into the
+     full glowing 3D Orbital Ring!
+
+===========================================================================
+3. VIRAL X RECORDING MODE ("CINEMA" CHOREOGRAPHY + CLEAN HUD)
+===========================================================================
+Include two subtle hardware buttons on the top-right chassis rim:
+- **`AUTO DEMO` (Hotkey `C`)**: runs a **15-second scripted showcase
+  sequence** with smooth animated knob turns and a self-animating patch
+  cable plugging into `DISTORT` so the user can record a viral 15s X video
+  hands-free:
+  - `0–3.5 s`: powers/stabilizes clean `01 ORBITAL RING`, then smoothly
+    plugs a physical patch cable from `LFO SIN` into `FOLD` with a crisp
+    jack click.
+  - `3.5–9.0 s`: sweeps `SPIN`, `CUTOFF`, and `FREQ` while the 3D glowing
+    ring rotates with lush phosphor trails and rich analog synth bass.
+  - `9.0–13.5 s`: aggressively cranks `DISTORT` and `FOLD` to 95%, tearing
+    the synth audio into fierce overdrive while shredding the 3D ring into
+    wild, crackling electron-beam arcs.
+  - `13.5–15.0 s`: snaps `DISTORT` back down cleanly, restoring the serene
+    glowing 3D ring.
+- **`CLEAN HUD` (Hotkey `H`)**: hides any non-hardware hint tooltips while
+  keeping the authentic instrument chassis & telemetry strip intact.
+- **`SPACE`**: instant beam freeze / unfreeze (holds the phosphor frame).
+
+===========================================================================
+4. SELF-VERIFICATION BEFORE DELIVERING
+===========================================================================
+Verify that:
+- The file is 100% self-contained HTML/CSS/JS with zero external URLs.
+- It fits cleanly in `1920x1080` and `1280x720` landscape viewports with
+  zero scrollbars and responsive proportions.
+- Clicking `POWER ON` starts Web Audio with zero console errors, produces
+  rich stereo synth audio, and immediately renders the 3D vector object
+  driven strictly by `AnalyserNode` L/R data.
+- Dragging knobs, dragging/unplugging physical patch cables, switching
+  all 5 3D shapes, toggling phosphor colors, and running `AUTO DEMO` (`C`)
+  all work smoothly at 60 fps.
