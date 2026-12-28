@@ -1,0 +1,89 @@
+{
+  "published": true,
+  "title": {
+    "zh": "雨夜拉面摊：会呼吸的汤圆精",
+    "en": "Mochi Spirits at the Ramen Stall"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Three.js / GLSL · Web Audio",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "雨夜开摊",
+        "en": "Under the lanterns"
+      },
+      "text": {
+        "zh": "镜头从灯笼和木柜台之间推进。雨落在摊外，三只汤圆精在热汤里一起一伏。",
+        "en": "The camera moves in between the lanterns. Rain falls outside as three mochi spirits bob in the steaming broth."
+      }
+    },
+    {
+      "t": 5.6,
+      "slug": {
+        "zh": "第一戳",
+        "en": "First poke"
+      },
+      "text": {
+        "zh": "第一只汤圆被轻轻按扁，又笑着弹起来。粉色爱心从头顶冒出，涟漪推开了身边的伙伴。",
+        "en": "The first mochi squashes down and springs up with a grin. Pink hearts float up as ripples nudge its neighbors."
+      }
+    },
+    {
+      "t": 12.15,
+      "slug": {
+        "zh": "惊讶",
+        "en": "A little surprise"
+      },
+      "text": {
+        "zh": "镜头升到碗沿上方。第二只汤圆露出惊讶的表情，弹跳声混在雨声和气泡声里。",
+        "en": "The camera rises above the rim. The second mochi looks startled as a springy note cuts through the rain and bubbling broth."
+      }
+    },
+    {
+      "t": 18.8,
+      "slug": {
+        "zh": "转向另一侧",
+        "en": "Across the bowl"
+      },
+      "text": {
+        "zh": "镜头绕到另一侧，第三只汤圆被戳得眼睛一亮，汤面又漾开几圈波纹。",
+        "en": "The view swings around the bowl. The third mochi lights up at a tap and another set of rings spreads across the soup."
+      }
+    },
+    {
+      "t": 26.9,
+      "slug": {
+        "zh": "一起弹跳",
+        "en": "All together"
+      },
+      "text": {
+        "zh": "三只汤圆同时跃起，笑成一团。镜头缓缓拉远，灯笼和整座小摊重新入画。",
+        "en": "All three leap together, grinning. The camera eases back to bring the lanterns and the stall into view again."
+      }
+    }
+  ],
+  "releaseMaster": {
+    "sha256": "0a6961890ba9d9e50605c496175565b1f1dc9b3072e5129e623cbb5a988c8d17",
+    "bytes": 135523531,
+    "backupSha256": "712edd6b52cad838f80fac39f2b538955f20cdd55dc70f26ad9f45e0ccc17919"
+  }
+}

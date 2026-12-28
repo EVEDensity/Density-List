@@ -1,0 +1,114 @@
+PROMPT
+
+You are a senior 3D graphics engineer, NPR/cel-shading technical artist,
+and interactive sound designer. Build a **single-file, self-contained HTML**
+interactive 3D-to-2D (Cel-Shaded Anime / Ghibli NPR) web experience running
+smoothly at 60 fps in the browser. Zero external image textures, zero
+external `.glb` models, zero audio files—100% procedural 3D geometry,
+custom GLSL cel-shading, and procedural Web Audio. S tier only.
+
+PROJECT: "MOCHI SPIRITS AT THE RAMEN STALL" (雨夜拉面摊：会呼吸的汤圆精)
+
+===========================================================================
+0. TECHNICAL ARCHITECTURE & NPR CEL-SHADING PIPELINE
+===========================================================================
+- **Single-File HTML (`index.html`)**:
+  - Use **Three.js (via ES Module CDN)** with WebGL2 and custom GLSL
+    `ShaderMaterial` (or `onBeforeCompile`) so the entire scene has a
+    cohesive, hand-painted **3D-to-2D Anime / Ghibli NPR** aesthetic.
+- **Custom 3-Band Toon Shader + Warm Ink Outlines**:
+  - **Lighting Bands**: quantize `N·L` into 3 crisp, hand-painted bands
+    (warm golden highlight, soft midtone, cool-tinted shadow—never muddy
+    grey!) plus a sharp warm-amber Fresnel rim light from the lanterns.
+  - **Inverted-Hull Ink Outlines**: add crisp `THREE.BackSide` extruded
+    outline meshes on the hero bowl, mochi spirits, lanterns, and counter
+    props using a warm dark-espresso ink color (`#261B18`, NOT harsh pure
+    black) so it feels like a warm illustrated anime frame.
+  - **Color Palette (Strict Warm-vs-Cool Contrast)**:
+    - Stall Interior & Lanterns: warm honey amber (`#FFB84D`), toasted cedar
+      wood (`#7A4B2A`), creamy ivory mochi (`#FFF8EE`).
+    - Rainy Night Outside: deep twilight indigo (`#0E1B2E`), cool slate-blue
+      wet cobblestones (`#1E324A`) with warm golden lantern reflections.
+
+===========================================================================
+1. PROCEDURAL 3D SCENE & HERO MOCHI SPIRITS (ZERO PRIMITIVE SOUP)
+===========================================================================
+1. **Cozy Miniature Japanese Wooden Ramen Stall (微缩日式木质拉面摊)**:
+   - Open-front wooden stall with a gently pitched ribbed roof, eaves with
+     tiny animated dripping raindrops, a worn wooden counter with subtle
+     grain lines, a wooden stool, interior shelves stacked with tiny ceramic
+     bowls, chopsticks on a chopstick rest, a spice jar, and a small menu
+     stand.
+   - **2–3 Glowing Paper Lanterns (提灯)**: ribbed cylindrical/oval paper
+     lanterns swaying very gently in the night breeze, casting real warm
+     point lights onto the wood and broth.
+   - **Noren Curtains (暖帘)**: 3-panel indigo fabric curtains hanging along
+     the top eaves with gentle vertex-shader wind ripple and crisp
+     procedural canvas-painted white katakana (`ラーメン`).
+   - **Rainy Alley Background**: dark wet cobblestone street outside the
+     stall with glowing amber reflections and **sparse, crisp diagonal
+     hand-drawn line-art rain streaks** falling continuously outside the
+     roofline.
+2. **Hero Ceramic Ramen Bowl & Toppings (陶瓷碗与配料)**:
+   - Centerpiece on the wooden counter: a wide, hand-thrown cel-shaded
+     ceramic bowl filled with gently rippling **amber-gold ramen broth**.
+   - Stylized cel-shaded toppings bobbing subtly on the surface: a crisp
+     dark-green **nori seaweed sheet** tucked against the rim, 3 sliced
+     **green onion rings**, and a cute pink-swirl **narutomaki** fish cake.
+3. **Three Plump, Breathing Mochi Spirits (三颗会呼吸的汤圆精)**:
+   - Three chubby, super-cute white mochi spirits nestled snugly together
+     in the hot broth, each with **real-time Squash & Stretch spring
+     physics** (gentle rhythmic breathing + buoyant bobbing + soft jostling
+     against each other):
+     - **Mochi 1 (Front-Left)**: cheerful dot eyes & gentle smile (`• ᴗ •`)
+       with soft rosy pink blush cheeks.
+     - **Mochi 2 (Back-Center)**: blissful relaxed closed eyes (`◠ ᴗ ◠`),
+       bobbing lazily.
+     - **Mochi 3 (Front-Right)**: cheeky squished expression (`> ᴗ <` or
+       puffed cheeks), periodically blinking or wiggling.
+   - **Cel-Shaded Soup Bubbles & Curly Ink-Outlined Steam**:
+     - Occasional translucent cel-shaded broth bubbles rising and popping
+       with a tiny white comic ring.
+     - 3–4 stylized **curly anime steam wisps** with clean dark outlines
+       rising and fading smoothly above the bowl.
+
+===========================================================================
+2. DELIGHTFUL REAL-TIME INTERACTIONS (BUILT FOR 60 FPS RECORDING)
+===========================================================================
+- **Poke / Squish Any Mochi (Raycaster Click/Tap)**:
+  - Clicking any mochi spirit triggers a juicy **damped spring Squash &
+    Stretch** ("Duang!"), briefly swaps its facial expression (e.g., to
+    surprised `o_o` or happy `>ᴗ<`), spawns a cute floating comic sparkle
+    (`✦`) or mini heart, and emits an expanding **white comic concentric
+    ripple** across the ramen broth!
+- **Click Broth Surface**:
+  - Spawns a rising cel-shaded soup bubble and gentle broth ripple that
+    nudges nearby mochi spirits.
+- **Smooth Curated 3D Orbit**:
+  - `OrbitControls` with silky damping, clamped to a cozy viewing arc
+    (azimuth `±45°`, polar `35°–80°`, gentle zoom) so the user can rotate
+    to prove it is 100% real 3D without ever clipping behind the stall wall.
+- **Minimal Toggleable HUD (Bottom-Right, Clean Glass Pill)**:
+  - `Sound` toggle (on/off), `Rain` intensity toggle (Light / Cozy Storm),
+    `Simmer` button (makes all 3 mochi bounce happily together), and
+    **Press `H` to Hide/Show UI** for spotless 60 fps screen recording.
+
+===========================================================================
+3. PROCEDURAL WEB AUDIO (COZY RAINY NIGHT + CUTE MOCHI SFX)
+===========================================================================
+Synthesize all audio 100% procedurally via **Web Audio API** (unlocked
+cleanly on first user click):
+- **Rainy Night Ambience**: soft pink/brown filtered noise simulating gentle
+  rain pattering on the wooden roof + subtle low-frequency broth simmer.
+- **Mochi Poke SFX**: adorable pitched **soft marimba / water-drop "boing"**
+  (sine wave with fast upward pitch-bend + gentle harmonic) unique to each
+  of the 3 mochi (pentatonic triad C5 / E5 / G5).
+- **Bubble Pop SFX**: tiny crisp high-pitched "bloop" when soup bubbles pop.
+
+===========================================================================
+4. QUALITY & DELIVERY CHECKLIST
+===========================================================================
+- Ensure zero console errors, responsive full-viewport canvas (`100vw ×
+  100vh`, `devicePixelRatio` capped at 2 for locked 60 fps), and warm
+  sRGB/ACES tone mapping so the lantern glow feels lush and filmic.
+- Output the complete, runnable single-file `index.html`.
