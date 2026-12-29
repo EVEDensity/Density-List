@@ -1,0 +1,137 @@
+PROMPT
+
+Build a single, completely self-contained HTML file (`terra-12-eras-webgpu.html`,
+zero external CDNs, zero external libraries, zero external textures/audio)
+for a landscape (`100vw x 100vh`, `overflow: hidden`) interactive 3D
+planetary time-machine powered strictly by **RAW WebGPU + Inline WGSL
+Compute & Render Shaders**, designed to go viral on X:
+
+TITLE: "TERRA // 12 WORLDS OF ONE PLANET (RAW WEBGPU)"
+
+===========================================================================
+0. IRONCLAD RAW WEBGPU & WGSL ENGINEERING CONSTRAINTS (ZERO BLACK-SCREEN)
+===========================================================================
+- **STRICTLY RAW WEBGPU (`navigator.gpu`)**: NO Three.js, NO Babylon.js,
+  NO WebGL fallback bloat (show a clean minimal diagnostic card only if
+  `navigator.gpu` is unavailable).
+- **16-BYTE UNIFORM ALIGNMENT DISCIPLINE**: Pack ALL WGSL `uniform` struct
+  fields strictly as `vec4<f32>` or `mat4x4<f32>` (zero loose `vec3<f32>`
+  or `f32` padding traps) so JS `Float32Array` byte offsets match WGSL
+  100% deterministically.
+- **POLE-FREE CUBE-SPHERE GEOMETRY**: Generate Earth and Moon meshes as
+  subdivided **normalized Cube-Spheres** (no UV-sphere polar pinching) so
+  polar ice caps, Pangaea rifts, and lava cracks stay razor-sharp at every
+  latitude.
+- **HDR RENDER PIPELINE**: Render into an offscreen `rgba16float` color
+  buffer + `depth24plus` buffer, followed by a crisp WGSL post-process pass
+  (dual-threshold optical bloom for magma/impacts/city lights + ACES Filmic
+  tone mapping).
+
+===========================================================================
+1. WGSL COMPUTE SHADER: 150,000 REAL-TIME ORBITAL & EJECTA PARTICLES
+===========================================================================
+Dispatch a dedicated **WGSL Compute Shader** (`@workgroup_size(256)`)
+updating **150,000 GPU storage-buffer particles** every frame at 60 fps:
+- **4.50 Ga (Theia Impact) -> 4.45 Ga (Moon Birth)**:
+  - Particles erupt from the equatorial impact zone into **Keplerian
+    orbital rings** around Earth, physically shadowed when passing through
+    Earth's cylindrical night umbra!
+  - As the user scrubs from `4.50 Ga` toward `4.45 Ga`, the Compute Shader
+    dynamically applies gravitational spiral collapse—pulling all 150,000
+    incandescent rock fragments into a swirling accretion vortex that
+    physically condenses into the **huge molten Moon**!
+- **4.00 Ga (LHB) & 66 Ma (Chicxulub)**:
+  - Repurpose compute particles into incoming glowing meteor streaks,
+    ballistic impact ejecta arcs, and expanding global ash plumes.
+- **TODAY (Anthropocene)**:
+  - Transition a sleek subset of particles into crisp **Low-Earth Orbit
+    (LEO) satellite constellations** gliding smoothly above the night side.
+
+===========================================================================
+2. 12 DISTINCT WORLDS + TRUE PHYSICAL PROCESS STATES (NO ALPHA FADES)
+===========================================================================
+Controlled by ONE continuous non-linear Time Scrubber (`uTime` `0.0 -> 1.0`
+across 12 evenly spaced visual detents). Every stop MUST look unmistakably
+different, and every fractional value *between* stops MUST animate a true
+physical process in WGSL:
+
+- **01 (`4.54 Ga`) HADEAN MAGMA OCEAN (NO MOON)**: Blazing cracked lava
+  ocean (`#FF3B00` -> `#FFF2B2`), thick volcanic haze, **ZERO Moon**.
+  *Process -> 02*: equatorial impact flash erupts; 150k debris particles
+  blast into orbit.
+- **02 (`4.50 Ga`) THEIA IMPACT & 150K RING**: Giant glowing impact scar +
+  luminous 150,000-particle rocky ring shadowed by Earth's umbra.
+  *Process -> 03*: ring spirals & collapses into the growing molten Moon.
+- **03 (`4.45 Ga`) MOLTEN SUPER-MOON**: Huge lava-veined Moon looming
+  `~3.5x` closer/larger than today.
+  *Process -> 04*: Moon cools & spirals outward; heavy bombardment spikes.
+- **04 (`4.00 Ga`) LATE HEAVY BOMBARDMENT**: Dark basaltic crust with
+  15–25 simultaneously glowing impact craters & incoming meteor streaks.
+  *Process -> 05*: craters cool; global sea level (`uSeaLevel`) visibly
+  rises to flood basins.
+- **05 (`3.80 Ga`) ARCHEAN GREEN OCEAN & ORANGE HAZE**: Iron-rich emerald/
+  olive-green sea, volcanic island arcs, Titan-like orange methane sky.
+  *Process -> 06*: coastal rust-red iron-oxidation fronts bloom outward.
+- **06 (`2.40 Ga`) GREAT OXIDATION (RUST EARTH)**: Crimson-rust coastlines,
+  teal oceans, pale cyan sky.
+  *Process -> 07*: polar ice latitude (`uIceLat`) visibly marches from
+  `90°` poles down to the `0°` equator until locked shut.
+- **07 (`710 Ma`) SNOWBALL EARTH**: Pure white & glacial-cyan frozen sphere
+  with specular ice ridges and dark volcanic vents.
+  *Process -> 08*: equatorial ice cracks open first; ice retreats as green
+  land vegetation creeps inland.
+- **08 (`420 Ma`) FIRST GREEN LANDS**: Cobalt-blue ocean, first white
+  swirling clouds, emerald coastlines on southern Gondwana.
+  *Process -> 09*: continental SDF plates converge and weld together.
+- **09 (`250 Ma`) PANGAEA SUPERCONTINENT**: Massive C-shaped ochre/green
+  supercontinent on one hemisphere, vast Panthalassa ocean on the other.
+  *Process -> 10*: glowing tectonic rift cracks split Pangaea; plates
+  physically drift & rotate apart via continuous WGSL plate matrices.
+- **10 (`150 Ma`) JURASSIC RIFTING**: Narrow proto-Atlantic opens between
+  Laurasia and Gondwana; lush green tropics, zero polar ice.
+  *Process -> 11*: Americas drift west; India detaches and races north.
+- **11 (`66 Ma`) CHICXULUB IMPACT & ASH WINTER**: Blinding white-orange
+  impact flash & expanding shockwave ring at Yucatan; swirling amber-grey
+  global ash clouds.
+  *Process -> 12*: ash clears, India docks into Eurasia, polar ice reforms,
+  and in the final `0.02` scrub golden city lights spark on across the
+  night hemisphere.
+- **12 (`TODAY`) ANTHROPOCENE BLUE MARBLE**: Recognizable modern continents,
+  ocean sun-glint, shadowed clouds, **dense glowing golden night-side city
+  lights**, distant modern Moon, and gliding LEO satellites.
+
+===========================================================================
+3. INDUSTRIAL CHRONOMETER HUD, PROCEDURAL AUDIO & VIRAL X RECORDING MODE
+===========================================================================
+- **Minimal Astronomical Hardware HUD (16:9, Zero Neon Slop)**:
+  - **Top-Left Telemetry**: crisp tabular monospace showing live **AGE**,
+    **EPOCH TITLE**, a dynamic **LIVE PROCESS CAPTION** (describing exact
+    nodes AND in-between processes), plus live readouts: `TEMP (°C)`,
+    `O2 (%)`, `MOON DIST (km)`, `DAY LENGTH (h)` (`~6.0 h` -> `24.0 h`).
+  - **Top-Right Badge**: ultra-slim `WEBGPU COMPUTE | 150,000 PARTICLES |
+    60 FPS` badge + understated `AUTO DEMO (C)`, `CLEAN HUD (H)`, and
+    audio mute buttons.
+  - **Bottom 12-Detent Precision Time Scrubber (`height: 80px`)**: matte
+    dark anodized bar (`#101215`), 12 clickable etched detents (`4.54G` ->
+    `NOW`), weighted spring-damped draggable metal thumb.
+- **100% Procedural Web Audio API**: unlocked on first interaction /
+  `AUTO DEMO`, morphing ambient soundscapes across all 12 eras (magma
+  sub-bass -> cosmic collision boom -> glacial wind -> atmospheric swell ->
+  shockwave -> serene modern chord + faint satellite pings) + crisp
+  mechanical detent ticks.
+- **`AUTO DEMO` (Hotkey `C`)**: 24-second choreographed time-lapse from
+  `4.54 Ga` to `TODAY` with silky orbital camera movement, slowing slightly
+  for the 150k ring collapse into the Moon, Snowball lock-in, Pangaea
+  rifting, Chicxulub flash, and night city lights igniting.
+- **Hotkeys**: `Left/Right` step between the 12 eras; `Space` pauses/resumes.
+
+===========================================================================
+4. SELF-VERIFICATION BEFORE DELIVERING
+===========================================================================
+Verify that:
+- Zero external URLs, zero WebGPU validation errors, zero console errors.
+- All WGSL uniform buffers respect 16-byte alignment and compile cleanly.
+- 150,000 compute particles render at 60 fps and visibly collapse from the
+  equatorial ring into the molten Moon between `4.50 Ga` and `4.45 Ga`.
+- All 12 eras and their in-between physical processes morph smoothly with
+  synced Web Audio and zero scrollbars in `1920x1080` and `1280x720`.

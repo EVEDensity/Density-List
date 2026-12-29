@@ -1,0 +1,161 @@
+{
+  "published": true,
+  "title": {
+    "zh": "TERRA · 地球的十二个年代",
+    "en": "TERRA · 12 Worlds of One Planet"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "冥古宙",
+        "en": "Hadean magma ocean"
+      },
+      "text": {
+        "zh": "岩浆覆盖年轻的地球，表面开始凝出一层薄薄的黑色岩壳。",
+        "en": "A thin black crust begins to form over a planet of molten rock."
+      }
+    },
+    {
+      "t": 1.9,
+      "slug": {
+        "zh": "忒伊亚撞击",
+        "en": "Theia impact"
+      },
+      "text": {
+        "zh": "撞击把熔岩抛向太空，碎片在地球周围铺成一圈发光的圆盘。",
+        "en": "Molten debris thrown into orbit spreads into a glowing disk around Earth."
+      }
+    },
+    {
+      "t": 4.85,
+      "slug": {
+        "zh": "熔融的月球",
+        "en": "Molten Moon"
+      },
+      "text": {
+        "zh": "碎片聚成一颗炽热的月球，此时它离地球还很近。",
+        "en": "The debris gathers into a hot young Moon close to Earth."
+      }
+    },
+    {
+      "t": 6.6,
+      "slug": {
+        "zh": "密集轰击",
+        "en": "Heavy bombardment"
+      },
+      "text": {
+        "zh": "小行星接连击穿冷却的地壳，岩浆从缺口透出亮光。",
+        "en": "Asteroids puncture the cooling crust, exposing the glow beneath."
+      }
+    },
+    {
+      "t": 8.15,
+      "slug": {
+        "zh": "太古宙海洋",
+        "en": "Archean ocean"
+      },
+      "text": {
+        "zh": "橙色雾霭下，溶解的铁让海水泛出绿色。",
+        "en": "Dissolved iron tints the ocean green beneath an orange haze."
+      }
+    },
+    {
+      "t": 9.75,
+      "slug": {
+        "zh": "大氧化事件",
+        "en": "Great oxidation"
+      },
+      "text": {
+        "zh": "氧气与海水中的铁发生反应，海岸染上锈红色。",
+        "en": "Oxygen reacts with dissolved iron, staining the shores rust red."
+      }
+    },
+    {
+      "t": 12.15,
+      "slug": {
+        "zh": "雪球地球",
+        "en": "Snowball Earth"
+      },
+      "text": {
+        "zh": "冰层从两极铺向赤道，蓝色海洋被白色覆盖。",
+        "en": "Ice advances from both poles until it seals the ocean at the equator."
+      }
+    },
+    {
+      "t": 14.05,
+      "slug": {
+        "zh": "陆地初绿",
+        "en": "First green lands"
+      },
+      "text": {
+        "zh": "冈瓦纳大陆潮湿的边缘出现早期陆生植物。",
+        "en": "Early land plants spread along the wet fringes of Gondwana."
+      }
+    },
+    {
+      "t": 16.05,
+      "slug": {
+        "zh": "盘古大陆",
+        "en": "Pangaea"
+      },
+      "text": {
+        "zh": "大陆聚拢，连成一片环抱特提斯海的陆地。",
+        "en": "The continents join into a single landmass curving around the Tethys Sea."
+      }
+    },
+    {
+      "t": 18.6,
+      "slug": {
+        "zh": "侏罗纪裂谷",
+        "en": "Jurassic rifting"
+      },
+      "text": {
+        "zh": "板块缓缓分离，年轻的大西洋在两岸之间展开。",
+        "en": "The plates drift apart and a young Atlantic opens between green shores."
+      }
+    },
+    {
+      "t": 21.15,
+      "slug": {
+        "zh": "希克苏鲁伯撞击",
+        "en": "Chicxulub impact"
+      },
+      "text": {
+        "zh": "小行星撞向尤卡坦半岛，碎岩飞向高空。",
+        "en": "An asteroid strikes Yucatán and launches rock high above Earth."
+      }
+    },
+    {
+      "t": 23.8,
+      "slug": {
+        "zh": "今日地球",
+        "en": "Earth today"
+      },
+      "text": {
+        "zh": "城市灯光勾出夜半球的海岸线，卫星掠过近地轨道。",
+        "en": "City lights trace the coastlines on the night side as satellites pass overhead."
+      }
+    }
+  ]
+}
