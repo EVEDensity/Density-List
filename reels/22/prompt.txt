@@ -1,0 +1,166 @@
+PROMPT
+
+You are the director, 3D watchmaking technical artist, animator, and sound
+designer of one haute-horlogerie 3D macro short film. Build and render it
+entirely in code using **Blender Python (`bpy`)** as a **TRUE 3D PATH-TRACED
+CGI FILM** (1080p, 60 fps, 20 s / 1,200 frames, H.264 MP4 with 48 kHz
+stereo cinema audio). S tier only.
+
+FILM: "THE PORCELAIN AUTOMATON" (白瓷机械兰：微距绽放 — 20 s, 1080p, 60 fps)
+
+===========================================================================
+0. IRONCLAD BLENDER CYCLES MANDATE (ZERO 2D, ZERO PRIMITIVE SOUP)
+===========================================================================
+- **STRICTLY BLENDER PYTHON (`bpy`) + CYCLES ONLY**:
+  - Do NOT fall back to 2D drawing libraries, SVG, or WebGL. Build the
+    entire 3D orchid automaton, involute brass gear train, crystal stamen,
+    golden pollen particles, lighting, and rendering strictly inside
+    Blender via `bpy`.
+  - **Cycles Optical & Macro Settings**:
+    - Use **Cycles** with **OpenImageDenoise (OIDN)**, adaptive sampling,
+      and high bounces (`max_bounces = 16`, `transmission_bounces = 12`,
+      `glossy_bounces = 10`, `subsurface_bounces = 4`) so the bone-china
+      petals glow with authentic warm-cool translucency and the crystal
+      stamen refracts cleanly.
+    - Enable **AgX** color management (`Medium High Contrast`), physical
+      macro **Depth of Field (DoF)** (`100 mm`, `f/2.2` with octagonal
+      bokeh blades), and subtle **Motion Blur** (`shutter = 0.45`).
+
+===========================================================================
+1. THE BIO-MECHANICAL HERO ASSET (BONE CHINA × HOROLOGY BRASS × CRYSTAL)
+===========================================================================
+Suspended/mounted on a slender dark-brass stem in a pitch-black minimalist
+studio void (`world strength 0.005`) is a museum-grade **Phalaenopsis
+Orchid Automaton (白瓷机械兰)**:
+
+1. **Thin-Shell Bone China Petals (纯白薄胎骨瓷花瓣)**:
+   - **Sculpted Organic Geometry**: NEVER use flat planes or spheres!
+     Procedurally generate 5 distinct, gracefully cupped orchid petals (3
+     outer sepals, 2 broad lateral petals) plus a sculpted central labellum
+     (lip) with realistic tapered thickness (`~1.5 mm` at the base thinning
+     to `0.4 mm` at the ruffled edges).
+   - **Porcelain SSS + Gold Filigree Shader**:
+     - Creamy cool-white bone china (`#F4F2ED`, `roughness 0.10–0.16`,
+       `Coat Weight 0.85`, `IOR 1.52`) with physical **Subsurface
+       Scattering** (`SSS Weight 0.45`, subtle warm-ivory scattering radius)
+       so backlighting glows softly through the thin petal edges!
+     - Subtle procedural **micro-crackle porcelain glaze bump** + delicate
+       **hand-gilded 24K gold-leaf veins & rim filigree** (`metallic 0.98`,
+       `roughness 0.18`) tracing the petal borders.
+2. **Precision Horology Brass Gear Train & Hinges (精密拉丝黄铜齿轮铰链)**:
+   - **CRITICAL — REAL WATCHMAKING GEOMETRY**: procedurally generate
+     authentic **involute-tooth spur gears**, beveled spoked wheels,
+     micro-rivets, articulated linkage arms, and ruby jewel bearings
+     (`#A80028`, `IOR 1.77`) nested cleanly inside the flower's calyx and
+     hinging each porcelain petal.
+   - Shade in **brushed antique horology brass** (`#C9A45C`, `metallic
+     0.97`, `roughness 0.20–0.32`, radial anisotropic brushing, dark
+     recessed oil patina in gear teeth).
+   - **Mechanical Kinematics**: every gear MUST rotate with mathematically
+     locked tooth ratios (adjacent meshing gears counter-rotate in sync),
+     driving the petals open via **mechanical escapement damping** (smooth
+     ease-out with a subtle crisp micro-settle at the end of each stage).
+3. **Crystal & Glowing Gold-Filament Stamen + Golden Pollen (水晶金丝花蕊)**:
+   - Nestled in the heart of the orchid: a delicate cluster of **faceted
+     transparent quartz crystal buds** (`Glass BSDF`, `IOR 1.55`, subtle
+     dispersion) interwoven with **luminous 24K gold filaments** emitting
+     a soft warm core glow (`#FFCF6E`) that illuminates the surrounding
+     white porcelain from within!
+   - At full bloom (`12.8 s`), emit **250+ tiny glowing golden pollen
+     motes** drifting gently upward and outward into the dark void,
+     blooming into creamy warm bokeh spheres in the foreground and
+     background.
+4. **Dramatic Studio Lighting**:
+   - One narrow overhead-back cold-white softbox rim light (`5800 K`) to
+     ignite the bone-china petal translucency and edge highlights.
+   - One warm side key light (`3800 K`) grazing the brushed brass gears
+     and gold filigree, plus the real warm Point Light inside the stamen
+     fading up as the petals unfold.
+
+===========================================================================
+2. CINEMATIC 5-SHOT TIMELINE & MECHANICAL PACING (20 s, 1,200 FRAMES)
+===========================================================================
+STRICTLY FORBID uniform linear camera drift! Lock ALL 5 shots, gear-train
+kinematics, petal unfolding stages, and clockwork audio to ONE shared
+`TIMELINE` dictionary:
+
+- **SHOT 1 — Frames 1–210 (`0.0–3.5 s`, Macro Bud & Clockwork Winding)**:
+  - `100 mm` macro lens, `f/2.0` shallow DoF creeping slowly toward the
+    closed white bone-china orchid bud in the dark void.
+  - At `1.8 s` (Frame 108), the brass calyx ratchet winds up in 4 crisp,
+    stepped mechanical ticks; a faint warm glow leaks from the seams
+    between the closed petals.
+- **SHOT 2 — Frames 211–450 (`3.5–7.5 s`, Macro Brass Gear Engagement)**:
+  - **Hard cut** to an extreme `100 mm` macro close-up of the interlocking
+    brushed-brass gears, ruby bearings, and petal hinges.
+  - At `3.8 s` (Frame 228), the escapement releases—gears spin smoothly in
+    locked mesh, driving the outer 3 porcelain sepals open with weighted
+    mechanical damping.
+- **SHOT 3 — Frames 451–720 (`7.5–12.0 s`, Layered Unfolding — Match-Cut)**:
+  - **Action Match-Cut** to a `65 mm` 45° elevated orbital shot sweeping
+    around the opening bloom.
+  - The broad lateral porcelain petals and sculpted labellum unlock and
+    unfurl in staggered sequence (`8.0–11.8 s`), revealing the glowing
+    crystal-and-gold heart as warm internal light spills across the white
+    porcelain SSS.
+- **SHOT 4 — Frames 721–990 (`12.0–16.5 s`, Full Bloom & Golden Pollen — THE CLIMAX)**:
+  - **Hard cut** to a breathtaking `85 mm` hero macro shot executing a
+    silky **30° orbital arc** in dramatic slow motion.
+  - At `12.8 s` (Frame 768, **THE CLIMAX**), the final brass ratchet clicks
+    into full-bloom lock with a delicate petal tremor—releasing a glittering
+    cloud of **250+ luminous golden pollen motes** drifting into the pitch-
+    black studio in lush octagonal bokeh.
+- **SHOT 5 — Frames 991–1200 (`16.5–20.0 s`, Serene Luxury Close)**:
+  - **Hard cut** to a poised `85 mm` front-3/4 wide-macro pull-back
+    revealing the complete, radiant Porcelain Automaton suspended in
+    darkness. A soft overhead light glides across the gold-rimmed petals
+    as stray golden pollen drifts across the foreground bokeh.
+
+===========================================================================
+3. CINEMA-GRADE PROCEDURAL AUDIO & CLOCKWORK SYNC (48 kHz STEREO — MUXED)
+===========================================================================
+Synthesize a razor-sharp, tactile **48 kHz stereo horology soundtrack** in
+Python locked to the EXACT timestamps in `TIMELINE`, and mux cleanly into
+the final MP4 via FFmpeg (AAC 320 kbps stereo):
+- **0.0–3.5 s**: hushed studio room tone (`40 Hz`) -> 4 crisp, metallic
+  **Swiss watch-crown winding clicks** starting at `1.8 s`.
+- **3.5–7.5 s**: intimate close-miked **precision brass gear-train whirr
+  & delicate escapement ticking** paired with a subtle, resonant porcelain
+  glide.
+- **7.5–12.0 s**: warm, swelling **music-box / celesta & glass-harp
+  harmonics** blooming alongside the staggered mechanical petal clicks.
+- **12.0–16.5 s (THE CLIMAX)**: crisp **final brass ratchet lock-click**
+  at `12.8 s` -> immediately blooming into a shimmering, ethereal **crystal
+  bell chord & high-frequency golden-dust sparkle** in wide stereo reverb.
+- **16.5–20.0 s**: slow, hypnotic watchmaker's escapement tick fading
+  gently into serene silence.
+- **Mandatory Audio QA**: verify numerically (`Peak <= -1.0 dBFS`, audible
+  `RMS`, zero DC clicks) AND run `ffprobe` on the final MP4 to prove the
+  stereo audio track is muxed and non-silent.
+
+===========================================================================
+4. SMART ITERATIVE WORKFLOW (FAST AUDIT -> ONE FINAL 1080p60 RENDER)
+===========================================================================
+1. **1080p Macro Look-Dev Still First (Frame 840)**:
+   - Render ONE full-res 1080p Cycles+OIDN still of Shot 4 (Frame 840)
+     first to prove: thin translucent bone-china SSS petals with gold-leaf
+     rims, authentic involute brushed-brass gears with ruby bearings,
+     faceted crystal-and-gold stamen, and glowing golden pollen bokeh. Fix
+     any flat, opaque-plastic, or blocky gear flaws BEFORE animating.
+2. **Fast 540p Pacing & Kinematics Preview**:
+   - Render a fast low-res (`540p`, `15 fps`) preview across all 20 s to
+     verify the 5-shot cuts, meshing gear ratios, staggered petal unfolding
+     with mechanical damping, and `12.8 s` pollen release.
+3. **FIVE Harsh Critique-and-Fix Rounds (Keyframes & 0.1 s Slices)**:
+   - Execute at least 5 iterative passes, inspecting full-size 1080p
+     keyframes AND 0.1 s slices around Frame 108 (winding), Frame 240
+     (gear mesh), Frame 768 (full-bloom lock & pollen burst), and Frame
+     1,080 (luxury hero close). Name the three weakest things after each
+     round and fix them.
+4. **Final 1080p 60 fps Render (1,200 Frames) + Audio Mux & Final MP4 QA**:
+   - Render all 1,200 frames at 1080p 60 fps, mux the verified 48 kHz
+     stereo soundtrack into H.264 MP4, and inspect full-size frames across
+     all 5 shots + `ffprobe` before delivering.
+
+Report back: Blender version & engine used, exact 5-shot timeline, gear-
+kinematics verification, audio metrics, and honestly what is still weakest.

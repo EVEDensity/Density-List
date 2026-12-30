@@ -1,0 +1,84 @@
+{
+  "published": true,
+  "title": {
+    "zh": "白瓷机械兰：微距绽放",
+    "en": "The Porcelain Automaton"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Blender 5.2 · Cycles / OptiX",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "上弦",
+        "en": "Winding up"
+      },
+      "text": {
+        "zh": "镜头缓缓推近闭合的白瓷花苞。低沉的嗡鸣中，四声上弦音接连响起。",
+        "en": "The camera moves in on a closed porcelain bud. Four turns of the winding mechanism sound over a low hum."
+      }
+    },
+    {
+      "t": 3.5,
+      "slug": {
+        "zh": "放擒",
+        "en": "The escapement"
+      },
+      "text": {
+        "zh": "镜头切到机芯背面，焦点从齿面移向红宝石，再回到齿轮。三片萼片依次松开。",
+        "en": "Behind the flower, focus shifts from the gear teeth to a ruby and back. The three sepals open in sequence."
+      }
+    },
+    {
+      "t": 7.5,
+      "slug": {
+        "zh": "展瓣",
+        "en": "Unfolding petals"
+      },
+      "text": {
+        "zh": "从斜上方绕过花苞，左右两片花瓣先后舒展，唇瓣最后展开。钟琴声中浮出玻璃般的泛音。",
+        "en": "The camera circles above the bud as the two side petals unfold, followed by the lip. Glassy overtones rise above the chimes."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "盛放",
+        "en": "Full bloom"
+      },
+      "text": {
+        "zh": "机芯在第 12.8 秒锁止。花瓣轻轻回颤，花粉随之散开，一声钟鸣接住金属的脆响。",
+        "en": "At 12.8 seconds the mechanism locks. The petals tremble and release a cloud of pollen. A bell rings out after the metallic click."
+      }
+    },
+    {
+      "t": 16.5,
+      "slug": {
+        "zh": "余响",
+        "en": "Last ticks"
+      },
+      "text": {
+        "zh": "镜头从花朵前侧缓缓拉远，一线顶光掠过瓷瓣的金边。最后五声滴答渐渐隐去。",
+        "en": "The camera draws back as overhead light sweeps across the gilded edges of the porcelain petals. The final five ticks fade away."
+      }
+    }
+  ]
+}
