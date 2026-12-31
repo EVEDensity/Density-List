@@ -1,0 +1,84 @@
+{
+  "published": true,
+  "title": {
+    "zh": "零重力金缮：碎瓷重圆",
+    "en": "Kintsugi in Zero-G: Shatters to Gold"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "Blender 5.2 · Cycles / OptiX",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "裂隙",
+        "en": "First light"
+      },
+      "text": {
+        "zh": "镜头从外撇的瓶口滑向颈部。低音渐起，釉面的一道细裂纹忽然亮了起来。",
+        "en": "The camera glides from the flared lip down the neck. A low tone swells and a hairline crack in the glaze lights up."
+      }
+    },
+    {
+      "t": 3.5,
+      "slug": {
+        "zh": "碎瓷悬停",
+        "en": "Suspended shards"
+      },
+      "text": {
+        "zh": "瓷瓶迸裂。镜头从低处迅速拉远，跟着一块瓶颈碎片慢慢停在空中。",
+        "en": "The vase shatters. The camera pulls back from a low angle, tracking a shard from the neck until it hangs still in midair."
+      }
+    },
+    {
+      "t": 7.5,
+      "slug": {
+        "zh": "金滴牵丝",
+        "en": "Threads of gold"
+      },
+      "text": {
+        "zh": "一滴液金掠过碎瓷裸露的断面，拉出细丝，连向瓶腹。埙的气声和泛音渐渐浮现。",
+        "en": "A drop of molten gold passes the exposed clay, trailing a filament toward the belly of the vase. The breathy tones of a xun rise through the hiss."
+      }
+    },
+    {
+      "t": 12,
+      "slug": {
+        "zh": "重圆",
+        "en": "Reassembly"
+      },
+      "text": {
+        "zh": "金丝绷紧，碎片减速归位，在第 870 帧扣合。多余的金液溅起又缩回，铜钟随之响起。",
+        "en": "The threads tighten. The shards slow and lock together at frame 870. Beads of gold splash out and draw back as a bronze bell rings."
+      }
+    },
+    {
+      "t": 16.5,
+      "slug": {
+        "zh": "金痕",
+        "en": "Raised seams"
+      },
+      "text": {
+        "zh": "瓷瓶落在黑曜石上。镜头绕向一侧，光沿凸起的金缝移动，一点余烬从近处飘过。",
+        "en": "The vase settles on obsidian. As the camera arcs to one side, light travels along the raised gold seams and an ember drifts across the foreground."
+      }
+    }
+  ]
+}

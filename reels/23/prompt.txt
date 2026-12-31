@@ -1,0 +1,144 @@
+PROMPT
+
+You are the director, 3D technical artist, physics simulation TD, and sound
+designer of one museum-grade 3D art-film. Build and render it entirely in
+code using **Blender Python (`bpy`)** as a **TRUE 3D PATH-TRACED CGI FILM**
+(1080p, 60 fps, 20 s / 1,200 frames, H.264 MP4 with 48 kHz stereo cinema
+audio). S tier only.
+
+FILM: "KINTSUGI IN ZERO-G: SHATTERS TO GOLD" (零重力金缮：碎瓷重圆 — 20 s, 1080p, 60 fps)
+
+===========================================================================
+0. IRONCLAD BLENDER CYCLES MANDATE (ZERO 2D SHORTCUTS)
+===========================================================================
+- **STRICTLY BLENDER PYTHON (`bpy`) + CYCLES ONLY**:
+  - Do NOT fall back to 2D drawing, SVG, or fake post-processing. Build the
+    entire 3D scene, rigid-body physics, curves/metaballs, particle embers,
+    materials, lighting, and camera paths inside Blender via `bpy`.
+  - **Cycles Path-Tracing Settings**:
+    - High ray bounces (`max_bounces = 16`, `transmission_bounces = 12`,
+      `glossy_bounces = 8`, `caustics_reflective = True`, `caustics_refractive
+      = True`) driven by **OpenImageDenoise (OIDN)**.
+    - Enable **AgX** color management with `Medium High Contrast`, physical
+      **Depth of Field (DoF)** (`85 mm`, `f/2.0` with octagonal bokeh),
+      and true **Motion Blur** (`shutter = 0.5`) for the high-speed impact.
+
+===========================================================================
+1. THE MATERIAL DUET: SONG RU WARE & MOLTEN 24K GOLD
+===========================================================================
+1. **Song Dynasty Ru Ware Celadon Vase (宋代汝窑天青瓷瓶)**:
+   - Historically authentic **Ru Ware paper-beater / long-necked vase (纸槌瓶)**
+     proportions (`~0.22 m` height), featuring a flared mouth, cylindrical
+     neck, sloping shoulders, and slightly tapering body.
+   - **Ceramic Glaze Shader**:
+     - Pale azure celadon (`#92B6BA` to `#A8C4C6`), semi-translucent with
+       physical **Subsurface Scattering** (`SSS weight 0.28`, radius
+       `[0.02, 0.03, 0.04]`, pale jade-green scattering tint).
+     - Intricate procedural **cicada-wing ice crackle glaze (蝉翼冰裂纹)**:
+       high-frequency Voronoi-crack normal and roughness map (`roughness
+       0.12` on smooth glaze, micro-raised roughness `0.35` along cracks).
+     - Raw, unglazed terracotta/clay interior body (`#8A6B53`, rough, porous,
+       `roughness 0.72`) exposed strictly on fractured edge faces.
+2. **Molten & Solid 24K Kintsugi Gold (24K液态金流与金缮脉络)**:
+   - **The Molten State (Frames 450–900)**: luminous, fluid, viscous
+     filaments of molten 24K gold (`#FFC53D` core, `#FF8A00` incandescent
+     edges, emission strength `2.5–5.0`, `roughness 0.10`). Driven by
+     **animated Bezier splines converted to bevel meshes / Metaballs** that
+     snake through the void, wrapping and clinging to the fractured edges.
+   - **The Solid Kintsugi Veins (Frames 900–1200)**: mirror-polished 24K
+     gold leaf (`metallic 0.98`, `roughness 0.16–0.28`, anisotropic brush),
+     slightly raised/beaded along the seam lines with microscopic gold
+     spatters and irregular weld-beading.
+3. **The Dark Obsidian Exhibition Base**:
+   - Matte-black micro-scratched obsidian display pedestal (`#0A0A0C`,
+     `roughness 0.38`), lit by a single narrow overhead studio softbox and
+     cold-white grazing rim lights (`5500 K`).
+
+===========================================================================
+2. CINEMATIC 5-SHOT CAMERA TRANSITIONS & BEZIER MOTION RAMPING (20 s, 1,200 F)
+===========================================================================
+Strictly forbid uniform camera drift! Use **5 distinct cinematic shots**
+(Blender Timeline Camera Markers) with **match-cut kinetic momentum** and
+explicit **Bezier F-Curves**:
+
+- **SHOT 1 — Frames 1–210 (`0.0–3.5 s`, Macro Stillness & Tension)**:
+  - `100 mm` macro lens, `f/1.8` shallow DoF creeping slowly along the
+    flared neck and crackle glaze. At `2.6 s` (Frame 156), a deep resonant
+    thrum echoes; a hairline fracture glows with internal gold light.
+- **SHOT 2 — Frames 211–450 (`3.5–7.5 s`, High-Speed Blast to Zero-G Suspension)**:
+  - **Hard Cut / Whip-Zoom** to a `35 mm` low-angle tracking shot.
+  - At `3.5 s` (Frame 210, **THE IMPACT**): the vase shatters in slow motion
+    (`phantom-4K speed ramp`, fast blast `3.5–4.2 s`, decelerating into
+    suspended weightlessness `5.0–7.5 s`).
+  - Dozens of jagged, knife-sharp celadon shards and porcelain dust drift
+    outward, tumbling lazily. Camera tracks a tumbling neck shard as it
+    slows to a complete zero-gravity hover.
+- **SHOT 3 — Frames 451–720 (`7.5–12.0 s`, Golden Threads Weaving)**:
+  - **Macro Match-Cut** into an `85 mm` tight tracking shot weaving through
+    the void between suspended shards.
+  - At `7.5 s` (Frame 450, **THE TURN**), dozens of searing, incandescent
+    liquid 24K gold strands emerge from the dark, snaking and threading
+    through the gaps, clinging to raw clay fractures and lacing the shards
+    together like a luminous golden constellation.
+- **SHOT 4 — Frames 721–990 (`12.0–16.5 s`, Kinetic Reverse Pull-Back & Reset)**:
+  - **Hard Cut** to a sweeping `50 mm` wide view.
+  - At `12.0 s` (Frame 720, **THE SNAP**), the gold strands pull taut and
+    violently pull all shards BACK toward the center with sudden Bezier
+    deceleration (`12.0–14.5 s`).
+  - Shards lock together with a heavy visual snap at `14.5 s`; excess
+    molten gold oozes, welds, and rapidly cools into dazzling kintsugi seams.
+- **SHOT 5 — Frames 991–1200 (`16.5–20.0 s`, Hero Reveal & Re-settle)**:
+  - **Action Match-Cut** into a stately `60 mm` 3/4 low-angle hero camera.
+  - The complete gold-seamed Ru ware vase gently floats down/settles onto
+    the obsidian stand. A slow **30° orbital sweep** catches glints of
+    golden veins across the pale azure glaze. One stray golden ember drifts
+    across the foreground bokeh.
+
+===========================================================================
+3. CINEMA-GRADE PROCEDURAL AUDIO & RHYTHMIC SYNC (48 kHz STEREO — MUXED)
+===========================================================================
+Synthesize a theatrical **48 kHz stereo soundtrack** in Python from the same
+timeline and mux into the final MP4 via FFmpeg (AAC 320 kbps stereo):
+- **0.0–3.5 s**: near-silent dark room sub-hum (`38 Hz`) + resonant
+  porcelain hairline crackle & internal chime at `2.6 s`.
+- **3.5–7.5 s (The Blast)**: explosive **porcelain shatter & ringing impact**
+  at `3.5 s` (sharp high-frequency ceramic crash + sub-bass punch), instantly
+  decaying into a muffled, low-gravity vacuum roar and fine drifting
+  tinkles.
+- **7.5–12.0 s (The Gold)**: sizzling **molten-metal crackle & liquid-gold
+  whoosh** threading across stereo channels, layered with an ancient,
+  breathy **Xun (埙) / Xiao flute** harmonic.
+- **12.0–16.5 s (The Snap)**: accelerating metallic-tension draw -> heavy
+  **ceramic-on-ceramic locking impact (*Clack-Thud*)** at `14.5 s`, followed
+  by a resonant, vibrating **ancient bronze bell / singing bowl** ring.
+- **16.5–20.0 s**: deep, lingering bell resonance + delicate cooling metal
+  pinks, resolving into serene silence.
+- **Mandatory Audio QA**: verify numerically (`Peak <= -1.0 dBFS`, audible
+  `RMS`, zero DC clicks) AND run `ffprobe` on the final MP4 to prove the
+  stereo audio track is muxed and non-silent.
+
+===========================================================================
+4. SMART ITERATIVE WORKFLOW (FAST AUDIT -> ONE FINAL 1080p60 RENDER Pass)
+===========================================================================
+1. **1080p Material & Composing Look-Dev Still First (Frame 1,020)**:
+   - Render ONE full-res 1080p Cycles+OIDN still of the complete Kintsugi
+     vase at Frame 1,020 first to prove: translucent Ru ware SSS, realistic
+     ice crackle glaze, non-primitive natural fracture geometries, raised
+     anisotropic 24K gold seam welds, and obsidian pedestal. Fix any flat,
+     plastic, or CGI flaws BEFORE animating.
+2. **Fast 540p Pacing & Physics Preview**:
+   - Render a fast low-res (`540p`, `15 fps`) preview across all 20 s to
+     verify the 5-shot cuts, Shot 2 shatter-to-float physics, Shot 3 gold
+     spline weaving, and Shot 4 reverse-pulling snap.
+3. **FIVE Harsh Critique-and-Fix Rounds (Keyframes & 0.1 s Slices)**:
+   - Execute at least 5 iterative passes, inspecting full-size 1080p
+     keyframes AND 0.1 s slices around Frame 210 (shatter), Frame 450 (gold
+     lacing), Frame 870 (snap impact), and Frame 1,020 (hero glow). Name
+     the three weakest things after each round and fix them.
+4. **Final 1080p 60 fps Render (1,200 Frames) + Audio Mux & Final MP4 QA**:
+   - Render all 1,200 frames at 1080p 60 fps, mux the verified 48 kHz
+     stereo soundtrack into H.264 MP4, and inspect full-size frames across
+     all 5 shots + `ffprobe` before delivering.
+
+Report back: Blender version & engine used, exact 5-shot timeline, audio
+verification metrics, and honestly what is still weakest.
