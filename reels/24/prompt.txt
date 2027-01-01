@@ -1,0 +1,129 @@
+PROMPT
+
+Build a single, completely self-contained HTML file (`odyssey-aegean-webgpu.html`,
+zero external CDNs, zero external libraries, zero external textures/audio)
+for a landscape (`100vw x 100vh`, `overflow: hidden`) interactive 3D
+IMAX-grade stormy ocean experience inspired by Christopher Nolan's *The
+Odyssey* (2026), powered strictly by **RAW WebGPU + Inline WGSL Compute &
+Render Shaders**, designed to go viral on X:
+
+TITLE: "THE ODYSSEY // AEGEAN STORM SIMULATOR (RAW WEBGPU)"
+
+===========================================================================
+0. IRONCLAD RAW WEBGPU & WGSL ENGINEERING CONSTRAINTS
+===========================================================================
+- **STRICTLY RAW WEBGPU (`navigator.gpu`)**: NO Three.js, NO external
+  libraries (show a clean minimal diagnostic card only if `navigator.gpu`
+  is unavailable; handle `device.lost` gracefully).
+- **16-BYTE UNIFORM ALIGNMENT DISCIPLINE**: Pack ALL WGSL `uniform` struct
+  fields strictly as `vec4<f32>` or `mat4x4<f32>` so JS `Float32Array`
+  offsets match WGSL 100% deterministically.
+- **HDR IMAX RENDER PIPELINE**: Render into an offscreen `rgba16float`
+  color buffer + `depth24plus` depth buffer, followed by a WGSL post-
+  process pass: subtle optical bloom (for lightning bolts, wet specular
+  glints, and the ship's bronze brazier), fine 70mm film grain, subtle
+  anamorphic vignette, and ACES Filmic tone mapping.
+
+===========================================================================
+1. GPU COMPUTE OCEAN SIMULATION (BEAUFORT 0 MIRROR -> BEAUFORT 12 WRATH)
+===========================================================================
+Implement a high-resolution, real-time **WGSL Compute Shader ocean
+heightfield + foam advection solver** (256x256 or 512x512 tileable
+multi-cascade directional wave spectrum / FFT-style JONSWAP synthesis
+writing `displacement`, `normal`, and `Jacobian foam` into storage
+textures every frame) rendered onto a dense, view-frustum-projected
+ocean mesh extending cleanly to the stormy horizon:
+- **Continuous Storm Scrubber (`uStorm` from `0.00` to `1.00`)**:
+  - **`0.00` (BEAUFORT 0 — MIRROR CALM)**: Eerie, breathless, glassy dark-
+    obsidian Aegean sea reflecting brooding twilight clouds with faint
+    micro-ripples.
+  - **`0.35` (BEAUFORT 5 — GATHERING SWELL)**: Rising dark-teal swells,
+    first scattered whitecaps, mist building on the horizon.
+  - **`0.70` (BEAUFORT 9 — AEGEAN GALE)**: Steep 12-meter rolling waves,
+    lacing foam streaks, heavy rain curtains.
+  - **`1.00` (BEAUFORT 12 — WRATH OF POSEIDON)**: Monstrous 25-meter
+    towering abyssal-emerald swells with razor-sharp curling crests,
+    chaotic foam webs, and translucent **emerald subsurface scattering
+    (SSS)** glowing through thin wave peaks whenever lightning flashes!
+
+===========================================================================
+2. PROCEDURAL ANCIENT GREEK GALLEY & ABYSSAL LEVIATHAN SHADOW
+===========================================================================
+- **Hero Vessel (Ancient Greek Trireme / Lone Wooden Galley)**:
+  - Procedurally built crisp 3D hull with curved prow/ram, dark wet timber
+    planks, taut weather-beaten mast & tattered dark sail, and a **warm
+    flickering bronze fire-brazier (`#FF7A18`)** at the stern casting real
+    dynamic warm point-light onto the wet deck and surrounding dark waves.
+  - **True Multi-Point Buoyancy**: sample the live wave height/normal at
+    bow, stern, port, and starboard every frame so the ship physically
+    pitches, rolls, plunges into troughs, and crests towering swells with
+    realistic weight and inertia.
+- **THE VIRAL LIGHTNING TWIST — SUBSURFACE ABYSSAL SHADOW**:
+  - Trigger branching procedural **3D sky lightning bolts** automatically
+    at high storm levels (or instantly via `LIGHTNING (L)`).
+  - For `~0.25 s` during each blinding lightning flash, light penetrates
+    deep into the translucent green water—briefly revealing a **colossal,
+    ominous dark silhouette** (a massive serpentine leviathan / Charybdis
+    shadow) gliding slowly beneath the ship's hull before vanishing back
+    into the pitch-black abyss!
+
+===========================================================================
+3. WGSL COMPUTE PARTICLES: 120,000 RAIN STREAKS & WAVE SPINDRIFT
+===========================================================================
+Dispatch a dedicated **WGSL Compute Shader** (`@workgroup_size(256)`)
+updating **120,000 GPU storage-buffer particles** at 60 fps:
+- **Wind-Whipped Spindrift & Sea Spray**: torn dynamically off high wave
+  crests and blown horizontally across the camera as `uStorm` rises.
+- **Torrential Slanted Rain**: dense, motion-blurred rain streaks catching
+  the warm orange glow of the ship's brazier and exploding into crisp
+  silver-white during lightning strikes.
+
+===========================================================================
+4. NOLAN IMAX CAMERAS, INDUSTRIAL HUD & PROCEDURAL WEB AUDIO
+===========================================================================
+- **3 IMAX Camera Presets** (smooth damped transitions + mouse orbit/zoom):
+  1. **`WATERLINE IMAX` (Default)**: dramatic low-angle shot just above
+     the churning swells looking slightly up at the lone galley as 25m
+     walls of water tower behind it.
+  2. **`BOW DECK`**: tense, claustrophobic POV near the wet wooden prow
+     plunging straight into oncoming walls of emerald water.
+  3. **`WIDE AEGEAN`**: sweeping high-altitude shot emphasizing the
+     helpless scale of the tiny glowing ship in an endless black storm.
+- **Minimal Industrial Hardware HUD (16:9, Zero Neon Slop)**:
+  - **Top-Left Telemetry**: crisp tabular monospace showing `SEA STATE`
+    (`BEAUFORT 0` -> `BEAUFORT 12`), live `WAVE HEIGHT (m)` (`0.1 m` ->
+    `24.8 m`), `WIND (kts)` (`2 kts` -> `78 kts`), and `AEGEAN SEA //
+    37°26'N 25°20'E`.
+  - **Top-Right Controls**: slim `WEBGPU COMPUTE | 120,000 PARTICLES |
+    60 FPS` badge + `LIGHTNING (L)`, `AUTO DEMO (C)`, `CLEAN HUD (H)`, and
+    audio mute toggle.
+  - **Bottom Storm Intensity Scrubber (`height: 76px`)**: matte dark
+    anodized bar (`#0D1014`), etched Beaufort detents (`0`, `4`, `8`, `12`),
+    weighted spring-damped draggable metal thumb.
+- **100% Procedural Web Audio API**:
+  - Unlocked on first interaction / `AUTO DEMO` with master limiter.
+  - Synthesizes layered deep sub-bass ocean swells, howling bandpass-
+    filtered wind, torrential rain hiss, subtle wet **wooden hull creaks**
+    tied to ship roll velocity, and colossal **delayed rolling thunder**
+    following every lightning flash.
+- **`AUTO DEMO` (Hotkey `C`)**: 18-second choreographed IMAX trailer cut:
+  - `0.0–3.5 s`: eerie `BEAUFORT 0` mirror-calm Aegean sea, lone ship
+    drifting quietly with warm brazier reflection.
+  - `3.5–10.5 s`: smoothly ramps `uStorm` from `0.0` to `1.0` as sky
+    darkens, rain erupts, and 25-meter swells violently toss the ship.
+  - `10.5–14.0 s`: cuts to dramatic `WATERLINE IMAX` angle -> fires a
+    blinding **Zeus Lightning Strike** illuminating the emerald wave crests
+    and revealing the **colossal underwater shadow** beneath the hull!
+  - `14.0–18.0 s`: pulls out to `WIDE AEGEAN` as the tiny glowing ship
+    battles the endless stormy abyss.
+
+===========================================================================
+5. SELF-VERIFICATION BEFORE DELIVERING
+===========================================================================
+Verify that:
+- Zero external URLs, zero WebGPU validation errors, zero console errors.
+- All WGSL uniform buffers respect 16-byte alignment and compile cleanly.
+- Ocean transitions smoothly from glassy mirror calm (`0.0`) to towering
+  25m storm swells (`1.0`) at 60 fps with real ship buoyancy, 120k compute
+  particles, lightning subsurface glow + underwater shadow reveal, and
+  synced procedural thunder/storm audio in `1920x1080` and `1280x720`.

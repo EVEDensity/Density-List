@@ -1,0 +1,84 @@
+{
+  "published": true,
+  "title": {
+    "zh": "奥德赛 · 爱琴海风暴",
+    "en": "The Odyssey · Aegean Storm Simulator"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU / WebGL 2",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "风暴开场",
+        "en": "Into the storm"
+      },
+      "text": {
+        "zh": "闪电照亮条纹船帆，近 25 米的巨浪翻过船舷，海面下掠过一道巨影。",
+        "en": "Lightning illuminates the striped sail. A wave nearly 25 metres high towers over the ship as a vast shadow passes below."
+      }
+    },
+    {
+      "t": 1.1,
+      "slug": {
+        "zh": "一瞬风平",
+        "en": "Mirror calm"
+      },
+      "text": {
+        "zh": "滑杆从最高档拉到最低档。风雨声退去，桅杆与船身倒映在平静的海面上。",
+        "en": "The slider drops from maximum to minimum. Wind and rain fade, leaving the mast and hull reflected in still water."
+      }
+    },
+    {
+      "t": 3.9,
+      "slug": {
+        "zh": "风浪再起",
+        "en": "The storm returns"
+      },
+      "text": {
+        "zh": "随着滑杆推回右端，水面从细小波纹隆起成浪，白沫沿着浪脊铺开。",
+        "en": "As the slider moves right, ripples swell into waves and white foam spreads along their crests."
+      }
+    },
+    {
+      "t": 6.73,
+      "slug": {
+        "zh": "船首",
+        "en": "Bow deck"
+      },
+      "text": {
+        "zh": "视角切到前甲板。缆绳随船身倾斜，船首迎着下一道浪抬起。",
+        "en": "From the forward deck, the rigging tilts with the ship as the bow rises toward the next wave."
+      }
+    },
+    {
+      "t": 9.3,
+      "slug": {
+        "zh": "高空全景",
+        "en": "Wide Aegean"
+      },
+      "text": {
+        "zh": "镜头升高，船缩成浪谷间的一抹红色。闪电再次照亮整片海面，画面接回开场。",
+        "en": "From above, the sail is a fleck of red between the swells. Lightning lights the sea again as the shot loops back to the opening."
+      }
+    }
+  ]
+}
