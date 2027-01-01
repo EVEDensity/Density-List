@@ -175,8 +175,7 @@ const dict = {
 
 function initialLang() {
   const saved = localStorage.getItem('broadcast-archive-lang');
-  if (saved === 'en' || saved === 'zh') return saved;
-  return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return saved === 'zh' ? 'zh' : 'en';
 }
 
 export const i18n = {
