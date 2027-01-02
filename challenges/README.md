@@ -1,6 +1,6 @@
 # 踢馆投稿指南
 
-每份踢馆 PR 对应一卷已发布磁带的一个新版本。先在[作品列表](../README.md#已发布作品)确认编号，再把以下三个文件放进同一个新目录。可以从[首页提示词示例](../README.md#踢馆投稿)开始。
+每份踢馆 PR 对应一卷已发布磁带的一个新版本。先在[作品列表](../README.zh.md#已发布作品)确认编号，再把以下三个文件放进同一个新目录。可以从[首页提示词示例](../README.zh.md#踢馆投稿)开始。
 
 新的一卷放在 `reels/<下一个编号>/`。必交 `prompt.txt`、`video.mp4` 或 `video.webm` 和 `reel.json`。有互动场景再加 `experience.html`。纯视频可参考 [04 号](../reels/04/)。`reel.json` 的 `published` 为 true，填写双语标题、作者（同下方示例）、`metadata.model` 和双语分段注记。
 

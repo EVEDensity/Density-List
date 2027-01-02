@@ -4,81 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>One-shot challenge · Rules</title>
-    <link rel="stylesheet" href="/src/styles/challengeRules.css" />
+    <link rel="canonical" href="./challenge-rules.html" />
+    <meta http-equiv="refresh" content="0; url=./challenge-rules.html" />
   </head>
   <body>
-    <main class="rules">
-      <header class="rules-header">
-        <a class="rules-back" href="./">Back to the archive</a>
-        <a href="./challenge-rules.html">简体中文</a>
-        <h1><span>One-shot challenge</span><span class="rules-title-divider"> · </span><span>Rules</span></h1>
-      </header>
-
-      <section aria-labelledby="one-shot">
-        <h2 id="one-shot">1. What counts as a valid one-shot?</h2>
-        <ul>
-          <li><strong>One turn, straight through</strong>: you may rewrite the original prompt, and you may use any model or tool, but you send <strong>one prompt and the model must generate the complete file in that single turn</strong>. No follow-up turns to fix bugs, no iterative tuning, and no hand-written feature code.</li>
-          <li>
-            <strong>Allowed</strong>:
-            <ul>
-              <li>Running the same prompt more than once and submitting the best result;</li>
-              <li>The smallest cleanup needed to run the file, such as removing a Markdown code fence or closing a tag that was cut off.</li>
-            </ul>
-          </li>
-          <li><strong>Proof</strong>: include the <strong>full prompt, the model or tool name, and a screenshot or share link of the generation</strong> that shows it came from a single turn.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="submission">
-        <h2 id="submission">2. The HTML entry and how to submit</h2>
-        <h3>The file</h3>
-        <ul>
-          <li>It must be <strong>one <code>.html</code> file</strong>, with CSS and JavaScript inline. Opening it in a browser runs it. No local build and no <code>npm install</code>.</li>
-          <li>Public CDNs such as Three.js or GSAP are allowed. <strong>Do not link local images or dead image hosts. No malicious scripts and no tracking.</strong></li>
-          <li>It should run smoothly in current desktop browsers, without obvious errors.</li>
-          <li>Real-time 3D entries can use <strong>WebGL 2</strong> directly. Include a screenshot or recording of it running. Entries that use WebGPU must fall back to WebGL 2 on startup failure, keeping the same scene, controls, and key visual effects. Show a test with WebGPU disabled.</li>
-        </ul>
-        <h3>How to submit</h3>
-        <ol>
-          <li>
-            <strong>Open a pull request</strong>. Fork <a href="https://github.com/EVEDensity/Density-List">EVEDensity/Density-List</a> and put <code>experience.html</code>, <code>prompt.txt</code>, and <code>entry.json</code> in <code>challenges/reel-number/version/</code>. See the <a href="https://github.com/EVEDensity/Density-List/blob/main/challenges/README.md">submission folder example</a>.
-            <ul>
-              <li><strong>PR title</strong>: <code>[Challenge] 01-Infinite Poolrooms - your ID</code></li>
-              <li>Avatars and demo files are optional. For a separate video, include chronological bilingual notes in <code>entry.json</code>. Otherwise the original film and notes are used.</li>
-              <li>Include the submission folder, single-turn proof, demo, and any applicable WebGL 2 test. The submission files supply the prompt, model, and author credit.</li>
-            </ul>
-          </li>
-          <li><strong>Include a demo</strong>. A screenshot or recording attached to the PR is enough. You can also link a post on X, Bilibili, Xiaohongshu, or Douyin with the reel number and an <code>@</code> mention of the author. Community response can count toward judging.</li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="judging">
-        <h2 id="judging">3. How entries are judged</h2>
-        <p>The maintainer reviews submissions on four criteria. Site votes and the maintainer’s selection determine the default version after acceptance.</p>
-        <ol>
-          <li><strong>Picture</strong>: whether light, material, framing, and atmosphere clearly surpass the current version;</li>
-          <li><strong>Interaction</strong>: whether it feels direct, holds a steady frame rate, and has a detail worth staying for;</li>
-          <li><strong>The prompt</strong>: whether someone else can follow it and reach the same standard;</li>
-          <li><strong>Response</strong>: real comments and engagement on the demo post count.</li>
-        </ol>
-        <p>The decision is posted on the pull request. Nothing is decided off to the side.</p>
-      </section>
-
-      <section aria-labelledby="credit">
-        <h2 id="credit">4. What happens if an entry is accepted</h2>
-        <ul>
-          <li><strong>It joins the archive</strong>. Merging adds the accepted entry as a selectable version of its reel. Visitors can still open the original and previously accepted entries.</li>
-          <li><strong>The default version follows votes</strong>. A version with more votes than the maintainer’s selection becomes the default. With no votes or a tie against that selection, the archive follows the maintainer’s setting, which defaults to the original.</li>
-          <li>
-            <strong>The credit stays</strong>:
-            <ul>
-              <li><strong>On the site</strong>: the reel page keeps your <strong>name</strong>, the <strong>model</strong>, and the <strong>X, GitHub, or homepage link</strong> you choose;</li>
-              <li><strong>In the repository</strong>: the README thanks board counts accepted works. The challenge board counts reels currently held by each author;</li>
-              <li><strong>The license</strong>: accepted work stays under the same free open-source license as the repository. The credit stays with it.</li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-    </main>
+    <p>The challenge rules are now in English by default: <a href="./challenge-rules.html">continue to the rules</a>.</p>
   </body>
 </html>

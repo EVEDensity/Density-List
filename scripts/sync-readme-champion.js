@@ -10,8 +10,8 @@ const idPattern = /^(0[1-9]|[1-9]\d+)$/;
 const versionPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const statePath = new URL('../docs/champion-readout.json', import.meta.url);
 const pages = [
-  { file: new URL('../README.md', import.meta.url), lang: 'zh' },
-  { file: new URL('../README.en.md', import.meta.url), lang: 'en' },
+  { file: new URL('../README.md', import.meta.url), lang: 'en' },
+  { file: new URL('../README.zh.md', import.meta.url), lang: 'zh' },
 ];
 
 const readJson = async url => JSON.parse(await readFile(url, 'utf8'));

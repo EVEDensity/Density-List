@@ -46,7 +46,7 @@ jobs:
           REPOSITORY_ID: ${{ github.repository_id }}
       - name: Publish the updated readout
         run: |
-          git add -A README.md README.en.md docs/champion-readout.json docs/images/boards
+          git add -A README.md README.zh.md docs/champion-readout.json docs/images/boards
           if git diff --cached --quiet; then
             echo "No README change."
           else

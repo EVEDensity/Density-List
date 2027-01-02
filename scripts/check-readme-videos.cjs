@@ -11,7 +11,7 @@ async function main() {
   const browser = await chromium.launch({channel: process.platform === 'win32' ? 'msedge' : 'chrome',
     ...(process.env.TEST_PROXY ? {proxy:{server:process.env.TEST_PROXY}} : {})});
   try {
-    for (const file of ['README.md','README.en.md']) {
+    for (const file of ['README.md','README.zh.md']) {
       const page = await browser.newPage();
       const url = 'https://github.com/' + process.env.GITHUB_REPOSITORY + '/blob/' + sha + '/' + file;
       await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});

@@ -38,7 +38,7 @@ export class ScreeningRoom {
     });
     const rulesLink = this.copyDialog.querySelector('.copy-dialog-rules a');
     if (rulesLink) {
-      rulesLink.href = i18n.lang === 'en' ? './challenge-rules.en.html' : './challenge-rules.html';
+      rulesLink.href = i18n.lang === 'en' ? './challenge-rules.html' : './challenge-rules.zh.html';
     }
     const socialLinks = this.copyDialog.querySelector('[data-copy-label]');
     socialLinks.setAttribute('aria-label', i18n.t(socialLinks.dataset.copyLabel));
