@@ -1,0 +1,106 @@
+{
+  "published": true,
+  "title": {
+    "zh": "创世星环 · 实时行星雕刻与宇宙生态",
+    "en": "Terra Genesis · Planetary Sculpting & Cosmic Ecosystem"
+  },
+  "author": {
+    "name": "Density",
+    "credit": "Density | AI魔法师",
+    "avatar": "/density-avatar.jpg",
+    "profiles": {
+      "github": "https://github.com/EVEDensity",
+      "x": "https://x.com/Densitylucky",
+      "bilibili": "https://space.bilibili.com/511755561",
+      "douyin": "https://v.douyin.com/PNGIXYbcZZ8/",
+      "xiaohongshu": "https://www.xiaohongshu.com/user/profile/61279004000000000100465d"
+    }
+  },
+  "metadata": {
+    "body": "Digital plate",
+    "ratio": "16:9",
+    "fps": 60,
+    "gate": "1080p",
+    "process": "WebGPU 实时渲染",
+    "model": "GPT 6.3 Astra"
+  },
+  "notes": [
+    {
+      "t": 0,
+      "slug": {
+        "zh": "星环初现",
+        "en": "Ringrise"
+      },
+      "text": {
+        "zh": "恒星侧光下，创世星环、碧青大陆与雪脉围着一颗缓慢自转的星球铺开，岩质卫星从后方经过。",
+        "en": "In the side light of a distant star, ice rings, turquoise continents and snow ranges wrap around a slowly turning planet as a rocky moon drifts past."
+      }
+    },
+    {
+      "t": 9.5,
+      "slug": {
+        "zh": "造物笔刷",
+        "en": "The brush"
+      },
+      "text": {
+        "zh": "镜头贴近晨昏线，发光圆形笔刷落在雪脉与海岸之间，山脊隆起、海盆下陷。",
+        "en": "Close to the terminator, a glowing circular brush passes between snow ranges and coast, raising ridges and sinking new ocean basins."
+      }
+    },
+    {
+      "t": 21.5,
+      "slug": {
+        "zh": "陨石来袭",
+        "en": "Meteor strike"
+      },
+      "text": {
+        "zh": "一颗拖着炽热尾焰的陨石斜穿星环，直坠地表，在撞击点炸开环形山与漫天熔岩火花。",
+        "en": "A meteor trailing fire cuts across the rings and slams into the surface, blasting out a crater and a spray of molten sparks."
+      }
+    },
+    {
+      "t": 23.8,
+      "slug": {
+        "zh": "熔岩与夜灯",
+        "en": "Lava and lights"
+      },
+      "text": {
+        "zh": "撞击坑里的红橙熔岩裂纹逐渐冷却，背光面海岸亮起成片暖金色城市灯火与蛛网状交通光脉。",
+        "en": "The red-orange lava cracks in the crater cool as warm golden cities and thin webs of traffic light appear along the night-side coast."
+      }
+    },
+    {
+      "t": 30,
+      "slug": {
+        "zh": "夜面文明",
+        "en": "Night side"
+      },
+      "text": {
+        "zh": "镜头绕到背光面，环形山余烬与金色城市灯火铺满夜半球，星环从星球背后划过。",
+        "en": "Orbiting around the dark side, the smouldering crater and golden city lights cover the night hemisphere while the rings sweep behind the planet."
+      }
+    },
+    {
+      "t": 38.5,
+      "slug": {
+        "zh": "晨昏回望",
+        "en": "Terminator"
+      },
+      "text": {
+        "zh": "镜头缓缓拉远，恒星与卫星重新入画，光线掠过晨昏线，把夜面灯火留在身后。",
+        "en": "The camera pulls back as the distant star and moon re-enter the frame, sweeping past the terminator and leaving the city lights behind."
+      }
+    },
+    {
+      "t": 42,
+      "slug": {
+        "zh": "星环全景",
+        "en": "Return to the rings"
+      },
+      "text": {
+        "zh": "画面回到星球与星环同框的宏大远景，昼夜交界在缓慢自转中继续移动。",
+        "en": "The shot settles back on the wide view of planet and rings as the terminator keeps moving across the slowly turning world."
+      }
+    }
+  ]
+}
